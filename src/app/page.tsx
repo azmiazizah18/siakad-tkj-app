@@ -79,7 +79,7 @@ export default function LoginPage() {
         <div className="relative flex h-full flex-col justify-between p-8">
           <div className="flex items-center gap-3 text-white">
             <GraduationCap className="h-8 w-8" />
-            <h1 className="text-2xl font-bold tracking-tight">EduCentral</h1>
+            <h1 className="text-2xl font-bold tracking-tight">SIAKAD TKJ</h1>
           </div>
           <div className="text-white">
             <h2 className="text-3xl font-bold">Empowering Education, One Click at a Time.</h2>

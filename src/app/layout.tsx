@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'EduCentral | School Management System',
+  title: 'SIAKAD TKJ | School Management System',
   description: 'A comprehensive school management system for admins, students, and lecturers.',
 };
 
