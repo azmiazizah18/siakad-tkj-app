@@ -1,3 +1,4 @@
+
 import type { User } from './types';
 
 export const users: User[] = [
@@ -24,5 +25,11 @@ export const users: User[] = [
     password: 'Azmi12345',
     role: 'student',
     name: 'Nurazmi Dhimas Azizah',
+  },
+  {
+    email: 'budi.susanto@example.com',
+    password: 'password123',
+    role: 'student',
+    name: 'Budi Susanto',
   },
 ];
