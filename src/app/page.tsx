@@ -37,7 +37,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export default function LoginPage() {
+function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -53,8 +53,6 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await authenticate(data);
-      // On success, the action redirects, so this might not be shown
-      // unless the redirection is client-side.
     } catch (error) {
       if (error instanceof Error) {
         toast({
@@ -69,74 +67,79 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex items-center justify-center gap-3">
-            <GraduationCap className="h-10 w-10 text-primary" />
-            <div className="text-left">
-              <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
-              <CardDescription>SMKN 1 Karawang</CardDescription>
-            </div>
+    <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+      <CardHeader className="text-center">
+        <div className="mx-auto mb-2 flex items-center justify-center gap-3">
+          <GraduationCap className="h-10 w-10 text-primary" />
+          <div className="text-left">
+            <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
+            <CardDescription>SMKN 1 Karawang</CardDescription>
           </div>
-          <p className="text-sm text-muted-foreground">Sign in to your account</p>
-        </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="you@example.com"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter className="flex flex-col gap-4">
-              <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
-                Sign In
-              </Button>
-              <div className="text-center text-sm">
-                Don't have an account?{' '}
-                <Link href="/register" className="text-primary hover:underline">
-                  Sign Up
-                </Link>
-              </div>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+        </div>
+        <p className="text-sm text-muted-foreground">Sign in to your account</p>
+      </CardHeader>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <CardContent className="space-y-4">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="you@example.com"
+                      {...field}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Password</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="password"
+                      placeholder="••••••••"
+                      {...field}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </CardContent>
+          <CardFooter className="flex flex-col gap-4">
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Sign In
+            </Button>
+            <div className="text-center text-sm">
+              Don't have an account?{" "}
+              <Link href="/register" className="text-primary hover:underline">
+                Sign Up
+              </Link>
+            </div>
+          </CardFooter>
+        </form>
+      </Form>
+    </Card>
+  );
+}
+
+
+export default function LoginPage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
+      <LoginForm />
     </main>
   );
 }
