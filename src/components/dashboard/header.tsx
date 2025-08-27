@@ -18,7 +18,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { mockNotifications } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
@@ -35,10 +35,6 @@ export function DashboardHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-0">
-                <SheetHeader>
-                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                  <SheetDescription className="sr-only">Main navigation links for the dashboard.</SheetDescription>
-                </SheetHeader>
                <div className="flex h-full flex-col">
                 <div className="h-16 flex items-center px-6 border-b">
                   <Logo />
