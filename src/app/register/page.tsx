@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -87,10 +88,10 @@ export default function RegisterPage() {
                   </p>
                 </div>
             </div>
-          <CardDescription className="text-muted-foreground pt-4">
-            Fill in the details below to create your account.
-          </CardDescription>
         </CardHeader>
+        <CardDescription className="text-center text-muted-foreground -mt-2 pb-6">
+            Fill in the details below to create your account.
+        </CardDescription>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

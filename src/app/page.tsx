@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -83,10 +84,10 @@ export default function LoginPage() {
                   </p>
                 </div>
             </div>
-          <CardDescription className="text-muted-foreground pt-4">
-            Sign in to your account
-          </CardDescription>
         </CardHeader>
+        <CardDescription className="text-center text-muted-foreground -mt-2 pb-6">
+          Sign in to your account
+        </CardDescription>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
