@@ -72,73 +72,73 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-            <CardHeader className="text-center">
-                <div className="mx-auto mb-2 flex items-center justify-center gap-3">
-                    <GraduationCap className="h-10 w-10 text-primary" />
-                    <div className="text-left">
-                      <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
-                      <CardDescription>SMKN 1 Karawang</CardDescription>
-                    </div>
-                </div>
-                 <CardDescription>Sign in to your account</CardDescription>
-            </CardHeader>
+      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-2 flex items-center justify-center gap-3">
+            <GraduationCap className="h-10 w-10 text-primary" />
+            <div className="text-left">
+              <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
+              <CardDescription>SMKN 1 Karawang</CardDescription>
+            </div>
+          </div>
+          <CardDescription>Sign in to your account</CardDescription>
+        </CardHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardContent className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="you@example.com"
-                            {...field}
-                            disabled={isLoading}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Password</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="password"
-                            placeholder="••••••••"
-                            {...field}
-                            disabled={isLoading}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="you@example.com"
+                        {...field}
+                        disabled={isLoading}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        placeholder="••••••••"
+                        {...field}
+                        disabled={isLoading}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </CardContent>
             <CardFooter className="flex flex-col gap-4">
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                    {isLoading && (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    )}
-                    Sign In
-                </Button>
-                <div className="text-center text-sm">
-                    Don't have an account?{' '}
-                    <Link href="/register" className="text-primary hover:underline">
-                        Sign Up
-                    </Link>
-                </div>
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
+                Sign In
+              </Button>
+              <div className="text-center text-sm">
+                Don't have an account?{' '}
+                <Link href="/register" className="text-primary hover:underline">
+                  Sign Up
+                </Link>
+              </div>
             </CardFooter>
-          </Card>
-        </form>
-       </Form>
+          </form>
+        </Form>
+      </Card>
     </main>
   );
 }

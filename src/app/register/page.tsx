@@ -59,7 +59,7 @@ export default function RegisterPage() {
       await registerUser(data);
       toast({
         title: "Registration Successful",
-        description: "You can now sign in with your new account.",
+        description: "You can now attempt to sign in with the pre-configured accounts.",
       });
     } catch (error) {
       if (error instanceof Error) {
@@ -76,21 +76,21 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-            <CardHeader className="text-center">
-                <div className="mx-auto mb-2 flex items-center justify-center gap-3">
-                    <GraduationCap className="h-10 w-10 text-primary" />
-                    <div className="text-left">
-                        <CardTitle className="tracking-tight text-foreground">Create an Account</CardTitle>
-                        <CardDescription>SIAKAD TKJ - SMKN 1 Karawang</CardDescription>
-                    </div>
-                </div>
-                <CardDescription>
-                    Fill in the details below to create your account.
-                </CardDescription>
-            </CardHeader>
+      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-2 flex items-center justify-center gap-3">
+            <GraduationCap className="h-10 w-10 text-primary" />
+            <div className="text-left">
+              <CardTitle className="tracking-tight text-foreground">Create an Account</CardTitle>
+              <CardDescription>SIAKAD TKJ - SMKN 1 Karawang</CardDescription>
+            </div>
+          </div>
+          <CardDescription>
+            Fill in the details below to create your account.
+          </CardDescription>
+        </CardHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardContent className="space-y-4">
               <FormField
                 control={form.control}
@@ -198,13 +198,13 @@ export default function RegisterPage() {
               <div className="text-center text-sm">
                 Already have an account?{' '}
                 <Link href="/" className="text-primary hover:underline">
-                    Sign In
+                  Sign In
                 </Link>
               </div>
             </CardFooter>
-          </Card>
-        </form>
-      </Form>
+          </form>
+        </Form>
+      </Card>
     </main>
   );
 }
