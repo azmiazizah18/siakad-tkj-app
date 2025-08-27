@@ -130,7 +130,7 @@ function LoginForm() {
       <CardFooter className="flex-col gap-4 pt-4">
         <div className="text-center text-sm">
           Don't have an account?{" "}
-          <Link href="/register" className="text-primary hover:underline">
+          <Link href="/signup" className="text-primary hover:underline">
             Sign Up
           </Link>
         </div>
