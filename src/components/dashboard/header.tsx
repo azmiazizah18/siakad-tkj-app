@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
+import Link from 'next/link';
 
 export function DashboardHeader() {
   return (
@@ -34,9 +35,9 @@ export function DashboardHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-0">
-               <SheetHeader className="sr-only">
-                  <SheetTitle>Navigation Menu</SheetTitle>
-                  <SheetDescription>Main navigation links for the dashboard.</SheetDescription>
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                  <SheetDescription className="sr-only">Main navigation links for the dashboard.</SheetDescription>
                 </SheetHeader>
                <div className="flex h-full flex-col">
                 <div className="h-16 flex items-center px-6 border-b">
@@ -120,13 +121,13 @@ function UserMenu() {
                     <Settings className="mr-2 h-4 w-4" />
                     <span>Settings</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <Link href="/">Log out</Link>
+                <DropdownMenuItem asChild>
+                    <Link href="/">
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Log out</span>
+                    </Link>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
     )
 }
-
-import Link from 'next/link';
