@@ -34,7 +34,7 @@ export default function AdminDashboardPage() {
       <PageHeader title="Dashboard Admin" description="Ringkasan statistik dan aktivitas sekolah." />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatsCard title="Total Siswa" value="120" icon={Users} description="+5% dari bulan lalu" />
-        <StatsCard title="Total Guru" value="15" icon={GraduationCap} description="+2 dari tahun lalu" />
+        <StatsCard title="Total Guru" value="5" icon={GraduationCap} description="+2 dari tahun lalu" />
         <StatsCard title="Mata Pelajaran" value="4" icon={BookOpen} description="Informatika" />
         <StatsCard title="Kelas" value="3" icon={Wallet} description="XI TKJ 1, XI TKJ 2, XI TKJ 3" />
       </div>
