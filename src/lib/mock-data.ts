@@ -48,8 +48,8 @@ export const mockAttendance: Attendance[] = [
 ];
 
 export const mockSchedule: ScheduleItem[] = [
-    { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 1' },
-    { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab RPL 2' },
+    { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 2' },
+    { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 1' },
 ];
 
 export const mockNotifications: Notification[] = [

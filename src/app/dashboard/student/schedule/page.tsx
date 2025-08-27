@@ -14,8 +14,8 @@ import { Calendar } from "lucide-react";
 export default function SchedulePage() {
   const allWeekSchedule = [
     ...mockSchedule,
-    { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Ruang Teori 1' },
-    { time: '14:30 - 16:00', courseName: 'Praktikum Jaringan', courseCode: 'INF102P', location: 'Lab TKJ 1' },
+    { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
+    { time: '14:30 - 16:00', courseName: 'Praktikum Jaringan', courseCode: 'INF102P', location: 'Lab TKJ 2' },
   ]
 
   return (
