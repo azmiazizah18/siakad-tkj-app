@@ -22,12 +22,12 @@ export const lecturerNavItems: NavItem[] = [
 ];
 
 export const mockStudents: Student[] = [
-  { id: 'S001', name: 'Ahmad Budi', email: 'ahmad.b@example.com', class: 'XI TKJ 1', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S002', name: 'Siti Aminah', email: 'siti.a@example.com', class: 'XI TKJ 2', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S003', name: 'Cahyo Dewo', email: 'cahyo.d@example.com', class: 'XI TKJ 3', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S004', name: 'Dian Lestari', email: 'dian.l@example.com', class: 'XI TKJ 1', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S005', name: 'Eko Santoso', email: 'eko.s@example.com', class: 'XI TKJ 2', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S006', name: 'Fitriani Indah', email: 'fitriani.i@example.com', class: 'XI TKJ 3', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S001', name: 'Ahmad Budi', email: 'ahmad.b@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S002', name: 'Siti Aminah', email: 'siti.a@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S003', name: 'Cahyo Dewo', email: 'cahyo.d@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S004', name: 'Dian Lestari', email: 'dian.l@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S005', name: 'Eko Santoso', email: 'eko.s@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
+  { id: 'S006', name: 'Fitriani Indah', email: 'fitriani.i@example.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
 ];
 
 export const mockLecturers: Lecturer[] = [
