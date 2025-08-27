@@ -18,13 +18,32 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { mockNotifications } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
-import { DashboardSidebar } from './sidebar';
+import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
+import { Logo } from '../logo';
+import { SidebarNav } from './sidebar';
 
 export function DashboardHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
       <div className="lg:hidden">
-        <DashboardSidebar />
+        <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Toggle Navigation</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-64 p-0">
+               <div className="flex h-full flex-col">
+                <div className="h-16 flex items-center px-6 border-b">
+                  <Logo />
+                </div>
+                <nav className="flex-1 px-4 py-6">
+                  <SidebarNav />
+                </nav>
+              </div>
+            </SheetContent>
+          </Sheet>
       </div>
       <div className="flex-1">
         {/* Can add breadcrumbs or page title here */}
