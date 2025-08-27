@@ -75,12 +75,12 @@ export default function LoginPage() {
             <div className="mx-auto mb-4 flex items-center justify-center gap-3">
                 <GraduationCap className="h-10 w-10 text-primary" />
                 <div className="text-left">
-                  <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+                  <h1 className="text-2xl font-bold tracking-tight text-foreground">
                       SIAKAD TKJ
-                  </CardTitle>
-                  <CardDescription>
+                  </h1>
+                  <p className="text-sm text-muted-foreground">
                     SMKN 1 Karawang
-                  </CardDescription>
+                  </p>
                 </div>
             </div>
           <CardDescription className="text-muted-foreground pt-4">
@@ -135,7 +135,7 @@ export default function LoginPage() {
           </Form>
           <div className="mt-6 text-center text-sm">
             Don't have an account?{' '}
-            <Link href="#" className="text-primary hover:underline">
+            <Link href="/register" className="text-primary hover:underline">
                 Sign Up
             </Link>
           </div>

@@ -9,6 +9,13 @@ const loginSchema = z.object({
   password: z.string(),
 });
 
+const registerSchema = z.object({
+  name: z.string().min(3, { message: "Name must be at least 3 characters." }),
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  role: z.enum(['student', 'lecturer', 'admin'], { required_error: "You must select a role." }),
+});
+
 export async function authenticate(formData: unknown) {
   const validatedFields = loginSchema.safeParse(formData);
 
@@ -37,4 +44,29 @@ export async function authenticate(formData: unknown) {
   }
 
   redirect(redirectUrl);
+}
+
+
+export async function registerUser(formData: unknown) {
+  const validatedFields = registerSchema.safeParse(formData);
+
+  if (!validatedFields.success) {
+    const errorMessages = Object.values(validatedFields.error.flatten().fieldErrors).join(' ');
+    throw new Error(errorMessages || 'Invalid registration data.');
+  }
+
+  const { name, email, password, role } = validatedFields.data;
+
+  // In a real application, you would check if the user already exists
+  const existingUser = users.find((u) => u.email === email);
+  if (existingUser) {
+    throw new Error('User with this email already exists.');
+  }
+
+  // This is where you would save the new user to your database.
+  // For this prototype, we'll just log it.
+  console.log('New user registered:', { name, email, role });
+  // Note: The user won't actually be added to the `users` array in a persistent way.
+  
+  redirect('/');
 }
