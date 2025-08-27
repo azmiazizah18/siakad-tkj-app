@@ -22,7 +22,7 @@ export const users: User[] = [
   {
     email: 'nurazmidhimasazizah@gmail.com',
     password: 'Azmi12345',
-    role: 'admin',
+    role: 'student',
     name: 'Nurazmi Dhimas Azizah',
   },
 ];
