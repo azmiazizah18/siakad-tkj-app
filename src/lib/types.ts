@@ -50,3 +50,10 @@ export type Notification = {
   timestamp: string;
   read: boolean;
 };
+
+export type User = {
+  email: string;
+  password: string;
+  role: 'admin' | 'lecturer' | 'student';
+  name: string;
+};

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -24,6 +23,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Loader2, GraduationCap } from "lucide-react";
 import Link from "next/link";
+import { authenticate } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -35,8 +36,8 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
-  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -46,28 +47,43 @@ export default function LoginPage() {
     },
   });
 
-  const onSubmit = (data: LoginFormValues) => {
+  const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
-    // Simulate API call and redirect to a default dashboard
-    // In a real app, you'd check credentials and role
-    setTimeout(() => {
+    try {
+      await authenticate(data);
+      toast({
+        title: "Login Successful",
+        description: "You have been successfully logged in.",
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        toast({
+          variant: "destructive",
+          title: "Login Failed",
+          description: error.message,
+        });
+      }
+    } finally {
       setIsLoading(false);
-      // For now, let's default to the admin dashboard
-      router.push(`/dashboard/admin`);
-    }, 1500);
+    }
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 font-body">
-      <Card className="w-full max-w-sm rounded-2xl shadow-xl border-gray-200/50">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
+      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
         <CardHeader className="text-center">
             <div className="mx-auto mb-4 flex items-center justify-center gap-3">
                 <GraduationCap className="h-10 w-10 text-primary" />
-                <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
-                    TKJ - SMKN 1<br/>KARAWANG
-                </CardTitle>
+                <div className="text-left">
+                  <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+                      SIAKAD TKJ
+                  </CardTitle>
+                  <CardDescription>
+                    SMKN 1 Karawang
+                  </CardDescription>
+                </div>
             </div>
-          <CardDescription className="text-muted-foreground">
+          <CardDescription className="text-muted-foreground pt-4">
             Sign in to your account
           </CardDescription>
         </CardHeader>
@@ -118,8 +134,9 @@ export default function LoginPage() {
             </form>
           </Form>
           <div className="mt-6 text-center text-sm">
+            Don't have an account?{' '}
             <Link href="#" className="text-primary hover:underline">
-                Don't have an account? Sign Up
+                Sign Up
             </Link>
           </div>
         </CardContent>
