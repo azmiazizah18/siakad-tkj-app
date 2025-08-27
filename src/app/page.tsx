@@ -82,7 +82,7 @@ function LoginForm() {
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-4 pb-0">
+          <CardContent className="space-y-4">
             <FormField
               control={form.control}
               name="email"
@@ -119,7 +119,7 @@ function LoginForm() {
               )}
             />
           </CardContent>
-          <CardFooter className="flex flex-col gap-4">
+          <CardFooter>
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Sign In
@@ -127,12 +127,14 @@ function LoginForm() {
           </CardFooter>
         </form>
       </Form>
-      <div className="pb-6 px-6 text-center text-sm">
-        Don't have an account?{" "}
-        <Link href="/register" className="text-primary hover:underline">
-          Sign Up
-        </Link>
-      </div>
+      <CardFooter className="flex-col gap-4">
+        <div className="text-center text-sm">
+          Don't have an account?{" "}
+          <Link href="/register" className="text-primary hover:underline">
+            Sign Up
+          </Link>
+        </div>
+      </CardFooter>
     </Card>
   );
 }
