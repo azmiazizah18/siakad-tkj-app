@@ -1,3 +1,4 @@
+
 'use server';
 
 import { users } from '@/lib/users';
@@ -24,6 +25,8 @@ export async function authenticate(formData: unknown) {
   }
 
   const { email, password } = validatedFields.data;
+  // This prototype uses a static, in-memory user list.
+  // It does not support logging in with dynamically registered users.
   const user = users.find((u) => u.email === email);
 
   if (!user || user.password !== password) {
@@ -57,16 +60,16 @@ export async function registerUser(formData: unknown) {
 
   const { name, email, password, role } = validatedFields.data;
 
-  // In a real application, you would check if the user already exists
+  // In a real application, you would check if the user already exists in a database.
   const existingUser = users.find((u) => u.email === email);
   if (existingUser) {
     throw new Error('User with this email already exists.');
   }
 
   // This is where you would save the new user to your database.
-  // For this prototype, we'll just log it.
-  console.log('New user registered:', { name, email, role });
-  // Note: The user won't actually be added to the `users` array in a persistent way.
+  // For this prototype, we'll just log it. The new user is NOT persisted.
+  // Therefore, you cannot log in with this newly created user.
+  console.log('New user registered (simulation):', { name, email, role });
   
   redirect('/');
 }
