@@ -28,6 +28,8 @@ import { Loader2, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
+import { useMounted } from "@/hooks/use-mounted";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const registerSchema = z.object({
   name: z.string().min(3, { message: "Name must be at least 3 characters." }),
@@ -206,11 +208,53 @@ function RegisterForm() {
   );
 }
 
+function RegisterFormSkeleton() {
+  return (
+    <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+      <CardHeader className="text-center">
+        <div className="mx-auto mb-4 flex items-center justify-center gap-3">
+          <GraduationCap className="h-10 w-10 text-primary" />
+          <div className="text-left">
+            <CardTitle className="tracking-tight text-foreground">Create an Account</CardTitle>
+            <CardDescription>SIAKAD TKJ - SMKN 1 Karawang</CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-1/4" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-1/4" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-1/4" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+        <div className="space-y-3">
+          <Skeleton className="h-4 w-1/3" />
+          <div className="flex flex-col space-y-2">
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-5 w-1/2" />
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter className="flex flex-col gap-4">
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-4 w-2/3 mx-auto" />
+      </CardFooter>
+    </Card>
+  )
+}
 
 export default function RegisterPage() {
+  const { isMounted } = useMounted();
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      <RegisterForm />
+      {isMounted ? <RegisterForm /> : <RegisterFormSkeleton />}
     </main>
   );
 }
