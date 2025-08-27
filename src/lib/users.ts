@@ -26,10 +26,5 @@ export const users: User[] = [
     role: 'student',
     name: 'Nurazmi Dhimas Azizah',
   },
-  {
-    email: 'budi.susanto@example.com',
-    password: 'password123',
-    role: 'student',
-    name: 'Budi Susanto',
-  },
 ];
+
