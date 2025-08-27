@@ -91,7 +91,7 @@ export default function LoginPage() {
         <Card className="w-full max-w-md border-0 shadow-none sm:border sm:shadow-lg">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold tracking-tight text-primary">
-              Welcome Back!
+              XII-TKJ SMKN 1 KARAWANG
             </CardTitle>
             <CardDescription>
               Select your role and sign in to continue
