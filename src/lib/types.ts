@@ -1,0 +1,52 @@
+import type { LucideIcon } from 'lucide-react';
+
+export type NavItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  active?: boolean;
+};
+
+export type Student = {
+  id: string;
+  name: string;
+  email: string;
+  major: string;
+  enrollmentDate: string;
+  status: 'Active' | 'Inactive' | 'Graduated';
+};
+
+export type Course = {
+  id: string;
+  name: string;
+  code: string;
+  credits: number;
+};
+
+export type Grade = {
+  courseName: string;
+  courseCode: string;
+  grade: string;
+  semester: string;
+};
+
+export type Attendance = {
+  courseName: string;
+  totalClasses: number;
+  attendedClasses: number;
+};
+
+export type ScheduleItem = {
+  time: string;
+  courseName: string;
+  courseCode: string;
+  location: string;
+};
+
+export type Notification = {
+  id: string;
+  title: string;
+  description: string;
+  timestamp: string;
+  read: boolean;
+};
