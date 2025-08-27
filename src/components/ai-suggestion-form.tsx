@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { getSuggestionsAction } from "@/app/dashboard/lecturer/ai-suggestions/actions";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,7 @@ function SubmitButton() {
 }
 
 export function AiSuggestionForm() {
-  const [state, formAction] = useFormState(getSuggestionsAction, initialState);
+  const [state, formAction] = useActionState(getSuggestionsAction, initialState);
 
   return (
     <Card>
