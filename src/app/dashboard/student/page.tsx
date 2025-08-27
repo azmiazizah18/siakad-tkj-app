@@ -8,11 +8,11 @@ import { Calendar, ClipboardCheck, Percent } from "lucide-react";
 export default function StudentDashboardPage() {
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Student Dashboard" description="Welcome, Budi! Here's your academic snapshot." />
+      <PageHeader title="Dashboard Siswa" description="Selamat datang, Budi! Berikut adalah ringkasan akademis Anda." />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Today's Schedule</CardTitle>
+            <CardTitle>Jadwal Hari Ini</CardTitle>
             <Calendar className="h-5 w-5 text-muted-foreground"/>
           </CardHeader>
           <CardContent>
@@ -36,15 +36,15 @@ export default function StudentDashboardPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader  className="flex flex-row items-center justify-between">
-              <CardTitle>Recent Grades</CardTitle>
+              <CardTitle>Nilai Terbaru</CardTitle>
                <ClipboardCheck className="h-5 w-5 text-muted-foreground"/>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Course</TableHead>
-                    <TableHead className="text-right">Grade</TableHead>
+                    <TableHead>Mata Pelajaran</TableHead>
+                    <TableHead className="text-right">Nilai</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -65,8 +65,8 @@ export default function StudentDashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Attendance Summary</CardTitle>
-                <CardDescription>Fall 2023 Semester</CardDescription>
+                <CardTitle>Ringkasan Kehadiran</CardTitle>
+                <CardDescription>Semester Ganjil 2023</CardDescription>
               </div>
               <Percent className="h-5 w-5 text-muted-foreground"/>
             </CardHeader>

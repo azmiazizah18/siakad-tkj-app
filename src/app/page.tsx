@@ -82,8 +82,8 @@ export default function LoginPage() {
             <h1 className="text-2xl font-bold tracking-tight">SIAKAD TKJ</h1>
           </div>
           <div className="text-white">
-            <h2 className="text-3xl font-bold">Empowering Education, One Click at a Time.</h2>
-            <p className="mt-2 max-w-md">The unified platform for seamless school management and enhanced learning experiences.</p>
+            <h2 className="text-3xl font-bold">Membentuk Masa Depan Pendidikan, Selangkah Demi Selangkah.</h2>
+            <p className="mt-2 max-w-md">Platform terpadu untuk manajemen sekolah yang lancar dan pengalaman belajar yang lebih baik.</p>
           </div>
         </div>
       </div>
@@ -91,10 +91,10 @@ export default function LoginPage() {
         <Card className="w-full max-w-md border-0 shadow-none sm:border sm:shadow-lg">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold tracking-tight text-primary">
-              TKJ SMKN 1 KARAWANG
+              XI TKJ SMKN 1 KARAWANG
             </CardTitle>
             <CardDescription>
-              Select your role and sign in to continue
+              Pilih peran Anda dan masuk untuk melanjutkan
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -108,7 +108,7 @@ export default function LoginPage() {
                       <FormLabel>Email</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="name@example.com"
+                          placeholder="nama@contoh.com"
                           {...field}
                           disabled={isLoading}
                         />
@@ -122,7 +122,7 @@ export default function LoginPage() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>Kata Sandi</FormLabel>
                       <FormControl>
                         <Input
                           type="password"
@@ -140,7 +140,7 @@ export default function LoginPage() {
                   name="role"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Role</FormLabel>
+                      <FormLabel>Peran</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -148,13 +148,13 @@ export default function LoginPage() {
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select your role" />
+                            <SelectValue placeholder="Pilih peran Anda" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           <SelectItem value="admin">Admin</SelectItem>
-                          <SelectItem value="student">Student</SelectItem>
-                          <SelectItem value="lecturer">Lecturer</SelectItem>
+                          <SelectItem value="student">Siswa</SelectItem>
+                          <SelectItem value="lecturer">Guru</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -165,7 +165,7 @@ export default function LoginPage() {
                   {isLoading && (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   )}
-                  Sign In
+                  Masuk
                 </Button>
               </form>
             </Form>
