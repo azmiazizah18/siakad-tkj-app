@@ -11,7 +11,7 @@ export type Student = {
   id: string;
   name: string;
   email: string;
-  major: string;
+  class: string;
   enrollmentDate: string;
   status: 'Active' | 'Inactive' | 'Graduated';
 };

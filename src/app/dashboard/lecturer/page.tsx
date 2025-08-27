@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/button";
 export default function LecturerDashboardPage() {
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Lecturer Dashboard" description="Welcome, Dr. Amelia! Manage your courses and students." />
+      <PageHeader title="Dashboard Guru" description="Selamat Datang! Kelola mata pelajaran dan siswa Anda." />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>My Courses</CardTitle>
+            <CardTitle>Mata Pelajaran Saya</CardTitle>
             <BookOpen className="h-5 w-5 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -22,10 +22,10 @@ export default function LecturerDashboardPage() {
                 <div key={course.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
                   <div>
                     <h3 className="font-semibold">{course.name} <span className="text-sm text-muted-foreground font-normal">({course.code})</span></h3>
-                    <p className="text-sm text-muted-foreground">{mockStudents.filter(s => s.major === 'Computer Science').length} Students</p>
+                    <p className="text-sm text-muted-foreground">{mockStudents.length} Siswa</p>
                   </div>
                   <Button asChild variant="outline" size="sm">
-                    <Link href="#">Manage</Link>
+                    <Link href="#">Kelola</Link>
                   </Button>
                 </div>
               ))}
@@ -35,7 +35,7 @@ export default function LecturerDashboardPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Recent Activity</CardTitle>
+            <CardTitle>Aktivitas Terkini</CardTitle>
             <Activity className="h-5 w-5 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -43,22 +43,22 @@ export default function LecturerDashboardPage() {
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-primary mt-2" />
                 <div>
-                  <p className="text-sm font-medium">New assignment submitted for CS101.</p>
-                  <p className="text-xs text-muted-foreground">by {mockStudents[0].name} - 1 hour ago</p>
+                  <p className="text-sm font-medium">Tugas baru dikumpulkan untuk INF101.</p>
+                  <p className="text-xs text-muted-foreground">oleh {mockStudents[0].name} - 1 jam lalu</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-accent mt-2" />
                 <div>
-                  <p className="text-sm font-medium">Question asked in BUS305 forum.</p>
-                  <p className="text-xs text-muted-foreground">by {mockStudents[1].name} - 3 hours ago</p>
+                  <p className="text-sm font-medium">Pertanyaan di forum INF102.</p>
+                  <p className="text-xs text-muted-foreground">oleh {mockStudents[1].name} - 3 jam lalu</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-primary mt-2" />
                 <div>
-                  <p className="text-sm font-medium">Grades for MATH101 mid-term are due.</p>
-                  <p className="text-xs text-muted-foreground">System Reminder - 2 days ago</p>
+                  <p className="text-sm font-medium">Nilai untuk UTS INF201 harus diisi.</p>
+                  <p className="text-xs text-muted-foreground">Pengingat Sistem - 2 hari lalu</p>
                 </div>
               </li>
             </ul>

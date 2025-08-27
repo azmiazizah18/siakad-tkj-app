@@ -13,17 +13,17 @@ import {
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 
 const chartData = [
-  { month: "Jan", students: 186 },
-  { month: "Feb", students: 305 },
-  { month: "Mar", students: 237 },
-  { month: "Apr", students: 273 },
-  { month: "May", students: 209 },
-  { month: "Jun", students: 214 },
+  { month: "Jul", students: 15 },
+  { month: "Aug", students: 25 },
+  { month: "Sep", students: 40 },
+  { month: "Oct", students: 35 },
+  { month: "Nov", students: 50 },
+  { month: "Dec", students: 45 },
 ];
 
 const chartConfig = {
   students: {
-    label: "New Students",
+    label: "Siswa Baru",
     color: "hsl(var(--primary))",
   },
 };
@@ -32,17 +32,17 @@ const chartConfig = {
 export default function AdminDashboardPage() {
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Admin Dashboard" description="Overview of school statistics and activities." />
+      <PageHeader title="Dashboard Admin" description="Ringkasan statistik dan aktivitas sekolah." />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatsCard title="Total Students" value="1,254" icon={Users} description="+20.1% from last month" />
-        <StatsCard title="Total Lecturers" value="76" icon={GraduationCap} description="+18% from last month" />
-        <StatsCard title="Courses Offered" value="48" icon={BookOpen} description="+5 since last semester" />
-        <StatsCard title="Revenue" value="Rp 1.2B" icon={Wallet} description="Current fiscal year" />
+        <StatsCard title="Total Siswa" value="120" icon={Users} description="+5% dari bulan lalu" />
+        <StatsCard title="Total Guru" value="15" icon={GraduationCap} description="+2 dari tahun lalu" />
+        <StatsCard title="Mata Pelajaran" value="4" icon={BookOpen} description="Informatika" />
+        <StatsCard title="Kelas" value="3" icon={Wallet} description="XI TKJ 1, XI TKJ 2, XI TKJ 3" />
       </div>
       <div className="mt-6">
         <Card>
           <CardHeader>
-            <CardTitle>New Student Enrollment</CardTitle>
+            <CardTitle>Pendaftaran Siswa Baru</CardTitle>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
