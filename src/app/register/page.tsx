@@ -61,6 +61,8 @@ export default function RegisterPage() {
         title: "Registration Successful",
         description: "You can now attempt to sign in with the pre-configured accounts.",
       });
+      // The registerUser action redirects, so this toast might not be seen
+      // if the redirection is faster.
     } catch (error) {
       if (error instanceof Error) {
         toast({

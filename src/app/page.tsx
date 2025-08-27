@@ -53,10 +53,8 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await authenticate(data);
-      toast({
-        title: "Login Successful",
-        description: "You have been successfully logged in.",
-      });
+      // On success, the action redirects, so this might not be shown
+      // unless the redirection is client-side.
     } catch (error) {
       if (error instanceof Error) {
         toast({
