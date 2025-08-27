@@ -4,22 +4,16 @@ import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, Presen
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/admin/students', label: 'Siswa', icon: Users },
-  { href: '/dashboard/admin/courses', label: 'Mata Pelajaran', icon: BookOpen },
-  { href: '/dashboard/admin/reports', label: 'Laporan', icon: ClipboardCheck },
 ];
 
 export const studentNavItems: NavItem[] = [
   { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/student/schedule', label: 'Jadwal', icon: Calendar },
   { href: '/dashboard/student/grades', label: 'Nilai', icon: ClipboardCheck },
-  { href: '/dashboard/student/courses', label: 'Mata Pelajaran', icon: BookOpen },
 ];
 
 export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/dashboard/lecturer/my-courses', label: 'Mata Pelajaran Saya', icon: Presentation },
-  { href: '/dashboard/lecturer/grades', label: 'Nilai', icon: ClipboardCheck },
-  { href: '/dashboard/lecturer/attendance', label: 'Absensi', icon: Users },
   { href: '/dashboard/lecturer/ai-suggestions', label: 'Saran AI', icon: BrainCircuit },
 ];
 
