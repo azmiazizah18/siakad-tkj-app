@@ -32,28 +32,24 @@ export const mockStudents: Student[] = [
 export const mockCourses: Course[] = [
     { id: 'C001', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
     { id: 'C002', name: 'Jaringan Komputer', code: 'INF102', credits: 4 },
-    { id: 'C003', name: 'Sistem Operasi', code: 'INF201', credits: 4 },
     { id: 'C004', name: 'Keamanan Jaringan', code: 'INF202', credits: 3 },
 ];
 
 export const mockGrades: Grade[] = [
     { courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', grade: 'A', semester: 'Ganjil 2023' },
     { courseName: 'Jaringan Komputer', courseCode: 'INF102', grade: 'B+', semester: 'Ganjil 2023' },
-    { courseName: 'Sistem Operasi', courseCode: 'INF201', grade: 'A-', semester: 'Ganjil 2023' },
     { courseName: 'Keamanan Jaringan', courseCode: 'INF202', grade: 'B', semester: 'Ganjil 2023' },
 ];
 
 export const mockAttendance: Attendance[] = [
     { courseName: 'Dasar Dasar Pemrograman', totalClasses: 30, attendedClasses: 28 },
     { courseName: 'Jaringan Komputer', totalClasses: 30, attendedClasses: 29 },
-    { courseName: 'Sistem Operasi', totalClasses: 28, attendedClasses: 28 },
     { courseName: 'Keamanan Jaringan', totalClasses: 28, attendedClasses: 25 },
 ];
 
 export const mockSchedule: ScheduleItem[] = [
     { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 1' },
     { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab RPL 2' },
-    { time: '10:30 - 12:00', courseName: 'Sistem Operasi', courseCode: 'INF201', location: 'Lab TKJ 2' },
 ];
 
 export const mockNotifications: Notification[] = [
