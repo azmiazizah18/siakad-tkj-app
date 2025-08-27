@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -122,15 +121,15 @@ function LoginForm() {
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Sign In
             </Button>
-            <div className="text-center text-sm">
-              Don't have an account?{" "}
-              <Link href="/register" className="text-primary hover:underline">
-                Sign Up
-              </Link>
-            </div>
           </CardFooter>
         </form>
       </Form>
+      <div className="pb-6 px-6 text-center text-sm">
+        Don't have an account?{" "}
+        <Link href="/register" className="text-primary hover:underline">
+          Sign Up
+        </Link>
+      </div>
     </Card>
   );
 }
