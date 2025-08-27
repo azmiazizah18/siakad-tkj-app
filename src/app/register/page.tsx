@@ -12,6 +12,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card";
 import {
   Form,
@@ -34,7 +35,7 @@ const registerSchema = z.object({
   password: z
     .string()
     .min(6, { message: "Password must be at least 6 characters." }),
-  role: z.enum(["admin", "lecturer", "student"]),
+  role: z.enum(["admin", "lecturer", "student"], { required_error: "You must select a role." }),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -75,27 +76,23 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-        <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex items-center justify-center gap-3">
-                <GraduationCap className="h-10 w-10 text-primary" />
-                <div className="text-left">
-                  <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                      Create an Account
-                  </h1>
-                  <p className="text-sm text-muted-foreground">
-                    SIAKAD TKJ - SMKN 1 Karawang
-                  </p>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+            <CardHeader className="text-center">
+                <div className="mx-auto mb-2 flex items-center justify-center gap-3">
+                    <GraduationCap className="h-10 w-10 text-primary" />
+                    <div className="text-left">
+                        <CardTitle className="tracking-tight text-foreground">Create an Account</CardTitle>
+                        <CardDescription>SIAKAD TKJ - SMKN 1 Karawang</CardDescription>
+                    </div>
                 </div>
-            </div>
-        </CardHeader>
-        <CardDescription className="text-center text-muted-foreground -mt-2 pb-6">
-            Fill in the details below to create your account.
-        </CardDescription>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-               <FormField
+                <CardDescription>
+                    Fill in the details below to create your account.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
@@ -147,7 +144,7 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
-               <FormField
+              <FormField
                 control={form.control}
                 name="role"
                 render={({ field }) => (
@@ -190,22 +187,24 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full mt-6" disabled={isLoading}>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-4">
+              <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
                 Create Account
               </Button>
-            </form>
-          </Form>
-          <div className="mt-6 text-center text-sm">
-            Already have an account?{' '}
-            <Link href="/" className="text-primary hover:underline">
-                Sign In
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+              <div className="text-center text-sm">
+                Already have an account?{' '}
+                <Link href="/" className="text-primary hover:underline">
+                    Sign In
+                </Link>
+              </div>
+            </CardFooter>
+          </Card>
+        </form>
+      </Form>
     </main>
   );
 }
