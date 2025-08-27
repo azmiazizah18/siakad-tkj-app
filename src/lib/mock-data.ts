@@ -1,5 +1,5 @@
 import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification } from './types';
-import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, Presentation, BrainCircuit, Calendar, Wallet } from 'lucide-react';
+import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -14,6 +14,9 @@ export const studentNavItems: NavItem[] = [
 
 export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/lecturer/schedule', label: 'Jadwal', icon: Calendar },
+  { href: '/dashboard/lecturer/attendance', label: 'Absensi', icon: UserCheck },
+  { href: '/dashboard/lecturer/grading', label: 'Penilaian', icon: Award },
   { href: '/dashboard/lecturer/ai-suggestions', label: 'Saran AI', icon: BrainCircuit },
 ];
 
