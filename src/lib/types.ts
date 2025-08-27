@@ -16,6 +16,15 @@ export type Student = {
   status: 'Active' | 'Inactive' | 'Graduated';
 };
 
+export type Lecturer = {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  hireDate: string;
+  status: 'Active' | 'Inactive';
+};
+
 export type Course = {
   id: string;
   name: string;

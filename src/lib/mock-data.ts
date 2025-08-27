@@ -1,9 +1,10 @@
-import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification } from './types';
+import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer } from './types';
 import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/admin/students', label: 'Siswa', icon: Users },
+  { href: '/dashboard/admin/lecturers', label: 'Guru', icon: GraduationCap },
 ];
 
 export const studentNavItems: NavItem[] = [
@@ -27,6 +28,12 @@ export const mockStudents: Student[] = [
   { id: 'S004', name: 'Dian Lestari', email: 'dian.l@example.com', class: 'XI TKJ 1', enrollmentDate: '2022-07-15', status: 'Active' },
   { id: 'S005', name: 'Eko Santoso', email: 'eko.s@example.com', class: 'XI TKJ 2', enrollmentDate: '2022-07-15', status: 'Active' },
   { id: 'S006', name: 'Fitriani Indah', email: 'fitriani.i@example.com', class: 'XI TKJ 3', enrollmentDate: '2022-07-15', status: 'Active' },
+];
+
+export const mockLecturers: Lecturer[] = [
+    { id: 'L001', name: 'Dr. Retno Wulandari', email: 'retno.w@example.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
+    { id: 'L002', name: 'Prof. Bambang Subroto', email: 'bambang.s@example.com', subject: 'Jaringan Komputer', hireDate: '2018-05-22', status: 'Active' },
+    { id: 'L003', name: 'Dr. Indah Permata', email: 'indah.p@example.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
 ];
 
 export const mockCourses: Course[] = [
