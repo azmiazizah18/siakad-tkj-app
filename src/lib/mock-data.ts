@@ -1,16 +1,18 @@
 import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer } from './types';
-import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck } from 'lucide-react';
+import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/admin/students', label: 'Siswa', icon: Users },
   { href: '/dashboard/admin/lecturers', label: 'Guru', icon: GraduationCap },
+  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export const studentNavItems: NavItem[] = [
   { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/student/schedule', label: 'Jadwal', icon: Calendar },
   { href: '/dashboard/student/grades', label: 'Nilai', icon: ClipboardCheck },
+  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export const lecturerNavItems: NavItem[] = [
@@ -19,6 +21,7 @@ export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer/attendance', label: 'Absensi', icon: UserCheck },
   { href: '/dashboard/lecturer/grading', label: 'Penilaian', icon: Award },
   { href: '/dashboard/lecturer/ai-suggestions', label: 'Saran AI', icon: BrainCircuit },
+  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export const mockStudents: Student[] = [
