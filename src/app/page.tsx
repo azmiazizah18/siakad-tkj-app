@@ -81,7 +81,7 @@ export default function LoginPage() {
               <CardDescription>SMKN 1 Karawang</CardDescription>
             </div>
           </div>
-          <CardDescription>Sign in to your account</CardDescription>
+          <p className="text-sm text-muted-foreground">Sign in to your account</p>
         </CardHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
