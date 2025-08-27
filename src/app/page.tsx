@@ -56,6 +56,13 @@ function LoginForm() {
     try {
       await authenticate(data);
     } catch (error) {
+      // This is a special case to handle the NEXT_REDIRECT error
+      // thrown by the redirect() function. We need to re-throw it
+      // to allow Next.js to handle the redirection.
+      if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
+          throw error;
+      }
+      
       if (error instanceof Error) {
         toast({
           variant: "destructive",
