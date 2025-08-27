@@ -78,8 +78,8 @@ function LoginForm() {
         <p className="text-sm text-muted-foreground">Sign in to your account</p>
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <CardContent className="space-y-4 pb-0">
             <FormField
               control={form.control}
               name="email"
