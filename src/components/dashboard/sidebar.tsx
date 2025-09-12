@@ -28,43 +28,26 @@ export function SidebarNav() {
 
   const determineNavItems = () => {
     if (pathname.startsWith("/dashboard/admin")) {
-        return adminNavItems;
+      return adminNavItems;
     }
     if (pathname.startsWith("/dashboard/student")) {
-        return studentNavItems;
+      return studentNavItems;
     }
     if (pathname.startsWith("/dashboard/lecturer")) {
-        return lecturerNavItems;
-    }
-    // Fallback for shared pages like /dashboard/settings
-    // A robust solution would use a role from a context/session.
-    // For now, we infer from the most likely previous context.
-    if (pathname === '/dashboard/settings') {
-       // This is a simplified example. In a real app, you'd get the role
-       // from a global state management solution or session.
-       // Let's assume the role is stored or can be inferred.
-       // As a simple heuristic, we can check a session/local storage if we were to set it on login.
-       // Since we are not, we will default to one and let the user's context guide them.
-       // Based on the user flow, if they click settings, they are in a context.
-       // Let's assume a default for direct navigation for now.
-       // The bug is that NO items show. We can improve this.
-       // A better heuristic is to check which dashboard they are likely in.
-       const urlSegments = pathname.split('/');
-       if (urlSegments.includes('admin')) return adminNavItems;
-       if (urlSegments.includes('student')) return studentNavItems;
-       if (urlSegments.includes('lecturer')) return lecturerNavItems;
+      return lecturerNavItems;
     }
     
-    // A final, more robust fallback for any shared page.
-    // This logic relies on the fact that a user navigates from a role-specific dashboard.
-    // The issue arises on a hard refresh of a shared page.
-    // The most correct simple fix is to make settings part of each role's path,
-    // e.g., /dashboard/admin/settings. Given the current structure, this is the best we can do.
-    if (pathname.includes('/admin')) return adminNavItems;
-    if (pathname.includes('/student')) return studentNavItems;
-    if (pathname.includes('/lecturer')) return lecturerNavItems;
-    
-    return adminNavItems; // Default to admin nav if no role is discernible
+    // Fallback for shared pages like /dashboard/settings, especially on hard refresh.
+    // In a real app, role would come from a session context. Here, we use referrer as a hint.
+    if (typeof window !== 'undefined') {
+        const referrer = document.referrer;
+        if (referrer.includes('/dashboard/admin')) return adminNavItems;
+        if (referrer.includes('/dashboard/student')) return studentNavItems;
+        if (referrer.includes('/dashboard/lecturer')) return lecturerNavItems;
+    }
+
+    // If still no match (e.g., direct navigation), default to admin.
+    return adminNavItems;
   }
 
   const navItems = determineNavItems();

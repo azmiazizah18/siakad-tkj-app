@@ -46,8 +46,6 @@ export default function SettingsPage() {
     // For this prototype, we will infer the role from the URL.
     let role: UserRole = "unknown";
     
-    // On login, we should be setting this value.
-    // For now, let's just make the settings page work based on URL.
     if (pathname.startsWith("/dashboard/admin")) {
       role = "admin";
     } else if (pathname.startsWith("/dashboard/lecturer")) {
