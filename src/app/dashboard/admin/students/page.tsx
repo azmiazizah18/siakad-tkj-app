@@ -50,11 +50,12 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { PlusCircle, Search, MoreHorizontal, Loader2, RefreshCw } from "lucide-react";
+import { PlusCircle, Search, MoreHorizontal, Loader2, RefreshCw, Database } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Student } from "@/lib/types";
 import { format } from "date-fns";
-import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus } from "@/lib/firebase/firestore";
+import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus, seedStudents } from "@/lib/firebase/firestore";
+import { studentSeedData } from "@/lib/firebase/seed";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -73,6 +74,7 @@ type StudentFormValues = z.infer<typeof studentFormSchema>;
 export default function StudentRecordsPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSeeding, setIsSeeding] = useState(false);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formMode, setFormMode] = useState<"add" | "edit" | "view">("add");
@@ -200,6 +202,34 @@ export default function StudentRecordsPage() {
     }
   };
 
+  const handleSeedDatabase = async () => {
+    setIsSeeding(true);
+    try {
+      if (students.length > 0) {
+         toast({
+          variant: "destructive",
+          title: "Database Sudah Berisi",
+          description: "Proses seed dibatalkan untuk menghindari data duplikat.",
+        });
+        return;
+      }
+      await seedStudents(studentSeedData);
+      toast({
+        title: "Database Seeded",
+        description: `${studentSeedData.length} siswa berhasil ditambahkan ke database.`
+      });
+      fetchStudents();
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Gagal Melakukan Seeding",
+        description: "Tidak dapat menambahkan data siswa ke database.",
+      });
+    } finally {
+      setIsSeeding(false);
+    }
+  };
+
   const filteredStudents = students.filter(
     (student) =>
       student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -210,6 +240,10 @@ export default function StudentRecordsPage() {
     <div className="container mx-auto py-4">
       <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa dari database Firestore.">
         <div className="flex gap-2">
+          <Button onClick={handleSeedDatabase} variant="outline" disabled={isLoading || isSeeding || students.length > 0}>
+            {isSeeding ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Database className="mr-2 h-4 w-4" />}
+            Seed Database
+          </Button>
           <Button onClick={() => fetchStudents()} variant="outline" disabled={isLoading}>
             <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
             Refresh
@@ -307,7 +341,7 @@ export default function StudentRecordsPage() {
             ) : (
                 <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
-                        Tidak ada data siswa. Silakan tambahkan siswa baru.
+                        Tidak ada data siswa. Klik "Seed Database" untuk menambahkan data awal atau "Tambah Siswa" untuk membuat siswa baru.
                     </TableCell>
                 </TableRow>
             )}

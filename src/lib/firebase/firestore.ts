@@ -1,7 +1,7 @@
 
 'use server';
 import { db } from './firebase';
-import { collection, getDocs, doc, addDoc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, addDoc, updateDoc, deleteDoc, setDoc, writeBatch } from 'firebase/firestore';
 import type { Student } from '@/lib/types';
 
 const STUDENTS_COLLECTION = 'students';
@@ -40,6 +40,25 @@ export async function addStudent(studentData: Omit<Student, 'id'>): Promise<Stud
     throw new Error("Failed to add student to Firestore.");
   }
 }
+
+export async function seedStudents(studentData: Omit<Student, 'id'>[]) {
+    const batch = writeBatch(db);
+    const studentsCollection = collection(db, STUDENTS_COLLECTION);
+    
+    studentData.forEach(student => {
+        const docRef = doc(studentsCollection); // Automatically generate a new document ID
+        batch.set(docRef, student);
+    });
+
+    try {
+        await batch.commit();
+        return { success: true, message: `${studentData.length} students have been added.` };
+    } catch (error) {
+        console.error("Error seeding students: ", error);
+        throw new Error("Failed to seed students to Firestore.");
+    }
+}
+
 
 export async function updateStudent(studentId: string, studentData: Partial<Omit<Student, 'id'>>): Promise<void> {
   try {
