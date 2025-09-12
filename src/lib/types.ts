@@ -10,6 +10,7 @@ export type NavItem = {
 
 export type Student = {
   id: string; // This will now be the Firestore document ID
+  nis: string; // The student's unique school ID number
   name: string;
   email: string;
   class: string;

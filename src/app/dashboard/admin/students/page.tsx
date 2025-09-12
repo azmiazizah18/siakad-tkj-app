@@ -57,8 +57,9 @@ import { format } from "date-fns";
 import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus } from "@/lib/firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-// Updated schema: ID is no longer part of the form for adding
+
 const studentFormSchema = z.object({
   name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
   email: z.string().email({ message: "Format email tidak valid." }),
@@ -115,7 +116,7 @@ export default function StudentRecordsPage() {
     if (student) {
       setSelectedStudent(student);
       form.reset({
-        nis: student.id, // Firestore ID is used as NIS in this context
+        nis: student.nis,
         name: student.name,
         email: student.email,
         class: student.class,
@@ -131,39 +132,37 @@ export default function StudentRecordsPage() {
   const handleFormClose = () => {
     setIsFormOpen(false);
     setSelectedStudent(null);
+    form.reset();
   };
 
   const onSubmit = async (data: StudentFormValues) => {
     try {
       if (formMode === "add") {
-        const newStudentData = {
+        const newStudentData: Omit<Student, 'id'> = {
+          nis: data.nis,
           name: data.name,
           email: data.email,
           class: data.class,
           status: data.status,
           enrollmentDate: format(new Date(), "yyyy-MM-dd"),
-          // The form's 'nis' field is used as the document ID in firestore
-          id: data.nis,
         };
-        // In a real Firestore scenario, you'd use a dedicated function to add a document with a specific ID
-        // For this implementation, we simulate it by creating a new student object
-        const newStudent: Student = { ...newStudentData };
-        await addStudent(newStudent);
-        setStudents([newStudent, ...students]);
+        await addStudent(newStudentData);
         toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
       } else if (formMode === "edit" && selectedStudent) {
-        const updatedData = { ...data };
+        const updatedData: Partial<Omit<Student, 'id'>> = {
+          nis: data.nis,
+          name: data.name,
+          email: data.email,
+          class: data.class,
+          status: data.status,
+        };
         await updateStudent(selectedStudent.id, updatedData);
-        setStudents(
-          students.map((s) =>
-            s.id === selectedStudent.id ? { ...s, ...updatedData } : s
-          )
-        );
         toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
       }
       handleFormClose();
       fetchStudents(); // Refresh data from firestore
     } catch (error) {
+      console.error("Form submission error:", error);
       toast({
         variant: "destructive",
         title: "Terjadi Kesalahan",
@@ -204,7 +203,7 @@ export default function StudentRecordsPage() {
   const filteredStudents = students.filter(
     (student) =>
       student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      student.id.includes(searchTerm)
+      student.nis.includes(searchTerm)
   );
 
   return (
@@ -264,7 +263,7 @@ export default function StudentRecordsPage() {
             ) : filteredStudents.length > 0 ? (
               filteredStudents.map((student) => (
                 <TableRow key={student.id}>
-                  <TableCell className="font-medium">{student.id}</TableCell>
+                  <TableCell className="font-medium">{student.nis}</TableCell>
                   <TableCell>
                     <div className="font-medium">{student.name}</div>
                     <div className="text-sm text-muted-foreground">{student.email}</div>
@@ -319,7 +318,7 @@ export default function StudentRecordsPage() {
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
         <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
            <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <DialogHeader>
                 <DialogTitle>
                   {formMode === 'add' ? 'Tambah Siswa Baru' : formMode === 'edit' ? 'Ubah Data Siswa' : 'Detail Data Siswa'}
@@ -328,63 +327,85 @@ export default function StudentRecordsPage() {
                   {formMode === 'add' ? 'Isi detail di bawah untuk menambahkan siswa baru.' : formMode === 'edit' ? 'Ubah informasi siswa di bawah ini.' : 'Lihat informasi detail siswa.'}
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid gap-4 py-4">
-                 <FormField
-                  control={form.control}
-                  name="nis"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>NIS</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Nomor Induk Siswa" {...field} disabled={formMode !== 'add'} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+              
+              <FormField
+                control={form.control}
+                name="nis"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>NIS</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Nomor Induk Siswa" {...field} disabled={formMode === 'view'} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nama Lengkap</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. John Doe" {...field} disabled={formMode === 'view'} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
                 <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input placeholder="student@gmail.com" {...field} disabled={formMode === 'view'} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+                <FormField
+                control={form.control}
+                name="class"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Kelas</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. X TKJ 1" {...field} disabled={formMode === 'view'} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
                   control={form.control}
-                  name="name"
+                  name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nama Lengkap</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g. John Doe" {...field} disabled={formMode === 'view'} />
-                      </FormControl>
+                      <FormLabel>Status</FormLabel>
+                       <Select onValueChange={field.onChange} defaultValue={field.value} disabled={formMode === 'view'}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Pilih status" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="Active">Aktif</SelectItem>
+                          <SelectItem value="Inactive">Tidak Aktif</SelectItem>
+                          <SelectItem value="Graduated">Lulus</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                 <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input placeholder="student@gmail.com" {...field} disabled={formMode === 'view'} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="class"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Kelas</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g. X TKJ 1" {...field} disabled={formMode === 'view'} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button type="button" variant="secondary">Batal</Button>
+                  <Button type="button" variant="secondary" onClick={handleFormClose}>Batal</Button>
                 </DialogClose>
                 {formMode !== 'view' && (
                   <Button type="submit" disabled={form.formState.isSubmitting}>

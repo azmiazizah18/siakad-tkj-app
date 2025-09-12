@@ -24,44 +24,9 @@ export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
-export const mockStudents: Student[] = [
-  { id: '0095254675', name: 'AHMAD DUDAYEV RAMONOV', email: 'ahmad@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0082580080', name: 'ALIKA NURUS SAADAH', email: 'alika@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0093544527', name: 'AZKA ISLAMY SYAHDIKA', email: 'azka@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0081436967', name: 'BILQIS BAHIRAH', email: 'bilqis@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0099899531', name: 'CEMPAKA KIRANA', email: 'cempaka@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0083327883', name: 'DEVINA AYUNINGTYAS', email: 'devina@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0088772695', name: 'DISTY ANJHANI', email: 'disty@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0095239991', name: 'EGI MAESAROH', email: 'egi@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0085198524', name: 'GHIFKA PRADIANTY SAID', email: 'ghifka@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0098871751', name: 'HAIKAL MULIAWAN', email: 'haikal@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0097936620', name: 'ISMI JAELANI', email: 'ismi@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0096473133', name: 'JUAN AHMAD THEODORIC', email: 'juan@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0097660240', name: 'LUTFIATUL MAULIDA', email: 'lutfiatul@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0094395875', name: 'MARIO RIZKIA NUGRAHA', email: 'mario@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '3089800473', name: 'MIFTAHUL HUDA', email: 'miftahul@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '3086852412', name: 'MUHAMMAD FARHAN DZULFIKAR', email: 'muhammad@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '3082628646', name: 'MUHAMMAD INTIZAR RAMADHAN SYAHID', email: 'muhammad@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0099809248', name: 'MYISHA ZAHRA PUTRI AISY HAKIM', email: 'myisha@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '3087178767', name: 'NAJLA AZKA PUTRI RAMADHANI', email: 'najla@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0084884102', name: 'NANDA DELIA PUTRI', email: 'nanda@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0099443015', name: 'RAFA RAMADHAN SURYA', email: 'rafa@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0083706155', name: 'RAMADHAN ARBI', email: 'ramadhan@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0088061746', name: 'RATU TASYA KUSUMA', email: 'ratu@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0094853770', name: 'RAVIKA ZULIANA', email: 'ravika@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0096503514', name: 'REZKY ADITYA', email: 'rezky@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0088895897', name: 'RIANG FAJAR FADHILAH', email: 'riang@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0093818716', name: 'RIFKA AZUMAR', email: 'rifka@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0094453402', name: 'SALWA HUMAIROH AFRIANI', email: 'salwa@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0093023417', name: 'SASKI RINJANI', email: 'saski@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0083492664', name: 'SEPTIAN RADITYA RACHMAN', email: 'septian@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0088050433', name: 'SITI KAELANI SALIMATUSSA\'A\'DAH', email: 'siti@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0088395428', name: 'SITI NURUL LAVZIAH', email: 'siti@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0086023492', name: 'SUCI RAHMAWATI', email: 'suci@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0095446152', name: 'TIARA CHINTYA FEBRIANA', email: 'tiara@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0089767559', name: 'VIO ALENTA PERDANA', email: 'vio@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0093412060', name: 'ZUFAR JIYADI', email: 'zufar@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' }
-];
+// This is now just for initial setup reference or fallback, 
+// as the main data will be fetched from Firestore.
+export const mockStudents: Student[] = [];
 
 export const mockLecturers: Lecturer[] = [
     { id: 'L001', name: 'Dr. Retno Wulandari', email: 'retno.w@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },

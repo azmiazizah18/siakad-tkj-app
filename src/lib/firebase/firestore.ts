@@ -1,14 +1,15 @@
 
 'use server';
 import { db } from './firebase';
-import { collection, getDocs, doc, addDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, addDoc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore';
 import type { Student } from '@/lib/types';
 
 const STUDENTS_COLLECTION = 'students';
 
 // Type for student data coming from Firestore
-type FirestoreStudent = Omit<Student, 'enrollmentDate'> & {
+type FirestoreStudent = Omit<Student, 'enrollmentDate' | 'id'> & {
   enrollmentDate: string; // Keep as string for simplicity with Firestore
+  nis: string;
 };
 
 
@@ -28,8 +29,9 @@ export async function getStudents(): Promise<Student[]> {
   }
 }
 
-export async function addStudent(studentData: Omit<Student, 'id' | 'enrollmentDate'> & { enrollmentDate: string }): Promise<Student> {
+export async function addStudent(studentData: Omit<Student, 'id'>): Promise<Student> {
   try {
+    // Let firestore generate the ID
     const docRef = await addDoc(collection(db, STUDENTS_COLLECTION), studentData);
     // Return the newly created student with its new Firestore ID
     return { id: docRef.id, ...studentData };
