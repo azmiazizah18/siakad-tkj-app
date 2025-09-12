@@ -50,12 +50,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { PlusCircle, Search, MoreHorizontal, Loader2, RefreshCw, Database } from "lucide-react";
+import { PlusCircle, Search, MoreHorizontal, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Student } from "@/lib/types";
+import { mockStudents } from "@/lib/mock-data";
 import { format } from "date-fns";
-import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus, seedStudents } from "@/lib/firebase/firestore";
-import { studentSeedData } from "@/lib/firebase/seed";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -74,7 +73,6 @@ type StudentFormValues = z.infer<typeof studentFormSchema>;
 export default function StudentRecordsPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSeeding, setIsSeeding] = useState(false);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formMode, setFormMode] = useState<"add" | "edit" | "view">("add");
@@ -92,25 +90,12 @@ export default function StudentRecordsPage() {
       nis: "",
     },
   });
-  
-  const fetchStudents = async () => {
-    setIsLoading(true);
-    try {
-      const studentsFromDb = await getStudents();
-      setStudents(studentsFromDb);
-    } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Gagal Mengambil Data",
-        description: "Tidak dapat mengambil data siswa dari database.",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }
 
   useEffect(() => {
-    fetchStudents();
+    // Simulate fetching data from an API
+    setIsLoading(true);
+    setStudents(mockStudents);
+    setIsLoading(false);
   }, []);
 
   const handleFormOpen = (mode: "add" | "edit" | "view", student?: Student) => {
@@ -138,9 +123,13 @@ export default function StudentRecordsPage() {
   };
 
   const onSubmit = async (data: StudentFormValues) => {
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 500));
+
     try {
       if (formMode === "add") {
-        const newStudentData: Omit<Student, 'id'> = {
+        const newStudent: Student = {
+          id: data.nis, // Using NIS as ID for this mock setup
           nis: data.nis,
           name: data.name,
           email: data.email,
@@ -148,21 +137,15 @@ export default function StudentRecordsPage() {
           status: data.status,
           enrollmentDate: format(new Date(), "yyyy-MM-dd"),
         };
-        await addStudent(newStudentData);
+        setStudents([newStudent, ...students]);
         toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
       } else if (formMode === "edit" && selectedStudent) {
-        const updatedData: Partial<Omit<Student, 'id'>> = {
-          nis: data.nis,
-          name: data.name,
-          email: data.email,
-          class: data.class,
-          status: data.status,
-        };
-        await updateStudent(selectedStudent.id, updatedData);
+        setStudents(students.map(s =>
+          s.id === selectedStudent.id ? { ...s, ...data } : s
+        ));
         toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
       }
       handleFormClose();
-      fetchStudents(); // Refresh data from firestore
     } catch (error) {
       console.error("Form submission error:", error);
       toast({
@@ -173,61 +156,15 @@ export default function StudentRecordsPage() {
     }
   };
   
-  const handleDelete = async (studentId: string) => {
-    try {
-      await deleteStudent(studentId);
-      setStudents(students.filter((student) => student.id !== studentId));
-      setStudentToDelete(null);
-      toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
-    } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Gagal Menghapus",
-        description: "Tidak dapat menghapus data siswa. Silakan coba lagi.",
-      });
-    }
+  const handleDelete = (studentId: string) => {
+    setStudents(students.filter((student) => student.id !== studentId));
+    setStudentToDelete(null);
+    toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
   };
   
-  const handleStatusChange = async (studentId: string, newStatus: Student['status']) => {
-    try {
-        await updateStudentStatus(studentId, newStatus);
-        setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
-        toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
-    } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Gagal Memperbarui Status",
-        description: "Gagal mengubah status siswa. Silakan coba lagi.",
-      });
-    }
-  };
-
-  const handleSeedDatabase = async () => {
-    setIsSeeding(true);
-    try {
-      if (students.length > 0) {
-         toast({
-          variant: "destructive",
-          title: "Database Sudah Berisi",
-          description: "Proses seed dibatalkan untuk menghindari data duplikat.",
-        });
-        return;
-      }
-      await seedStudents(studentSeedData);
-      toast({
-        title: "Database Seeded",
-        description: `${studentSeedData.length} siswa berhasil ditambahkan ke database.`
-      });
-      fetchStudents();
-    } catch (error) {
-       toast({
-        variant: "destructive",
-        title: "Gagal Melakukan Seeding",
-        description: "Tidak dapat menambahkan data siswa ke database.",
-      });
-    } finally {
-      setIsSeeding(false);
-    }
+  const handleStatusChange = (studentId: string, newStatus: Student['status']) => {
+    setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
+    toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
   };
 
   const filteredStudents = students.filter(
@@ -238,21 +175,11 @@ export default function StudentRecordsPage() {
 
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa dari database Firestore.">
-        <div className="flex gap-2">
-          <Button onClick={handleSeedDatabase} variant="outline" disabled={isLoading || isSeeding || students.length > 0}>
-            {isSeeding ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Database className="mr-2 h-4 w-4" />}
-            Seed Database
-          </Button>
-          <Button onClick={() => fetchStudents()} variant="outline" disabled={isLoading}>
-            <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
-          </Button>
-          <Button onClick={() => handleFormOpen("add")} disabled={isLoading}>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Tambah Siswa
-          </Button>
-        </div>
+      <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa.">
+        <Button onClick={() => handleFormOpen("add")}>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Tambah Siswa
+        </Button>
       </PageHeader>
       
       <div className="mb-4">
@@ -341,7 +268,7 @@ export default function StudentRecordsPage() {
             ) : (
                 <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
-                        Tidak ada data siswa. Klik "Seed Database" untuk menambahkan data awal atau "Tambah Siswa" untuk membuat siswa baru.
+                        Tidak ada data siswa ditemukan.
                     </TableCell>
                 </TableRow>
             )}
@@ -369,7 +296,7 @@ export default function StudentRecordsPage() {
                   <FormItem>
                     <FormLabel>NIS</FormLabel>
                     <FormControl>
-                      <Input placeholder="Nomor Induk Siswa" {...field} disabled={formMode === 'view'} />
+                      <Input placeholder="Nomor Induk Siswa" {...field} disabled={formMode !== 'add'} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -458,7 +385,7 @@ export default function StudentRecordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari database.
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari daftar.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -472,5 +399,3 @@ export default function StudentRecordsPage() {
     </div>
   );
 }
-
-    
