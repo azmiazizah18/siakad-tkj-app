@@ -53,11 +53,10 @@ import {
 import { PlusCircle, Search, MoreHorizontal, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Student } from "@/lib/types";
-import { mockStudents } from "@/lib/mock-data";
-import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus } from "@/lib/firebase/firestore";
 
 
 const studentFormSchema = z.object({
@@ -90,12 +89,16 @@ export default function StudentRecordsPage() {
       nis: "",
     },
   });
+  
+  const fetchStudents = async () => {
+    setIsLoading(true);
+    const studentsFromFirestore = await getStudents();
+    setStudents(studentsFromFirestore);
+    setIsLoading(false);
+  };
 
   useEffect(() => {
-    // Simulate fetching data from an API
-    setIsLoading(true);
-    setStudents(mockStudents);
-    setIsLoading(false);
+    fetchStudents();
   }, []);
 
   const handleFormOpen = (mode: "add" | "edit" | "view", student?: Student) => {
@@ -123,28 +126,15 @@ export default function StudentRecordsPage() {
   };
 
   const onSubmit = async (data: StudentFormValues) => {
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 500));
-
     try {
       if (formMode === "add") {
-        const newStudent: Student = {
-          id: data.nis, // Using NIS as ID for this mock setup
-          nis: data.nis,
-          name: data.name,
-          email: data.email,
-          class: data.class,
-          status: data.status,
-          enrollmentDate: format(new Date(), "yyyy-MM-dd"),
-        };
-        setStudents([newStudent, ...students]);
+        await addStudent(data);
         toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
       } else if (formMode === "edit" && selectedStudent) {
-        setStudents(students.map(s =>
-          s.id === selectedStudent.id ? { ...s, ...data } : s
-        ));
+        await updateStudent(selectedStudent.id, data);
         toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
       }
+      await fetchStudents(); // Re-fetch data to show the latest changes
       handleFormClose();
     } catch (error) {
       console.error("Form submission error:", error);
@@ -156,15 +146,25 @@ export default function StudentRecordsPage() {
     }
   };
   
-  const handleDelete = (studentId: string) => {
-    setStudents(students.filter((student) => student.id !== studentId));
-    setStudentToDelete(null);
-    toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
+  const handleDelete = async (studentId: string) => {
+    try {
+        await deleteStudent(studentId);
+        await fetchStudents();
+        setStudentToDelete(null);
+        toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
+    } catch (error) {
+        toast({ variant: "destructive", title: "Gagal Menghapus", description: "Tidak dapat menghapus data siswa."});
+    }
   };
   
-  const handleStatusChange = (studentId: string, newStatus: Student['status']) => {
-    setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
-    toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
+  const handleStatusChange = async (studentId: string, newStatus: Student['status']) => {
+    try {
+        await updateStudentStatus(studentId, newStatus);
+        await fetchStudents();
+        toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
+    } catch (error) {
+        toast({ variant: "destructive", title: "Gagal Memperbarui", description: "Tidak dapat mengubah status siswa."});
+    }
   };
 
   const filteredStudents = students.filter(
@@ -268,7 +268,7 @@ export default function StudentRecordsPage() {
             ) : (
                 <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
-                        Tidak ada data siswa ditemukan.
+                        Tidak ada data siswa ditemukan. Mulai tambahkan siswa baru.
                     </TableCell>
                 </TableRow>
             )}
@@ -385,7 +385,7 @@ export default function StudentRecordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari daftar.
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari database.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
