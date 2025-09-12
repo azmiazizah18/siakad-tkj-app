@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,8 +23,96 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import type { User } from "@/lib/types";
+import { users } from "@/lib/users";
+import { Skeleton } from "@/components/ui/skeleton";
+
+type UserRole = "admin" | "lecturer" | "student" | "unknown";
+
+function getUserForRole(role: UserRole): User | null {
+  switch (role) {
+    case "admin":
+      return users.find(u => u.role === "admin") || null;
+    case "lecturer":
+      return users.find(u => u.role === "lecturer") || null;
+    case "student":
+      return users.find(u => u.role === "student") || null;
+    default:
+      return null;
+  }
+}
 
 export default function SettingsPage() {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let role: UserRole = "unknown";
+    if (pathname.startsWith("/dashboard/admin")) {
+      role = "admin";
+    } else if (pathname.startsWith("/dashboard/lecturer")) {
+      role = "lecturer";
+    } else if (pathname.startsWith("/dashboard/student")) {
+      role = "student";
+    }
+    setCurrentUser(getUserForRole(role));
+    setIsMounted(true);
+  }, [pathname]);
+
+  if (!isMounted || !currentUser) {
+    return (
+       <div className="container mx-auto py-4">
+        <PageHeader
+          title="Pengaturan"
+          description="Kelola pengaturan akun dan preferensi aplikasi Anda."
+        />
+        <div className="max-w-3xl mx-auto space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Profil Pengguna</CardTitle>
+                    <CardDescription>
+                        Perbarui informasi pribadi Anda.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="name">Nama Lengkap</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Alamat Email</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="current-password">Password Saat Ini</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="new-password">Password Baru</Label>
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                </CardContent>
+                <CardFooter className="border-t px-6 py-4">
+                    <Button disabled>Simpan Perubahan</Button>
+                </CardFooter>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Preferensi Tampilan</CardTitle>
+                    <CardDescription>
+                    Sesuaikan tampilan dan nuansa aplikasi.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Skeleton className="h-10 w-[240px]" />
+                </CardContent>
+             </Card>
+        </div>
+      </div>
+    )
+  }
+
 
   return (
     <div className="container mx-auto py-4">
@@ -41,11 +131,11 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nama Lengkap</Label>
-              <Input id="name" defaultValue="Budi Susanto" />
+              <Input id="name" defaultValue={currentUser.name} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Alamat Email</Label>
-              <Input id="email" type="email" defaultValue="student@gmail.com" disabled />
+              <Input id="email" type="email" defaultValue={currentUser.email} disabled />
               <p className="text-xs text-muted-foreground">
                 Email tidak dapat diubah.
               </p>
