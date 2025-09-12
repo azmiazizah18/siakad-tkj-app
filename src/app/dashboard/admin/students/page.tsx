@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,15 +18,34 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { PlusCircle, Search, MoreHorizontal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { mockStudents } from "@/lib/mock-data";
+import { mockStudents as initialStudents } from "@/lib/mock-data";
+import type { Student } from "@/lib/types";
 
 export default function StudentRecordsPage() {
+  const [students, setStudents] = useState<Student[]>(initialStudents);
+  const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
+
+  const handleDelete = (studentId: string) => {
+    setStudents(students.filter((student) => student.id !== studentId));
+    setStudentToDelete(null);
+  };
+
   return (
     <div className="container mx-auto py-4">
       <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa.">
-        <Button>
+        <Button disabled>
           <PlusCircle className="mr-2 h-4 w-4" />
           Tambah Siswa
         </Button>
@@ -49,7 +71,7 @@ export default function StudentRecordsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockStudents.map((student) => (
+            {students.map((student) => (
               <TableRow key={student.id}>
                 <TableCell className="font-medium">{student.id}</TableCell>
                 <TableCell>
@@ -71,9 +93,14 @@ export default function StudentRecordsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
-                      <DropdownMenuItem>Ubah</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                      <DropdownMenuItem disabled>Lihat Detail</DropdownMenuItem>
+                      <DropdownMenuItem disabled>Ubah</DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="text-destructive"
+                        onSelect={() => setStudentToDelete(student)}
+                      >
+                        Hapus
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -82,6 +109,23 @@ export default function StudentRecordsPage() {
           </TableBody>
         </Table>
       </div>
+      
+      <AlertDialog open={!!studentToDelete} onOpenChange={() => setStudentToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa secara permanen.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Batal</AlertDialogCancel>
+            <AlertDialogAction onClick={() => studentToDelete && handleDelete(studentToDelete.id)}>
+              Ya, Hapus
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
