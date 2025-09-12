@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +20,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
@@ -28,24 +32,117 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { PlusCircle, Search, MoreHorizontal } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { PlusCircle, Search, MoreHorizontal, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { mockStudents as initialStudents } from "@/lib/mock-data";
 import type { Student } from "@/lib/types";
+import { format } from "date-fns";
+
+const studentSchema = z.object({
+  id: z.string().min(1, { message: "NIS tidak boleh kosong." }),
+  name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
+  email: z.string().email({ message: "Format email tidak valid." }),
+  class: z.string().min(1, { message: "Kelas tidak boleh kosong." }),
+  status: z.enum(["Active", "Inactive", "Graduated"]),
+});
+
+type StudentFormValues = z.infer<typeof studentSchema>;
 
 export default function StudentRecordsPage() {
   const [students, setStudents] = useState<Student[]>(initialStudents);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [formMode, setFormMode] = useState<"add" | "edit" | "view">("add");
+  const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const form = useForm<StudentFormValues>({
+    resolver: zodResolver(studentSchema),
+    defaultValues: {
+      id: "",
+      name: "",
+      email: "",
+      class: "",
+      status: "Active",
+    },
+  });
+
+  const handleFormOpen = (mode: "add" | "edit" | "view", student?: Student) => {
+    setFormMode(mode);
+    if (student) {
+      setSelectedStudent(student);
+      form.reset({
+        id: student.id,
+        name: student.name,
+        email: student.email,
+        class: student.class,
+        status: student.status,
+      });
+    } else {
+      setSelectedStudent(null);
+      form.reset({ id: "", name: "", email: "", class: "", status: "Active" });
+    }
+    setIsFormOpen(true);
+  };
+
+  const handleFormClose = () => {
+    setIsFormOpen(false);
+    setSelectedStudent(null);
+  };
+
+  const onSubmit = (data: StudentFormValues) => {
+    if (formMode === "add") {
+      const newStudent: Student = {
+        ...data,
+        enrollmentDate: format(new Date(), "yyyy-MM-dd"),
+      };
+      setStudents([newStudent, ...students]);
+    } else if (formMode === "edit" && selectedStudent) {
+      setStudents(
+        students.map((s) =>
+          s.id === selectedStudent.id ? { ...s, ...data } : s
+        )
+      );
+    }
+    handleFormClose();
+  };
 
   const handleDelete = (studentId: string) => {
     setStudents(students.filter((student) => student.id !== studentId));
     setStudentToDelete(null);
   };
+  
+  const handleStatusChange = (studentId: string, newStatus: Student['status']) => {
+    setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
+  };
+
+  const filteredStudents = students.filter(
+    (student) =>
+      student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      student.id.includes(searchTerm)
+  );
 
   return (
     <div className="container mx-auto py-4">
       <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa.">
-        <Button disabled>
+        <Button onClick={() => handleFormOpen("add")}>
           <PlusCircle className="mr-2 h-4 w-4" />
           Tambah Siswa
         </Button>
@@ -54,7 +151,12 @@ export default function StudentRecordsPage() {
       <div className="mb-4">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Cari siswa berdasarkan nama atau NIS..." className="pl-10" />
+          <Input 
+            placeholder="Cari siswa berdasarkan nama atau NIS..." 
+            className="pl-10"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
       </div>
 
@@ -71,7 +173,7 @@ export default function StudentRecordsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {students.map((student) => (
+            {filteredStudents.map((student) => (
               <TableRow key={student.id}>
                 <TableCell className="font-medium">{student.id}</TableCell>
                 <TableCell>
@@ -81,7 +183,11 @@ export default function StudentRecordsPage() {
                 <TableCell>{student.class}</TableCell>
                 <TableCell>{student.enrollmentDate}</TableCell>
                 <TableCell>
-                  <Badge variant={student.status === 'Active' ? 'default' : 'secondary'} className={student.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-gray-100 text-gray-800'}>
+                  <Badge variant={student.status === 'Active' ? 'default' : 'secondary'} className={
+                      student.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' 
+                      : student.status === 'Inactive' ? 'bg-gray-100 text-gray-800' 
+                      : 'bg-red-100 text-red-800'
+                    }>
                     {student.status}
                   </Badge>
                 </TableCell>
@@ -93,8 +199,12 @@ export default function StudentRecordsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem disabled>Lihat Detail</DropdownMenuItem>
-                      <DropdownMenuItem disabled>Ubah</DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => handleFormOpen("view", student)}>Lihat Detail</DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => handleFormOpen("edit", student)}>Ubah</DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                       <DropdownMenuItem onSelect={() => handleStatusChange(student.id, student.status === 'Active' ? 'Inactive' : 'Active')}>
+                        {student.status === 'Active' ? 'Jadikan Tidak Aktif' : 'Jadikan Aktif'}
+                      </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"
                         onSelect={() => setStudentToDelete(student)}
@@ -109,13 +219,95 @@ export default function StudentRecordsPage() {
           </TableBody>
         </Table>
       </div>
+
+      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
+           <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+              <DialogHeader>
+                <DialogTitle>
+                  {formMode === 'add' ? 'Tambah Siswa Baru' : formMode === 'edit' ? 'Ubah Data Siswa' : 'Detail Data Siswa'}
+                </DialogTitle>
+                <DialogDescription>
+                  {formMode === 'add' ? 'Isi detail di bawah untuk menambahkan siswa baru.' : formMode === 'edit' ? 'Ubah informasi siswa di bawah ini.' : 'Lihat informasi detail siswa.'}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                 <FormField
+                  control={form.control}
+                  name="id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>NIS</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Nomor Induk Siswa" {...field} disabled={formMode !== 'add'} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nama Lengkap</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g. John Doe" {...field} disabled={formMode === 'view'} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="student@gmail.com" {...field} disabled={formMode === 'view'} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="class"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Kelas</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g. X TKJ 1" {...field} disabled={formMode === 'view'} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">Batal</Button>
+                </DialogClose>
+                {formMode !== 'view' && (
+                  <Button type="submit" disabled={form.formState.isSubmitting}>
+                    {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Simpan
+                  </Button>
+                )}
+              </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
       
       <AlertDialog open={!!studentToDelete} onOpenChange={() => setStudentToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa secara permanen.
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
