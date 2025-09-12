@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,8 +22,15 @@ import {
 import { PlusCircle, Search, MoreHorizontal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { mockLecturers } from "@/lib/mock-data";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function LecturerRecordsPage() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <div className="container mx-auto py-4">
       <PageHeader title="Data Guru" description="Kelola data dan informasi guru.">
@@ -51,36 +60,52 @@ export default function LecturerRecordsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {mockLecturers.map((lecturer) => (
-              <TableRow key={lecturer.id}>
-                <TableCell className="font-medium">{lecturer.id}</TableCell>
-                <TableCell>
-                  <div className="font-medium">{lecturer.name}</div>
-                  <div className="text-sm text-muted-foreground">{lecturer.email}</div>
-                </TableCell>
-                <TableCell>{lecturer.subject}</TableCell>
-                <TableCell>{lecturer.hireDate}</TableCell>
-                <TableCell>
-                  <Badge variant={lecturer.status === 'Active' ? 'default' : 'secondary'} className={lecturer.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-gray-100 text-gray-800'}>
-                    {lecturer.status}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
-                      <DropdownMenuItem>Ubah</DropdownMenuItem>
-                      <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
+            {!isMounted ? (
+              Array.from({ length: 3 }).map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell><Skeleton className="h-5 w-16" /></TableCell>
+                  <TableCell>
+                     <Skeleton className="h-5 w-40 mb-2" />
+                     <Skeleton className="h-4 w-48" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                  <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+              ))
+            ) : (
+              mockLecturers.map((lecturer) => (
+                <TableRow key={lecturer.id}>
+                  <TableCell className="font-medium">{lecturer.id}</TableCell>
+                  <TableCell>
+                    <div className="font-medium">{lecturer.name}</div>
+                    <div className="text-sm text-muted-foreground">{lecturer.email}</div>
+                  </TableCell>
+                  <TableCell>{lecturer.subject}</TableCell>
+                  <TableCell>{lecturer.hireDate}</TableCell>
+                  <TableCell>
+                    <Badge variant={lecturer.status === 'Active' ? 'default' : 'secondary'} className={lecturer.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-gray-100 text-gray-800'}>
+                      {lecturer.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem>Lihat Detail</DropdownMenuItem>
+                        <DropdownMenuItem>Ubah</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Hapus</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </div>
