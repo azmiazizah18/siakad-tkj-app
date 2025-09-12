@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from 'react';
 import { Bell, UserCircle, LogOut, Settings, Menu } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +26,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export function DashboardHeader() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
       <div className="lg:hidden">
@@ -52,8 +59,17 @@ export function DashboardHeader() {
         {/* Can add breadcrumbs or page title here */}
       </div>
       <div className="flex items-center gap-4">
-        <NotificationBell />
-        <UserMenu />
+        {isMounted ? (
+          <>
+            <NotificationBell />
+            <UserMenu />
+          </>
+        ) : (
+          <>
+            <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
+            <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
+          </>
+        )}
       </div>
     </header>
   );
