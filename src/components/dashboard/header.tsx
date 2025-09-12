@@ -25,6 +25,10 @@ import { SidebarNav } from './sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+function Skeleton({ className }: { className?: string }) {
+  return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
+}
+
 export function DashboardHeader() {
   const [isMounted, setIsMounted] = useState(false);
 
@@ -78,11 +82,6 @@ export function DashboardHeader() {
     </header>
   );
 }
-
-function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
-}
-
 
 function NotificationBell() {
   return (
