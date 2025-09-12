@@ -60,13 +60,7 @@ export const mockStudents: Student[] = [
   { id: '0086023492', name: 'SUCI RAHMAWATI', email: 'suci@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
   { id: '0095446152', name: 'TIARA CHINTYA FEBRIANA', email: 'tiara@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
   { id: '0089767559', name: 'VIO ALENTA PERDANA', email: 'vio@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: '0093412060', name: 'ZUFAR JIYADI', email: 'zufar@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' },
-  { id: 'S001', name: 'Ahmad Budi', email: 'ahmad.b@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S002', name: 'Siti Aminah', email: 'siti.a@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S003', name: 'Cahyo Dewo', email: 'cahyo.d@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S004', name: 'Dian Lestari', email: 'dian.l@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S005', name: 'Eko Santoso', email: 'eko.s@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' },
-  { id: 'S006', name: 'Fitriani Indah', email: 'fitriani.i@gmail.com', class: 'XI TKJ', enrollmentDate: '2022-07-15', status: 'Active' }
+  { id: '0093412060', name: 'ZUFAR JIYADI', email: 'zufar@gmail.com', class: 'X TKJ 1', enrollmentDate: '2025-07-14', status: 'Active' }
 ];
 
 export const mockLecturers: Lecturer[] = [
