@@ -35,7 +35,8 @@ export function DashboardHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
       <div className="lg:hidden">
-        <Sheet>
+        {isMounted ? (
+          <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
@@ -54,6 +55,9 @@ export function DashboardHeader() {
               </div>
             </SheetContent>
           </Sheet>
+        ) : (
+          <Skeleton className="h-8 w-8" />
+        )}
       </div>
       <div className="flex-1">
         {/* Can add breadcrumbs or page title here */}
@@ -66,13 +70,17 @@ export function DashboardHeader() {
           </>
         ) : (
           <>
-            <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
-            <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
+            <Skeleton className="h-8 w-8 rounded-full" />
+            <Skeleton className="h-8 w-8 rounded-full" />
           </>
         )}
       </div>
     </header>
   );
+}
+
+function Skeleton({ className }: { className?: string }) {
+  return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
 }
 
 
