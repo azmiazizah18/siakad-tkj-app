@@ -45,7 +45,7 @@ export default function SettingsPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Alamat Email</Label>
-              <Input id="email" type="email" defaultValue="student@example.com" disabled />
+              <Input id="email" type="email" defaultValue="student@gmail.com" disabled />
               <p className="text-xs text-muted-foreground">
                 Email tidak dapat diubah.
               </p>

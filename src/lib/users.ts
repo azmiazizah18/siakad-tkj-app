@@ -3,19 +3,19 @@ import type { User } from './types';
 
 export const users: User[] = [
   {
-    email: 'admin@example.com',
+    email: 'admin@gmail.com',
     password: 'password123',
     role: 'admin',
     name: 'Admin User',
   },
   {
-    email: 'lecturer@example.com',
+    email: 'lecturer@gmail.com',
     password: 'password123',
     role: 'lecturer',
     name: 'Lecturer User',
   },
   {
-    email: 'student@example.com',
+    email: 'student@gmail.com',
     password: 'password123',
     role: 'student',
     name: 'Student User',
@@ -27,4 +27,3 @@ export const users: User[] = [
     name: 'Nurazmi Dhimas Azizah',
   },
 ];
-

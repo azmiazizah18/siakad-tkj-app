@@ -98,7 +98,7 @@ function LoginForm() {
                   <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="you@example.com"
+                      placeholder="you@gmail.com"
                       {...field}
                       disabled={isLoading}
                     />
