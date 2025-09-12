@@ -30,16 +30,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 type UserRole = "admin" | "lecturer" | "student" | "unknown";
 
 function getUserForRole(role: UserRole): User | null {
-  switch (role) {
-    case "admin":
-      return users.find(u => u.role === "admin") || null;
-    case "lecturer":
-      return users.find(u => u.role === "lecturer") || null;
-    case "student":
-      return users.find(u => u.role === "student") || null;
-    default:
-      return null;
-  }
+  // This logic now more robustly finds the user based on the role.
+  // In a real app, this might be an API call `getUser(userId)`.
+  const user = users.find(u => u.role === role);
+  return user || null;
 }
 
 export default function SettingsPage() {
@@ -48,14 +42,36 @@ export default function SettingsPage() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // A more robust way to get the role would be from a global context/session.
+    // For this prototype, we will infer the role from the URL.
     let role: UserRole = "unknown";
+    
+    // On login, we should be setting this value.
+    // For now, let's just make the settings page work based on URL.
     if (pathname.startsWith("/dashboard/admin")) {
       role = "admin";
     } else if (pathname.startsWith("/dashboard/lecturer")) {
       role = "lecturer";
     } else if (pathname.startsWith("/dashboard/student")) {
       role = "student";
+    } else if (pathname === '/dashboard/settings') {
+        // This is a tricky case. If navigated directly, we don't have role context.
+        // A real app would get the role from a session. For this prototype,
+        // we can try to guess from document.referrer or default to one.
+        // Let's check referrer and then default to admin.
+        const referrer = typeof window !== 'undefined' ? document.referrer : '';
+        if (referrer.includes('/dashboard/admin')) {
+            role = 'admin';
+        } else if (referrer.includes('/dashboard/lecturer')) {
+            role = 'lecturer';
+        } else if (referrer.includes('/dashboard/student')) {
+            role = 'student';
+        } else {
+            role = 'admin'; // Default fallback
+        }
     }
+
+
     setCurrentUser(getUserForRole(role));
     setIsMounted(true);
   }, [pathname]);
