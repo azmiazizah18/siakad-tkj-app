@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 
 export type NavItem = {
@@ -8,7 +9,7 @@ export type NavItem = {
 };
 
 export type Student = {
-  id: string;
+  id: string; // This will now be the Firestore document ID
   name: string;
   email: string;
   class: string;

@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -49,47 +50,72 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { PlusCircle, Search, MoreHorizontal, Loader2 } from "lucide-react";
+import { PlusCircle, Search, MoreHorizontal, Loader2, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { mockStudents as initialStudents } from "@/lib/mock-data";
 import type { Student } from "@/lib/types";
 import { format } from "date-fns";
+import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus } from "@/lib/firebase/firestore";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const studentSchema = z.object({
-  id: z.string().min(1, { message: "NIS tidak boleh kosong." }),
+// Updated schema: ID is no longer part of the form for adding
+const studentFormSchema = z.object({
   name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
   email: z.string().email({ message: "Format email tidak valid." }),
   class: z.string().min(1, { message: "Kelas tidak boleh kosong." }),
   status: z.enum(["Active", "Inactive", "Graduated"]),
+  nis: z.string().min(1, { message: "NIS tidak boleh kosong." }),
 });
 
-type StudentFormValues = z.infer<typeof studentSchema>;
+type StudentFormValues = z.infer<typeof studentFormSchema>;
 
 export default function StudentRecordsPage() {
-  const [students, setStudents] = useState<Student[]>(initialStudents);
+  const [students, setStudents] = useState<Student[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formMode, setFormMode] = useState<"add" | "edit" | "view">("add");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const { toast } = useToast();
 
   const form = useForm<StudentFormValues>({
-    resolver: zodResolver(studentSchema),
+    resolver: zodResolver(studentFormSchema),
     defaultValues: {
-      id: "",
       name: "",
       email: "",
       class: "",
       status: "Active",
+      nis: "",
     },
   });
+  
+  const fetchStudents = async () => {
+    setIsLoading(true);
+    try {
+      const studentsFromDb = await getStudents();
+      setStudents(studentsFromDb);
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Gagal Mengambil Data",
+        description: "Tidak dapat mengambil data siswa dari database.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchStudents();
+  }, []);
 
   const handleFormOpen = (mode: "add" | "edit" | "view", student?: Student) => {
     setFormMode(mode);
     if (student) {
       setSelectedStudent(student);
       form.reset({
-        id: student.id,
+        nis: student.id, // Firestore ID is used as NIS in this context
         name: student.name,
         email: student.email,
         class: student.class,
@@ -97,7 +123,7 @@ export default function StudentRecordsPage() {
       });
     } else {
       setSelectedStudent(null);
-      form.reset({ id: "", name: "", email: "", class: "", status: "Active" });
+      form.reset({ nis: "", name: "", email: "", class: "", status: "Active" });
     }
     setIsFormOpen(true);
   };
@@ -107,30 +133,72 @@ export default function StudentRecordsPage() {
     setSelectedStudent(null);
   };
 
-  const onSubmit = (data: StudentFormValues) => {
-    if (formMode === "add") {
-      const newStudent: Student = {
-        ...data,
-        enrollmentDate: format(new Date(), "yyyy-MM-dd"),
-      };
-      setStudents([newStudent, ...students]);
-    } else if (formMode === "edit" && selectedStudent) {
-      setStudents(
-        students.map((s) =>
-          s.id === selectedStudent.id ? { ...s, ...data } : s
-        )
-      );
+  const onSubmit = async (data: StudentFormValues) => {
+    try {
+      if (formMode === "add") {
+        const newStudentData = {
+          name: data.name,
+          email: data.email,
+          class: data.class,
+          status: data.status,
+          enrollmentDate: format(new Date(), "yyyy-MM-dd"),
+          // The form's 'nis' field is used as the document ID in firestore
+          id: data.nis,
+        };
+        // In a real Firestore scenario, you'd use a dedicated function to add a document with a specific ID
+        // For this implementation, we simulate it by creating a new student object
+        const newStudent: Student = { ...newStudentData };
+        await addStudent(newStudent);
+        setStudents([newStudent, ...students]);
+        toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
+      } else if (formMode === "edit" && selectedStudent) {
+        const updatedData = { ...data };
+        await updateStudent(selectedStudent.id, updatedData);
+        setStudents(
+          students.map((s) =>
+            s.id === selectedStudent.id ? { ...s, ...updatedData } : s
+          )
+        );
+        toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
+      }
+      handleFormClose();
+      fetchStudents(); // Refresh data from firestore
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Terjadi Kesalahan",
+        description: "Gagal menyimpan data siswa. Silakan coba lagi.",
+      });
     }
-    handleFormClose();
-  };
-
-  const handleDelete = (studentId: string) => {
-    setStudents(students.filter((student) => student.id !== studentId));
-    setStudentToDelete(null);
   };
   
-  const handleStatusChange = (studentId: string, newStatus: Student['status']) => {
-    setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
+  const handleDelete = async (studentId: string) => {
+    try {
+      await deleteStudent(studentId);
+      setStudents(students.filter((student) => student.id !== studentId));
+      setStudentToDelete(null);
+      toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Gagal Menghapus",
+        description: "Tidak dapat menghapus data siswa. Silakan coba lagi.",
+      });
+    }
+  };
+  
+  const handleStatusChange = async (studentId: string, newStatus: Student['status']) => {
+    try {
+        await updateStudentStatus(studentId, newStatus);
+        setStudents(students.map(s => s.id === studentId ? { ...s, status: newStatus } : s));
+        toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
+    } catch (error) {
+       toast({
+        variant: "destructive",
+        title: "Gagal Memperbarui Status",
+        description: "Gagal mengubah status siswa. Silakan coba lagi.",
+      });
+    }
   };
 
   const filteredStudents = students.filter(
@@ -141,11 +209,17 @@ export default function StudentRecordsPage() {
 
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa.">
-        <Button onClick={() => handleFormOpen("add")}>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Tambah Siswa
-        </Button>
+      <PageHeader title="Data Siswa" description="Kelola data dan informasi siswa dari database Firestore.">
+        <div className="flex gap-2">
+          <Button onClick={() => fetchStudents()} variant="outline" disabled={isLoading}>
+            <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh
+          </Button>
+          <Button onClick={() => handleFormOpen("add")} disabled={isLoading}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Tambah Siswa
+          </Button>
+        </div>
       </PageHeader>
       
       <div className="mb-4">
@@ -173,49 +247,71 @@ export default function StudentRecordsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredStudents.map((student) => (
-              <TableRow key={student.id}>
-                <TableCell className="font-medium">{student.id}</TableCell>
-                <TableCell>
-                  <div className="font-medium">{student.name}</div>
-                  <div className="text-sm text-muted-foreground">{student.email}</div>
-                </TableCell>
-                <TableCell>{student.class}</TableCell>
-                <TableCell>{student.enrollmentDate}</TableCell>
-                <TableCell>
-                  <Badge variant={student.status === 'Active' ? 'default' : 'secondary'} className={
-                      student.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' 
-                      : student.status === 'Inactive' ? 'bg-gray-100 text-gray-800' 
-                      : 'bg-red-100 text-red-800'
-                    }>
-                    {student.status}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onSelect={() => handleFormOpen("view", student)}>Lihat Detail</DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => handleFormOpen("edit", student)}>Ubah</DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                       <DropdownMenuItem onSelect={() => handleStatusChange(student.id, student.status === 'Active' ? 'Inactive' : 'Active')}>
-                        {student.status === 'Active' ? 'Jadikan Tidak Aktif' : 'Jadikan Aktif'}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="text-destructive"
-                        onSelect={() => setStudentToDelete(student)}
-                      >
-                        Hapus
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
+            {isLoading ? (
+              Array.from({ length: 5 }).map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell>
+                     <Skeleton className="h-5 w-40 mb-2" />
+                     <Skeleton className="h-4 w-48" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-20" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                  <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+              ))
+            ) : filteredStudents.length > 0 ? (
+              filteredStudents.map((student) => (
+                <TableRow key={student.id}>
+                  <TableCell className="font-medium">{student.id}</TableCell>
+                  <TableCell>
+                    <div className="font-medium">{student.name}</div>
+                    <div className="text-sm text-muted-foreground">{student.email}</div>
+                  </TableCell>
+                  <TableCell>{student.class}</TableCell>
+                  <TableCell>{student.enrollmentDate}</TableCell>
+                  <TableCell>
+                    <Badge variant={student.status === 'Active' ? 'default' : 'secondary'} className={
+                        student.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' 
+                        : student.status === 'Inactive' ? 'bg-gray-100 text-gray-800' 
+                        : 'bg-red-100 text-red-800'
+                      }>
+                      {student.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onSelect={() => handleFormOpen("view", student)}>Lihat Detail</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => handleFormOpen("edit", student)}>Ubah</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onSelect={() => handleStatusChange(student.id, student.status === 'Active' ? 'Inactive' : 'Active')}>
+                          {student.status === 'Active' ? 'Jadikan Tidak Aktif' : 'Jadikan Aktif'}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-destructive"
+                          onSelect={() => setStudentToDelete(student)}
+                        >
+                          Hapus
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+                <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center">
+                        Tidak ada data siswa. Silakan tambahkan siswa baru.
+                    </TableCell>
+                </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>
@@ -235,7 +331,7 @@ export default function StudentRecordsPage() {
               <div className="grid gap-4 py-4">
                  <FormField
                   control={form.control}
-                  name="id"
+                  name="nis"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>NIS</FormLabel>
@@ -307,7 +403,7 @@ export default function StudentRecordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen.
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari database.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
