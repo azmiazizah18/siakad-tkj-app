@@ -22,6 +22,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../u
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function DashboardHeader() {
   return (
@@ -98,6 +99,17 @@ function NotificationBell() {
 }
 
 function UserMenu() {
+    const pathname = usePathname();
+    
+    let accountLabel = "My Account";
+    if (pathname.startsWith('/dashboard/admin')) {
+      accountLabel = 'Administrator';
+    } else if (pathname.startsWith('/dashboard/lecturer')) {
+      accountLabel = 'Lecturer';
+    } else if (pathname.startsWith('/dashboard/student')) {
+      accountLabel = 'Student';
+    }
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -112,7 +124,7 @@ function UserMenu() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuLabel>{accountLabel}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/dashboard/settings">
