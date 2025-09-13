@@ -23,12 +23,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, GraduationCap, Info } from "lucide-react";
+import { Loader2, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -141,19 +140,6 @@ function LoginPageContent() {
           </div>
         </CardFooter>
       </Card>
-
-      <Alert className="mt-6">
-        <Info className="h-4 w-4" />
-        <AlertTitle>Demo Accounts</AlertTitle>
-        <AlertDescription className="text-xs">
-          <ul className="list-disc pl-4 space-y-1 mt-2">
-            <li><b>Admin:</b> admin@gmail.com</li>
-            <li><b>Guru:</b> lecturer@gmail.com</li>
-            <li><b>Siswa:</b> student@gmail.com</li>
-          </ul>
-          <p className="mt-2">Password untuk semua akun: <b>password123</b></p>
-        </AlertDescription>
-      </Alert>
     </div>
   );
 }
