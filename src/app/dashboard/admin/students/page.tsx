@@ -69,7 +69,54 @@ const studentFormSchema = z.object({
 
 type StudentFormValues = z.infer<typeof studentFormSchema>;
 
+function PageSkeleton() {
+  return (
+    <div className="container mx-auto py-4">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <Skeleton className="h-9 w-48 mb-2" />
+          <Skeleton className="h-5 w-72" />
+        </div>
+        <Skeleton className="h-10 w-36" />
+      </div>
+      <div className="mb-4">
+        <Skeleton className="h-10 w-full" />
+      </div>
+      <div className="rounded-lg border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>NIS</TableHead>
+              <TableHead>Nama</TableHead>
+              <TableHead>Kelas</TableHead>
+              <TableHead>Tanggal Pendaftaran</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead><span className="sr-only">Aksi</span></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {Array.from({ length: 5 }).map((_, i) => (
+              <TableRow key={i}>
+                <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                <TableCell>
+                   <Skeleton className="h-5 w-40 mb-2" />
+                   <Skeleton className="h-4 w-48" />
+                </TableCell>
+                <TableCell><Skeleton className="h-5 w-20" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
+                <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}
+
 export default function StudentRecordsPage() {
+  const [isMounted, setIsMounted] = useState(false);
   const [students, setStudents] = useState<Student[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
@@ -90,9 +137,8 @@ export default function StudentRecordsPage() {
     },
   });
   
-  // Simulate fetching data
   useEffect(() => {
-    setIsLoading(true);
+    setIsMounted(true);
     // In a real app, you'd fetch from an API. Here, we use mock data.
     setTimeout(() => {
       setStudents(mockStudents);
@@ -161,6 +207,10 @@ export default function StudentRecordsPage() {
       student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       student.nis.includes(searchTerm)
   );
+
+  if (!isMounted) {
+    return <PageSkeleton />;
+  }
 
   return (
     <div className="container mx-auto py-4">
