@@ -23,11 +23,12 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, GraduationCap } from "lucide-react";
+import { Loader2, GraduationCap, Info } from "lucide-react";
 import Link from "next/link";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -72,73 +73,88 @@ function LoginPageContent() {
   };
 
   return (
-    <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-      <CardHeader className="text-center">
-        <div className="mx-auto mb-2 flex items-center justify-center gap-3">
-          <GraduationCap className="h-10 w-10 text-primary" />
-          <div className="text-left">
-            <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
-            <CardDescription>SMKN 1 Karawang</CardDescription>
+    <div className="w-full max-w-md">
+      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-2 flex items-center justify-center gap-3">
+            <GraduationCap className="h-10 w-10 text-primary" />
+            <div className="text-left">
+              <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
+              <CardDescription>SMKN 1 Karawang</CardDescription>
+            </div>
           </div>
-        </div>
-        <p className="text-sm text-muted-foreground">Sign in to your account</p>
-      </CardHeader>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="space-y-4">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="you@gmail.com"
-                      {...field}
-                      disabled={isLoading}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="password"
-                      placeholder="••••••••"
-                      {...field}
-                      disabled={isLoading}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </CardContent>
-          <CardFooter>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Sign In
-            </Button>
-          </CardFooter>
-        </form>
-      </Form>
-      <CardFooter className="flex-col gap-4 pt-4">
-        <div className="text-center text-sm">
-          Don't have an account?{" "}
-          <Link href="/signup" className="text-primary hover:underline">
-            Sign Up
-          </Link>
-        </div>
-      </CardFooter>
-    </Card>
+          <p className="text-sm text-muted-foreground">Sign in to your account</p>
+        </CardHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="you@gmail.com"
+                        {...field}
+                        disabled={isLoading}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        placeholder="••••••••"
+                        {...field}
+                        disabled={isLoading}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Sign In
+              </Button>
+            </CardFooter>
+          </form>
+        </Form>
+        <CardFooter className="flex-col gap-4 pt-4 border-t">
+          <div className="text-center text-sm">
+            Don't have an account?{" "}
+            <Link href="/signup" className="text-primary hover:underline">
+              Sign Up
+            </Link>
+          </div>
+        </CardFooter>
+      </Card>
+
+      <Alert className="mt-6">
+        <Info className="h-4 w-4" />
+        <AlertTitle>Demo Accounts</AlertTitle>
+        <AlertDescription className="text-xs">
+          <ul className="list-disc pl-4 space-y-1 mt-2">
+            <li><b>Admin:</b> admin@gmail.com</li>
+            <li><b>Guru:</b> lecturer@gmail.com</li>
+            <li><b>Siswa:</b> student@gmail.com</li>
+          </ul>
+          <p className="mt-2">Password untuk semua akun: <b>password123</b></p>
+        </AlertDescription>
+      </Alert>
+    </div>
   );
 }
 
@@ -152,7 +168,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      {isMounted ? <LoginPageContent /> : <Skeleton className="h-[480px] w-full max-w-md rounded-2xl" />}
+      {isMounted ? <LoginPageContent /> : <Skeleton className="h-[550px] w-full max-w-md rounded-2xl" />}
     </main>
   );
 }
