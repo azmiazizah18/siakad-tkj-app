@@ -24,6 +24,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { mockStudents } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { Student } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
 
 // A simple date picker component placeholder if it doesn't exist
 function DatePickerComponent() {
@@ -102,11 +106,27 @@ function PageSkeleton() {
 export default function LecturerAttendancePage() {
   const [isMounted, setIsMounted] = useState(false);
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
+  const [attendanceStatus, setAttendanceStatus] = useState<Record<string, AttendanceStatus>>({});
   const students = mockStudents.filter(s => s.class === 'XI TKJ 1');
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+  
+  const handleStatusChange = (studentId: string, status: AttendanceStatus) => {
+    setAttendanceStatus(prev => ({
+      ...prev,
+      [studentId]: status,
+    }));
+  };
+
+  const handleBulkAction = (status: AttendanceStatus) => {
+    const newStatus = { ...attendanceStatus };
+    selectedStudents.forEach(studentId => {
+      newStatus[studentId] = status;
+    });
+    setAttendanceStatus(newStatus);
+  };
 
   const handleSelectAll = (checked: boolean | 'indeterminate') => {
     if (checked === true) {
@@ -169,7 +189,7 @@ export default function LecturerAttendancePage() {
                     />
                   </TableHead>
                   <TableHead>Nama Siswa</TableHead>
-                  <TableHead className="text-center w-64">Status</TableHead>
+                  <TableHead className="text-center w-72">Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -193,10 +213,17 @@ export default function LecturerAttendancePage() {
                     </TableCell>
                     <TableCell className="text-center">
                        <div className="flex justify-center gap-1">
-                          <Button variant="outline" size="sm" className="text-xs h-8">Hadir</Button>
-                          <Button variant="outline" size="sm" className="text-xs h-8">Izin</Button>
-                          <Button variant="outline" size="sm" className="text-xs h-8">Sakit</Button>
-                          <Button variant="outline" size="sm" className="text-xs h-8">Alpa</Button>
+                          {(['Hadir', 'Izin', 'Sakit', 'Alpa'] as AttendanceStatus[]).map(status => (
+                             <Button 
+                                key={status}
+                                variant={attendanceStatus[student.id] === status ? 'default' : 'outline'} 
+                                size="sm" 
+                                className="text-xs h-8 w-16"
+                                onClick={() => handleStatusChange(student.id, status)}
+                              >
+                                {status}
+                              </Button>
+                          ))}
                        </div>
                     </TableCell>
                   </TableRow>
@@ -210,10 +237,10 @@ export default function LecturerAttendancePage() {
                 {selectedStudents.length} dari {students.length} siswa dipilih.
             </div>
             <div className="flex gap-2">
-                <Button variant="outline">Hadir Semua</Button>
-                <Button variant="outline">Izin</Button>
-                <Button variant="outline">Sakit</Button>
-                <Button variant="destructive">Alpa</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Hadir')}>Hadir Semua</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Izin')}>Izin</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Sakit')}>Sakit</Button>
+                <Button variant="destructive" onClick={() => handleBulkAction('Alpa')}>Alpa</Button>
             </div>
         </CardFooter>
       </Card>
@@ -228,5 +255,3 @@ namespace JSX {
     'date-picker': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
   }
 }
-
-    
