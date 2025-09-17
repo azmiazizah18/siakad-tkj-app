@@ -164,18 +164,20 @@ export const mockClassrooms: Classroom[] = [
 ];
 
 export const mockAssignments: Assignment[] = [
-    { id: 'ASG-001', title: 'Praktikum PPJ', dueDate: null, maxPoints: 100 },
-    { id: 'ASG-002', title: 'Tugas Membuat...', dueDate: null, maxPoints: 100 },
-    { id: 'ASG-003', title: 'Nilai PSAT PWB SMT2', dueDate: null, maxPoints: 100 },
-    { id: 'ASG-004', title: 'Proyek Akhir Pemrograman', dueDate: null, maxPoints: 100 },
+    { id: 'TUGAS-01', title: 'Tugas 1', dueDate: '2024-08-10', maxPoints: 100 },
+    { id: 'KUIS-01', title: 'Kuis 1', dueDate: '2024-09-01', maxPoints: 100 },
+    { id: 'UTS-01', title: 'Ujian Tengah Semester', dueDate: '2024-09-15', maxPoints: 100 },
+    { id: 'UAS-01', title: 'Ujian Akhir Semester', dueDate: '2024-10-20', maxPoints: 100 },
 ];
 
 // Using a nested object structure for easier lookup: { studentId: { assignmentId: score } }
 export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]: number | null } } = {
-    '0095254675': { 'ASG-001': 90, 'ASG-002': 85, 'ASG-003': 88, 'ASG-004': 92 },
-    '0082580080': { 'ASG-001': 82, 'ASG-002': 80, 'ASG-003': 78, 'ASG-004': 85 },
-    '0093544527': { 'ASG-001': 95, 'ASG-002': 90, 'ASG-003': null, 'ASG-004': 88 },
-    '0081436967': { 'ASG-001': 78, 'ASG-002': 82, 'ASG-0G03': 80, 'ASG-004': null },
-    '0099899531': { 'ASG-001': 88, 'ASG-002': 85, 'ASG-003': 90, 'ASG-004': 86 },
-    '0083327883': { 'ASG-001': 92, 'ASG-002': null, 'ASG-003': 85, 'ASG-004': 90 },
+    '0095254675': { 'TUGAS-01': 90, 'KUIS-01': 85, 'UTS-01': 88, 'UAS-01': 92 },
+    '0082580080': { 'TUGAS-01': 82, 'KUIS-01': 80, 'UTS-01': 78, 'UAS-01': 85 },
+    '0093544527': { 'TUGAS-01': 95, 'KUIS-01': 90, 'UTS-01': null, 'UAS-01': 88 },
+    '0081436967': { 'TUGAS-01': 78, 'KUIS-01': 82, 'UTS-01': 80, 'UAS-01': null },
+    '0099899531': { 'TUGAS-01': 88, 'KUIS-01': 85, 'UTS-01': 90, 'UAS-01': 86 },
+    '0083327883': { 'TUGAS-01': 92, 'KUIS-01': null, 'UTS-01': 85, 'UAS-01': 90 },
 };
+
+    
