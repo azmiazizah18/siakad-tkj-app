@@ -1,11 +1,12 @@
 
-import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer } from './types';
-import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings } from 'lucide-react';
+import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom } from './types';
+import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/admin/students', label: 'Siswa', icon: Users },
   { href: '/dashboard/admin/lecturers', label: 'Guru', icon: GraduationCap },
+  { href: '/dashboard/admin/classes', label: 'Kelas', icon: School },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -98,5 +99,53 @@ export const mockSchedule: ScheduleItem[] = [
 export const mockNotifications: Notification[] = [
     { id: 'N001', title: 'Pengingat Tugas', description: 'Tugas Jaringan Komputer akan jatuh tempo besok.', timestamp: '2 hari lalu', read: false },
     { id: 'N002', title: 'Jadwal Ujian Tengah Semester', description: 'Jadwal UTS telah dipublikasikan. Cek portal Anda.', timestamp: '4 hari lalu', read: false },
-    { id_user: 'N003', title: 'Buku Perpustakaan', description: 'Anda memiliki 1 buku yang harus dikembalikan besok.', timestamp: '1 minggu lalu', read: true },
+    { id: 'N003', title: 'Buku Perpustakaan', description: 'Anda memiliki 1 buku yang harus dikembalikan besok.', timestamp: '1 minggu lalu', read: true },
+];
+
+export const mockClassrooms: Classroom[] = [
+    {
+        id: "CLASS-001",
+        className: "XI TKJ 1",
+        courseName: "Dasar Dasar Pemrograman",
+        lecturerName: "Dr. Retno Wulandari",
+        studentCount: 36,
+        imageUrl: "https://picsum.photos/seed/class-1/600/400",
+        imageHint: "coding classroom",
+    },
+    {
+        id: "CLASS-002",
+        className: "XI TKJ 2",
+        courseName: "Jaringan Komputer",
+        lecturerName: "Prof. Bambang Subroto",
+        studentCount: 34,
+        imageUrl: "https://picsum.photos/seed/class-2/600/400",
+        imageHint: "network server",
+    },
+    {
+        id: "CLASS-003",
+        className: "XII TKJ 1",
+        courseName: "Keamanan Jaringan",
+        lecturerName: "Dr. Indah Permata",
+        studentCount: 35,
+        imageUrl: "https://picsum.photos/seed/class-3/600/400",
+        imageHint: "cyber security",
+    },
+    {
+        id: "CLASS-004",
+        className: "XII TKJ 2",
+        courseName: "Administrasi Sistem Jaringan",
+        lecturerName: "Prof. Bambang Subroto",
+        studentCount: 32,
+        imageUrl: "https://picsum.photos/seed/class-4/600/400",
+        imageHint: "system administration",
+    },
+    {
+        id: "CLASS-005",
+        className: "X TKJ 1",
+        courseName: "Sistem Komputer",
+        lecturerName: "Dr. Retno Wulandari",
+        studentCount: 36,
+        imageUrl: "https://picsum.photos/seed/class-5/600/400",
+        imageHint: "computer hardware",
+    },
 ];

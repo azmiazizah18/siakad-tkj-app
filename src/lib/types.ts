@@ -68,3 +68,13 @@ export type User = {
   role: 'admin' | 'lecturer' | 'student';
   name: string;
 };
+
+export type Classroom = {
+  id: string;
+  className: string;
+  courseName: string;
+  lecturerName: string;
+  studentCount: number;
+  imageUrl: string;
+  imageHint: string;
+}
