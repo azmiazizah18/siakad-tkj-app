@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,52 +27,28 @@ import type { User } from "@/lib/types";
 import { users } from "@/lib/users";
 import { Skeleton } from "@/components/ui/skeleton";
 
-type UserRole = "admin" | "lecturer" | "student" | "unknown";
+function getUserFromSimulation(): User | null {
+    // In a real app, this would come from a secure auth context/provider.
+    // For this prototype, we simulate it by getting the user's email from localStorage
+    // which we set during the login process.
+    if (typeof window === 'undefined') return null;
+    
+    const userEmail = localStorage.getItem('loggedInUser');
+    if (!userEmail) return null;
 
-function getUserForRole(role: UserRole): User | null {
-  // This logic now more robustly finds the user based on the role.
-  // In a real app, this might be an API call `getUser(userId)`.
-  const user = users.find(u => u.role === role);
-  return user || null;
+    return users.find(u => u.email === userEmail) || null;
 }
+
 
 export default function SettingsPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isMounted, setIsMounted] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
-    // A more robust way to get the role would be from a global context/session.
-    // For this prototype, we will infer the role from the URL.
-    let role: UserRole = "unknown";
-    
-    if (pathname.startsWith("/dashboard/admin")) {
-      role = "admin";
-    } else if (pathname.startsWith("/dashboard/lecturer")) {
-      role = "lecturer";
-    } else if (pathname.startsWith("/dashboard/student")) {
-      role = "student";
-    } else if (pathname === '/dashboard/settings') {
-        // This is a tricky case. If navigated directly, we don't have role context.
-        // A real app would get the role from a session. For this prototype,
-        // we can try to guess from document.referrer or default to one.
-        // Let's check referrer and then default to admin.
-        const referrer = typeof window !== 'undefined' ? document.referrer : '';
-        if (referrer.includes('/dashboard/admin')) {
-            role = 'admin';
-        } else if (referrer.includes('/dashboard/lecturer')) {
-            role = 'lecturer';
-        } else if (referrer.includes('/dashboard/student')) {
-            role = 'student';
-        } else {
-            role = 'admin'; // Default fallback
-        }
-    }
-
-
-    setCurrentUser(getUserForRole(role));
+    // We get the user data on the client side to ensure consistency
+    setCurrentUser(getUserFromSimulation());
     setIsMounted(true);
-  }, [pathname]);
+  }, []);
 
   if (!isMounted || !currentUser) {
     return (

@@ -1,15 +1,81 @@
+
+"use client";
+
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockCourses, mockStudents } from "@/lib/mock-data";
+import { mockClassrooms, mockStudents, mockLecturers } from "@/lib/mock-data";
 import { BookOpen, Activity } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
+import type { User } from "@/lib/types";
+import { users } from "@/lib/users";
+import { Skeleton } from "@/components/ui/skeleton";
+
+function getCurrentUser(): User | null {
+  // In a real app, this would come from a session/auth context.
+  // For this prototype, we'll try to find a logged-in lecturer from the available users.
+  // This is a simplified simulation. We'll check local storage or a similar mock mechanism if available,
+  // otherwise, we guess based on what's available. For now, let's just pick one for display.
+  // A better simulation would be to 'log in' a user and store their email.
+  
+  // Let's assume the first lecturer is logged in for demonstration if no other info is available.
+  const loggedInUserEmail = typeof window !== 'undefined' ? localStorage.getItem('loggedInUser') : null;
+  const lecturer = users.find(u => u.role === 'lecturer' && u.email === loggedInUserEmail);
+  return lecturer || users.find(u => u.role === 'lecturer') || null;
+}
 
 export default function LecturerDashboardPage() {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    // This is a client-side effect to simulate getting the current user
+    // A real app would use a proper auth provider
+    const user = getCurrentUser();
+    setCurrentUser(user);
+    setIsMounted(true);
+  }, []);
+
+  const lecturerClasses = mockClassrooms.filter(
+    (classroom) => classroom.lecturerName === currentUser?.name
+  );
+
+  const lecturerName = currentUser?.name?.split(',')[0] || "Guru";
+
+  if (!isMounted || !currentUser) {
+    return (
+      <div className="container mx-auto py-4">
+        <PageHeader title="Dashboard Guru" description="Memuat data..." />
+        <div className="grid gap-6 lg:grid-cols-3">
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <Skeleton className="h-7 w-48 mb-2" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-16 w-full" />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-7 w-40 mb-2" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto py-4">
-      <PageHeader title="Dashboard Guru" description="Selamat Datang! Kelola mata pelajaran dan siswa Anda." />
+      <PageHeader title={`Dashboard ${lecturerName}`} description={`Selamat Datang! Kelola mata pelajaran dan siswa Anda.`} />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
@@ -18,17 +84,21 @@ export default function LecturerDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {mockCourses.map((course) => (
-                <div key={course.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                  <div>
-                    <h3 className="font-semibold">{course.name} <span className="text-sm text-muted-foreground font-normal">({course.code})</span></h3>
-                    <p className="text-sm text-muted-foreground">{mockStudents.length} Siswa</p>
+              {lecturerClasses.length > 0 ? (
+                lecturerClasses.map((course) => (
+                  <div key={course.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
+                    <div>
+                      <h3 className="font-semibold">{course.courseName} <span className="text-sm text-muted-foreground font-normal">({course.className})</span></h3>
+                      <p className="text-sm text-muted-foreground">{course.studentCount} Siswa</p>
+                    </div>
+                    <Button asChild variant="outline" size="sm">
+                      <Link href="#">Kelola</Link>
+                    </Button>
                   </div>
-                  <Button asChild variant="outline" size="sm">
-                    <Link href="#">Kelola</Link>
-                  </Button>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-muted-foreground text-sm">Tidak ada kelas yang ditugaskan untuk Anda saat ini.</p>
+              )}
             </div>
           </CardContent>
         </Card>

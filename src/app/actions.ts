@@ -25,24 +25,26 @@ export async function authenticate(formData: unknown) {
   }
 
   const { email, password } = validatedFields.data;
-  // This prototype uses a static, in-memory user list.
-  // It does not support logging in with dynamically registered users.
   const user = users.find((u) => u.email === email);
 
   if (!user || user.password !== password) {
     throw new Error('Invalid credentials. Please try again.');
   }
 
+  // This is a simple simulation. In a real app, use secure session management.
+  // We are passing the email to the redirect URL to simulate user-specific context.
+  const params = new URLSearchParams({ user: user.email });
+
   let redirectUrl = '/';
   switch (user.role) {
     case 'admin':
-      redirectUrl = '/dashboard/admin';
+      redirectUrl = `/dashboard/admin?${params.toString()}`;
       break;
     case 'lecturer':
-      redirectUrl = '/dashboard/lecturer';
+      redirectUrl = `/dashboard/lecturer?${params.toString()}`;
       break;
     case 'student':
-      redirectUrl = '/dashboard/student';
+      redirectUrl = `/dashboard/student?${params.toString()}`;
       break;
   }
 

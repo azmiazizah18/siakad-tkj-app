@@ -4,9 +4,31 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminNavItems, studentNavItems, lecturerNavItems } from "@/lib/mock-data";
-import type { NavItem } from "@/lib/types";
+import type { NavItem, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
+import { useEffect, useState } from "react";
+import { users } from "@/lib/users";
+
+function getRoleFromSimulation(): User['role'] | 'unknown' {
+    if (typeof window === 'undefined') return 'unknown';
+    
+    // First, try to get from current URL path
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/dashboard/admin")) return "admin";
+    if (pathname.startsWith("/dashboard/student")) return "student";
+    if (pathname.startsWith("/dashboard/lecturer")) return "lecturer";
+
+    // If on a shared page like settings, get user from localStorage
+    const userEmail = localStorage.getItem('loggedInUser');
+    if (userEmail) {
+        const user = users.find(u => u.email === userEmail);
+        return user ? user.role : 'unknown';
+    }
+
+    return 'unknown';
+}
+
 
 export function DashboardSidebar() {
   return (
@@ -25,32 +47,22 @@ export function DashboardSidebar() {
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const [navItems, setNavItems] = useState<NavItem[]>([]);
 
-  const determineNavItems = () => {
-    if (pathname.startsWith("/dashboard/admin")) {
-      return adminNavItems;
-    }
-    if (pathname.startsWith("/dashboard/student")) {
-      return studentNavItems;
-    }
-    if (pathname.startsWith("/dashboard/lecturer")) {
-      return lecturerNavItems;
-    }
+  useEffect(() => {
+    const role = getRoleFromSimulation();
     
-    // Fallback for shared pages like /dashboard/settings, especially on hard refresh.
-    // In a real app, role would come from a session context. Here, we use referrer as a hint.
-    if (typeof window !== 'undefined') {
-        const referrer = document.referrer;
-        if (referrer.includes('/dashboard/admin')) return adminNavItems;
-        if (referrer.includes('/dashboard/student')) return studentNavItems;
-        if (referrer.includes('/dashboard/lecturer')) return lecturerNavItems;
+    if (role === 'admin') {
+        setNavItems(adminNavItems);
+    } else if (role === 'student') {
+        setNavItems(studentNavItems);
+    } else if (role === 'lecturer') {
+        setNavItems(lecturerNavItems);
+    } else {
+        // Default or fallback
+        setNavItems(adminNavItems);
     }
-
-    // If still no match (e.g., direct navigation), default to admin.
-    return adminNavItems;
-  }
-
-  const navItems = determineNavItems();
+  }, [pathname]);
 
 
   return (

@@ -52,6 +52,12 @@ function LoginPageContent() {
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
+    // In a real app, use a proper auth context/session management
+    // For this prototype, we use localStorage to simulate a logged-in user session
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('loggedInUser', data.email);
+    }
+
     try {
       await authenticate(data);
     } catch (error) {
@@ -65,6 +71,10 @@ function LoginPageContent() {
           title: "Login Failed",
           description: error.message,
         });
+      }
+      // Clear the simulated session on failure
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('loggedInUser');
       }
     } finally {
       setIsLoading(false);
@@ -150,11 +160,23 @@ export default function LoginPage() {
 
   useEffect(() => {
     setIsMounted(true);
+    // Clear any previous simulated session on load
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('loggedInUser');
+    }
   }, []);
+
+  if (!isMounted) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
+        <Skeleton className="h-[550px] w-full max-w-md rounded-2xl" />
+      </main>
+    )
+  }
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
-      {isMounted ? <LoginPageContent /> : <Skeleton className="h-[550px] w-full max-w-md rounded-2xl" />}
+      <LoginPageContent />
     </main>
   );
 }

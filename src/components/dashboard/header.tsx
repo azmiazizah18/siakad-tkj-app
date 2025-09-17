@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -24,6 +25,16 @@ import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { users } from '@/lib/users';
+import type { User } from '@/lib/types';
+
+
+function getUserFromSimulation(): User | null {
+    if (typeof window === 'undefined') return null;
+    const userEmail = localStorage.getItem('loggedInUser');
+    if (!userEmail) return null;
+    return users.find(u => u.email === userEmail) || null;
+}
 
 function Skeleton({ className }: { className?: string }) {
   return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
@@ -35,6 +46,12 @@ export function DashboardHeader() {
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const handleLogout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('loggedInUser');
+    }
+  };
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
@@ -70,7 +87,7 @@ export function DashboardHeader() {
         {isMounted ? (
           <>
             <NotificationBell />
-            <UserMenu />
+            <UserMenu onLogout={handleLogout} />
           </>
         ) : (
           <>
@@ -121,26 +138,24 @@ function NotificationBell() {
   )
 }
 
-function UserMenu() {
-    const pathname = usePathname();
-    
-    let accountLabel = "My Account";
-    if (pathname.startsWith('/dashboard/admin')) {
-      accountLabel = 'Administrator';
-    } else if (pathname.startsWith('/dashboard/lecturer')) {
-      accountLabel = 'Lecturer';
-    } else if (pathname.startsWith('/dashboard/student')) {
-      accountLabel = 'Student';
-    }
+function UserMenu({ onLogout }: { onLogout: () => void }) {
+    const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+    useEffect(() => {
+        setCurrentUser(getUserFromSimulation());
+    }, []);
+
+    const accountLabel = currentUser ? currentUser.name.split(',')[0] : "My Account";
+    const userInitial = currentUser ? currentUser.name.charAt(0).toUpperCase() : <UserCircle className="h-6 w-6"/>;
 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full">
                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://picsum.photos/100" alt="User avatar" data-ai-hint="user avatar" />
+                    <AvatarImage src={`https://i.pravatar.cc/40?u=${currentUser?.email}`} alt="User avatar" data-ai-hint="user avatar" />
                     <AvatarFallback>
-                        <UserCircle className="h-6 w-6"/>
+                        {userInitial}
                     </AvatarFallback>
                 </Avatar>
                 <span className="sr-only">Toggle user menu</span>
@@ -155,7 +170,7 @@ function UserMenu() {
                     <span>Settings</span>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem onClick={onLogout} asChild>
                     <Link href="/">
                         <LogOut className="mr-2 h-4 w-4" />
                         <span>Log out</span>

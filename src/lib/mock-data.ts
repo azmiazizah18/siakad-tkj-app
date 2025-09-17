@@ -161,4 +161,3 @@ export const mockClassrooms: Classroom[] = [
         imageHint: "entrepreneurship startup",
     }
 ];
-

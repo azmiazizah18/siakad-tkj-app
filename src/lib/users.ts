@@ -9,10 +9,40 @@ export const users: User[] = [
     name: 'Admin User',
   },
   {
-    email: 'lecturer@gmail.com',
+    email: 'dedi.s@gmail.com',
     password: 'password123',
     role: 'lecturer',
-    name: 'Lecturer User',
+    name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.',
+  },
+  {
+    email: 'ahmad.b@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Ahmad Bustomi Sahrul, S.Pd.',
+  },
+  {
+    email: 'ahmad.s@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Ahmad Sanusi, S.Kom., M.Sos.',
+  },
+   {
+    email: 'bimuka.j@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Bimuka Jati Andromeda, S.Pd.',
+  },
+   {
+    email: 'amo.s@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Amo Sisdianto, S.Kom.',
+  },
+   {
+    email: 'cecep.r@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Cecep Rifai, S.Kom., M.M.',
   },
   {
     email: 'student@gmail.com',
