@@ -68,9 +68,12 @@ export const mockStudents: Student[] = [
 ];
 
 export const mockLecturers: Lecturer[] = [
-    { id: 'L001', name: 'Dr. Retno Wulandari', email: 'retno.w@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
-    { id: 'L002', name: 'Prof. Bambang Subroto', email: 'bambang.s@gmail.com', subject: 'Jaringan Komputer', hireDate: '2018-05-22', status: 'Active' },
-    { id: 'L003', name: 'Dr. Indah Permata', email: 'indah.p@gmail.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
+    { id: 'L001', name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.', email: 'dedi.s@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
+    { id: 'L002', name: 'Ahmad Bustomi Sahrul, S.Pd.', email: 'ahmad.b@gmail.com', subject: 'Jaringan Komputer', hireDate: '2018-05-22', status: 'Active' },
+    { id: 'L003', name: 'Ahmad Sanusi, S.Kom., M.Sos.', email: 'ahmad.s@gmail.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
+    { id: 'L004', name: 'Bimuka Jati Andromeda, S.Pd.', email: 'bimuka.j@gmail.com', subject: 'Administrasi Sistem Jaringan', hireDate: '2019-11-15', status: 'Active' },
+    { id: 'L005', name: 'Amo Sisdianto, S.Kom.', email: 'amo.s@gmail.com', subject: 'Sistem Komputer', hireDate: '2022-02-20', status: 'Active' },
+    { id: 'L006', name: 'Cecep Rifai, S.Kom., M.M.', email: 'cecep.r@gmail.com', subject: 'Produk Kreatif dan Kewirausahaan', hireDate: '2017-07-17', status: 'Active' },
 ];
 
 export const mockCourses: Course[] = [
@@ -107,7 +110,7 @@ export const mockClassrooms: Classroom[] = [
         id: "CLASS-001",
         className: "XI TKJ 1",
         courseName: "Dasar Dasar Pemrograman",
-        lecturerName: "Dr. Retno Wulandari",
+        lecturerName: "Dedi Suandi Setiawan, S.Pd., M.Pd.",
         studentCount: 36,
         imageUrl: "https://picsum.photos/seed/class-1/600/400",
         imageHint: "coding classroom",
@@ -116,7 +119,7 @@ export const mockClassrooms: Classroom[] = [
         id: "CLASS-002",
         className: "XI TKJ 2",
         courseName: "Jaringan Komputer",
-        lecturerName: "Prof. Bambang Subroto",
+        lecturerName: "Ahmad Bustomi Sahrul, S.Pd.",
         studentCount: 34,
         imageUrl: "https://picsum.photos/seed/class-2/600/400",
         imageHint: "network server",
@@ -125,7 +128,7 @@ export const mockClassrooms: Classroom[] = [
         id: "CLASS-003",
         className: "XII TKJ 1",
         courseName: "Keamanan Jaringan",
-        lecturerName: "Dr. Indah Permata",
+        lecturerName: "Ahmad Sanusi, S.Kom., M.Sos.",
         studentCount: 35,
         imageUrl: "https://picsum.photos/seed/class-3/600/400",
         imageHint: "cyber security",
@@ -134,7 +137,7 @@ export const mockClassrooms: Classroom[] = [
         id: "CLASS-004",
         className: "XII TKJ 2",
         courseName: "Administrasi Sistem Jaringan",
-        lecturerName: "Prof. Bambang Subroto",
+        lecturerName: "Bimuka Jati Andromeda, S.Pd.",
         studentCount: 32,
         imageUrl: "https://picsum.photos/seed/class-4/600/400",
         imageHint: "system administration",
@@ -143,9 +146,19 @@ export const mockClassrooms: Classroom[] = [
         id: "CLASS-005",
         className: "X TKJ 1",
         courseName: "Sistem Komputer",
-        lecturerName: "Dr. Retno Wulandari",
+        lecturerName: "Amo Sisdianto, S.Kom.",
         studentCount: 36,
         imageUrl: "https://picsum.photos/seed/class-5/600/400",
         imageHint: "computer hardware",
     },
+    {
+        id: "CLASS-006",
+        className: "X TKJ 2",
+        courseName: "Produk Kreatif dan Kewirausahaan",
+        lecturerName: "Cecep Rifai, S.Kom., M.M.",
+        studentCount: 36,
+        imageUrl: "https://picsum.photos/seed/class-6/600/400",
+        imageHint: "entrepreneurship startup",
+    }
 ];
+

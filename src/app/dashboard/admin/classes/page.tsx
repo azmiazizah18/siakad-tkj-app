@@ -17,7 +17,7 @@ export default function ClassesPage() {
         </Button>
       </PageHeader>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {mockClassrooms.map((classroom) => (
+        {mockClassrooms.slice(0,4).map((classroom) => (
           <ClassroomCard key={classroom.id} classroom={classroom} />
         ))}
       </div>
