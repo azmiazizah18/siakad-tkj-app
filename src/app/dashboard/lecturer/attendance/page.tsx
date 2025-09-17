@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
@@ -23,6 +23,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { mockStudents } from "@/lib/mock-data";
+import { Skeleton } from "@/components/ui/skeleton";
 
 // A simple date picker component placeholder if it doesn't exist
 function DatePickerComponent() {
@@ -35,9 +36,77 @@ function DatePickerComponent() {
   );
 }
 
+function PageSkeleton() {
+  return (
+    <div className="container mx-auto py-4">
+       <PageHeader title="Pengelolaan Absensi" description="Catat dan pantau kehadiran siswa untuk setiap mata pelajaran." />
+       <Card>
+        <CardHeader>
+           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <Skeleton className="h-7 w-40" />
+            <div className="flex gap-2">
+              <Skeleton className="h-10 w-[180px]" />
+              <Skeleton className="h-10 w-[140px]" />
+              <Skeleton className="h-10 w-24" />
+            </div>
+           </div>
+        </CardHeader>
+        <CardContent>
+          <div className="rounded-lg border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-12"><Skeleton className="h-5 w-5" /></TableHead>
+                  <TableHead>Nama Siswa</TableHead>
+                  <TableHead className="text-center w-64">Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell><Skeleton className="h-5 w-5" /></TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <Skeleton className="h-9 w-9 rounded-full" />
+                        <Skeleton className="h-5 w-40" />
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">
+                       <div className="flex justify-center gap-1">
+                          <Skeleton className="h-8 w-14" />
+                          <Skeleton className="h-8 w-14" />
+                          <Skeleton className="h-8 w-14" />
+                          <Skeleton className="h-8 w-14" />
+                       </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+         <CardFooter className="flex items-center justify-between border-t pt-6">
+            <Skeleton className="h-5 w-48" />
+            <div className="flex gap-2">
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-16" />
+                <Skeleton className="h-9 w-16" />
+                <Skeleton className="h-9 w-16" />
+            </div>
+        </CardFooter>
+       </Card>
+    </div>
+  );
+}
+
 export default function LecturerAttendancePage() {
+  const [isMounted, setIsMounted] = useState(false);
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
   const students = mockStudents.filter(s => s.class === 'XI TKJ 1');
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSelectAll = (checked: boolean | 'indeterminate') => {
     if (checked === true) {
@@ -58,6 +127,9 @@ export default function LecturerAttendancePage() {
   const isAllSelected = selectedStudents.length === students.length && students.length > 0;
   const isSomeSelected = selectedStudents.length > 0 && selectedStudents.length < students.length;
 
+  if (!isMounted) {
+    return <PageSkeleton />;
+  }
 
   return (
     <div className="container mx-auto py-4">
@@ -156,3 +228,5 @@ namespace JSX {
     'date-picker': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
   }
 }
+
+    
