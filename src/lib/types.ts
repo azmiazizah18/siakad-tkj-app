@@ -78,3 +78,16 @@ export type Classroom = {
   imageUrl: string;
   imageHint: string;
 }
+
+export type Assignment = {
+  id: string;
+  title: string;
+  dueDate: string | null;
+  maxPoints: number;
+};
+
+export type StudentGrade = {
+  studentId: string;
+  assignmentId: string;
+  score: number | null;
+};

@@ -1,5 +1,5 @@
 
-import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom } from './types';
+import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade } from './types';
 import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
@@ -44,8 +44,8 @@ export const mockStudents: Student[] = [
     { id: '0097660240', nis: '0097660240', name: 'Lutfiatul Maulida', email: 'lutfiatul@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0094395875', nis: '0094395875', name: 'Mario Rizkia Nugraha', email: 'mario@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '3089800473', nis: '3089800473', name: 'Miftahul Huda', email: 'miftahul@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
-    { id: '3086852412', nis: '3086852412', name: 'Muhammad Farhan Dzulfikar', email: 'muhammad@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
-    { id: '3082628646', nis: '3082628646', name: 'Muhammad Intizar Ramadhan Syahid', email: 'muhammad@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
+    { id: '3086852412', nis: '3086852412', name: 'Muhammad Farhan Dzulfikar', email: 'muhammadfarhan@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
+    { id: '3082628646', nis: '3082628646', name: 'Muhammad Intizar Ramadhan Syahid', email: 'muhammadintizar@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0099809248', nis: '0099809248', name: 'Myisha Zahra Putri Aisy Hakim', email: 'myisha@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '3087178767', nis: '3087178767', name: 'Najla Azka Putri Ramadhani', email: 'najla@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0084884102', nis: '0084884102', name: 'Nanda Delia Putri', email: 'nanda@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
@@ -59,13 +59,14 @@ export const mockStudents: Student[] = [
     { id: '0094453402', nis: '0094453402', name: 'Salwa Humairoh Afriani', email: 'salwa@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0093023417', nis: '0093023417', name: 'Saski Rinjani', email: 'saski@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0083492664', nis: '0083492664', name: 'Septian Raditya Rachman', email: 'septian@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
-    { id: '0088050433', nis: '0088050433', name: 'Siti Kaelani Salimatussa\'a\'dah', email: 'siti@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
-    { id: '0088395428', nis: '0088395428', name: 'Siti Nurul Lavziah', email: 'siti@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
+    { id: '0088050433', nis: '0088050433', name: 'Siti Kaelani Salimatussa\'a\'dah', email: 'siti.kaelani@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
+    { id: '0088395428', nis: '0088395428', name: 'Siti Nurul Lavziah', email: 'siti.nurul@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0086023492', nis: '0086023492', name: 'Suci Rahmawati', email: 'suci@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0095446152', nis: '0095446152', name: 'Tiara Chintya Febriana', email: 'tiara@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0089767559', nis: '0089767559', name: 'Vio Alenta Perdana', email: 'vio@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' },
     { id: '0093412060', nis: '0093412060', name: 'Zufar Jiyadi', email: 'zufar@gmail.com', class: 'XI TKJ 1', enrollmentDate: '2024-07-14', status: 'Active' }
 ];
+
 
 export const mockLecturers: Lecturer[] = [
     { id: 'L001', name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.', email: 'dedi.s@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
@@ -161,3 +162,20 @@ export const mockClassrooms: Classroom[] = [
         imageHint: "entrepreneurship startup",
     }
 ];
+
+export const mockAssignments: Assignment[] = [
+    { id: 'ASG-001', title: 'Praktikum PPJ', dueDate: null, maxPoints: 100 },
+    { id: 'ASG-002', title: 'Tugas Membuat...', dueDate: null, maxPoints: 100 },
+    { id: 'ASG-003', title: 'Nilai PSAT PWB SMT2', dueDate: null, maxPoints: 100 },
+    { id: 'ASG-004', title: 'Proyek Akhir Pemrograman', dueDate: null, maxPoints: 100 },
+];
+
+// Using a nested object structure for easier lookup: { studentId: { assignmentId: score } }
+export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]: number | null } } = {
+    '0095254675': { 'ASG-001': 90, 'ASG-002': 85, 'ASG-003': 88, 'ASG-004': 92 },
+    '0082580080': { 'ASG-001': 82, 'ASG-002': 80, 'ASG-003': 78, 'ASG-004': 85 },
+    '0093544527': { 'ASG-001': 95, 'ASG-002': 90, 'ASG-003': null, 'ASG-004': 88 },
+    '0081436967': { 'ASG-001': 78, 'ASG-002': 82, 'ASG-0G03': 80, 'ASG-004': null },
+    '0099899531': { 'ASG-001': 88, 'ASG-002': 85, 'ASG-003': 90, 'ASG-004': 86 },
+    '0083327883': { 'ASG-001': 92, 'ASG-002': null, 'ASG-003': 85, 'ASG-004': 90 },
+};
