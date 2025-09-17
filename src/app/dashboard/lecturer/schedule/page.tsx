@@ -10,6 +10,9 @@ import {
 } from "@/components/ui/table";
 import { mockSchedule, mockCourses } from "@/lib/mock-data";
 import { Calendar, Clock, MapPin } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
 
 const lecturerSchedule = [
   { ...mockSchedule[0], class: "XI TKJ 2" }, // Jaringan Komputer
@@ -27,7 +30,12 @@ export default function LecturerSchedulePage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Jadwal Hari Ini</CardTitle>
-          <Calendar className="h-5 w-5 text-muted-foreground" />
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/dashboard/lecturer/calendar">
+                <Calendar className="h-5 w-5 text-muted-foreground" />
+                <span className="sr-only">Tampilan Kalender</span>
+            </Link>
+          </Button>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
