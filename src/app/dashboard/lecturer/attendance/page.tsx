@@ -1,15 +1,158 @@
+
+"use client";
+
+import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "@/components/ui/table";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { mockStudents } from "@/lib/mock-data";
+
+// A simple date picker component placeholder if it doesn't exist
+function DatePickerComponent() {
+  return (
+    <input
+      type="date"
+      defaultValue={new Date().toISOString().substring(0, 10)}
+      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    />
+  );
+}
 
 export default function LecturerAttendancePage() {
+  const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
+  const students = mockStudents.filter(s => s.class === 'XI TKJ 1');
+
+  const handleSelectAll = (checked: boolean | 'indeterminate') => {
+    if (checked === true) {
+      setSelectedStudents(students.map((student) => student.id));
+    } else {
+      setSelectedStudents([]);
+    }
+  };
+
+  const handleSelectStudent = (studentId: string, checked: boolean) => {
+    if (checked) {
+      setSelectedStudents((prev) => [...prev, studentId]);
+    } else {
+      setSelectedStudents((prev) => prev.filter((id) => id !== studentId));
+    }
+  };
+
+  const isAllSelected = selectedStudents.length === students.length && students.length > 0;
+  const isSomeSelected = selectedStudents.length > 0 && selectedStudents.length < students.length;
+
+
   return (
     <div className="container mx-auto py-4">
       <PageHeader
         title="Pengelolaan Absensi"
         description="Catat dan pantau kehadiran siswa untuk setiap mata pelajaran."
       />
-      <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
-        <p className="text-muted-foreground">Halaman pengelolaan absensi akan segera tersedia.</p>
-      </div>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <CardTitle>Rekap Absensi</CardTitle>
+            <div className="flex gap-2">
+               <Select defaultValue="XI TKJ 1">
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Pilih Kelas" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="XI TKJ 1">XI TKJ 1</SelectItem>
+                  <SelectItem value="XI TKJ 2">XI TKJ 2</SelectItem>
+                </SelectContent>
+              </Select>
+               <DatePickerComponent />
+               <Button>Terapkan</Button>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="rounded-lg border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-12">
+                    <Checkbox
+                      checked={isAllSelected || (isSomeSelected && 'indeterminate')}
+                      onCheckedChange={handleSelectAll}
+                      aria-label="Pilih semua"
+                    />
+                  </TableHead>
+                  <TableHead>Nama Siswa</TableHead>
+                  <TableHead className="text-center w-64">Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {students.map((student) => (
+                  <TableRow key={student.id} data-state={selectedStudents.includes(student.id) && 'selected'}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selectedStudents.includes(student.id)}
+                        onCheckedChange={(checked) => handleSelectStudent(student.id, !!checked)}
+                        aria-label={`Pilih ${student.name}`}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-9 w-9">
+                           <AvatarImage src={`https://i.pravatar.cc/40?u=${student.email}`} alt={student.name} data-ai-hint="student avatar" />
+                          <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="font-medium">{student.name}</div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">
+                       <div className="flex justify-center gap-1">
+                          <Button variant="outline" size="sm" className="text-xs h-8">Hadir</Button>
+                          <Button variant="outline" size="sm" className="text-xs h-8">Izin</Button>
+                          <Button variant="outline" size="sm" className="text-xs h-8">Sakit</Button>
+                          <Button variant="outline" size="sm" className="text-xs h-8">Alpa</Button>
+                       </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+        <CardFooter className="flex items-center justify-between border-t pt-6">
+            <div className="text-sm text-muted-foreground">
+                {selectedStudents.length} dari {students.length} siswa dipilih.
+            </div>
+            <div className="flex gap-2">
+                <Button variant="outline">Hadir Semua</Button>
+                <Button variant="outline">Izin</Button>
+                <Button variant="outline">Sakit</Button>
+                <Button variant="destructive">Alpa</Button>
+            </div>
+        </CardFooter>
+      </Card>
     </div>
   );
+}
+
+// Minimal placeholder for DatePicker in case it doesn't exist yet.
+// In a real scenario, this would be a full-fledged component using react-day-picker.
+namespace JSX {
+  interface IntrinsicElements {
+    'date-picker': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+  }
 }
