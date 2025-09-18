@@ -1,3 +1,6 @@
+
+"use client";
+
 import { PageHeader } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
@@ -8,19 +11,46 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockSchedule, mockCourses } from "@/lib/mock-data";
+import { mockSchedule, mockCourses, mockClassrooms } from "@/lib/mock-data";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
+import type { User } from "@/lib/types";
+import { users } from "@/lib/users";
 
 
-const lecturerSchedule = [
-  { ...mockSchedule[0], class: "XI TKJ 2" }, // Jaringan Komputer
-  { ...mockSchedule[1], class: "XI TKJ 1" }, // Dasar Dasar Pemrograman
-  { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1', class: 'XI TKJ 1' },
-];
+function getCurrentUser(): User | null {
+  if (typeof window === 'undefined') return null;
+  const userEmail = localStorage.getItem('loggedInUser');
+  if (!userEmail) return null;
+  return users.find(u => u.email === userEmail) || null;
+}
 
 export default function LecturerSchedulePage() {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    setCurrentUser(getCurrentUser());
+  }, []);
+  
+  const allSchedules = [
+      { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 1' },
+      { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 2' },
+      { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
+      { time: '10:00 - 11:30', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 2' },
+      { time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 3' },
+      { time: '08:30 - 10:00', courseName: 'Produk Kreatif dan Kewirausahaan', courseCode: 'PKK', location: 'Ruang Teori 1' },
+  ];
+
+  const lecturerSchedule = allSchedules.filter(schedule => {
+    const classroom = mockClassrooms.find(c => c.courseName === schedule.courseName);
+    return classroom?.lecturerName === currentUser?.name;
+  }).map(schedule => {
+     const classroom = mockClassrooms.find(c => c.courseName === schedule.courseName);
+     return { ...schedule, class: classroom?.className || 'N/A' };
+  });
+
   return (
     <div className="container mx-auto py-4">
       <PageHeader
@@ -49,7 +79,7 @@ export default function LecturerSchedulePage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {lecturerSchedule.map((item, index) => (
+                {lecturerSchedule.length > 0 ? lecturerSchedule.map((item, index) => (
                   <TableRow key={index}>
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
@@ -71,7 +101,13 @@ export default function LecturerSchedulePage() {
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                )) : (
+                  <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                      Tidak ada jadwal mengajar untuk hari ini.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </div>

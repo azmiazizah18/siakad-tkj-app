@@ -30,9 +30,10 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { MoreHorizontal, Users, PlusCircle } from "lucide-react";
-import type { Student, Assignment, StudentGrade } from "@/lib/types";
-import { mockStudents, mockAssignments, mockStudentGrades } from "@/lib/mock-data";
+import type { Student, Assignment, User } from "@/lib/types";
+import { mockStudents, mockAssignments, mockStudentGrades, mockClassrooms } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
+import { users } from "@/lib/users";
 
 type GradeData = {
   [studentId: string]: {
@@ -79,17 +80,33 @@ function calculateClassAverage(assignmentId: string, grades: GradeData, students
   return average.toFixed(2);
 }
 
+function getCurrentUser(): User | null {
+  if (typeof window === 'undefined') return null;
+  const userEmail = localStorage.getItem('loggedInUser');
+  if (!userEmail) return null;
+  return users.find(u => u.email === userEmail) || null;
+}
 
 export default function LecturerGradingPage() {
   const [isMounted, setIsMounted] = useState(false);
   const [grades, setGrades] = useState<GradeData>(mockStudentGrades);
-  
-  // Filter students for a specific class for this demo
-  const students = mockStudents.filter(s => s.class === 'XI TKJ 1');
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
 
   useEffect(() => {
+    setCurrentUser(getCurrentUser());
     setIsMounted(true);
   }, []);
+
+  const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === currentUser?.name);
+  const [selectedClass, setSelectedClass] = useState(lecturerClasses[0]?.className || '');
+
+  useEffect(() => {
+    if (lecturerClasses.length > 0 && !selectedClass) {
+      setSelectedClass(lecturerClasses[0].className);
+    }
+  }, [lecturerClasses, selectedClass]);
+  
+  const students = mockStudents.filter(s => s.class === selectedClass);
 
   const handleGradeChange = (studentId: string, assignmentId: string, value: string) => {
     const newGrades = { ...grades };
@@ -132,13 +149,14 @@ export default function LecturerGradingPage() {
             <TabsTrigger value="settings">Pengaturan</TabsTrigger>
           </TabsList>
           <div className="flex items-center gap-2">
-            <Select defaultValue="XI TKJ 1">
+            <Select value={selectedClass} onValueChange={setSelectedClass}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Pilih Kelas" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="XI TKJ 1">XI TKJ 1</SelectItem>
-                <SelectItem value="XI TKJ 2">XI TKJ 2</SelectItem>
+                {lecturerClasses.map(c => (
+                  <SelectItem key={c.id} value={c.className}>{c.className}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -193,11 +211,11 @@ export default function LecturerGradingPage() {
                         <TableCell></TableCell>
                         {mockAssignments.map(assignment => (
                             <TableCell key={assignment.id} className="font-medium text-center">
-                               {calculateClassAverage(assignment.id, grades, students)}
+                               {students.length > 0 ? calculateClassAverage(assignment.id, grades, students) : '-'}
                             </TableCell>
                         ))}
                     </TableRow>
-                    {students.map((student) => (
+                    {students.length > 0 ? students.map((student) => (
                       <TableRow key={student.id}>
                         <TableCell className="sticky left-0 bg-card z-10">
                           <div className="flex items-center gap-3">
@@ -226,7 +244,13 @@ export default function LecturerGradingPage() {
                           </TableCell>
                         ))}
                       </TableRow>
-                    ))}
+                    )) : (
+                      <TableRow>
+                        <TableCell colSpan={mockAssignments.length + 2} className="h-24 text-center">
+                           Pilih kelas untuk melihat data penilaian.
+                        </TableCell>
+                      </TableRow>
+                    )}
                   </TableBody>
                 </Table>
               </div>

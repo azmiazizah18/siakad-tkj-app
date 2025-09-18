@@ -22,19 +22,27 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { mockStudents } from "@/lib/mock-data";
+import { mockStudents, mockClassrooms } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Student } from "@/lib/types";
+import type { Student, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { users } from "@/lib/users";
 
 type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
 
 // A simple date picker component placeholder if it doesn't exist
 function DatePickerComponent() {
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    setCurrentDate(new Date().toISOString().substring(0, 10));
+  }, []);
+
   return (
     <input
       type="date"
-      defaultValue={new Date().toISOString().substring(0, 10)}
+      value={currentDate}
+      onChange={(e) => setCurrentDate(e.target.value)}
       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
     />
   );
@@ -103,15 +111,34 @@ function PageSkeleton() {
   );
 }
 
+function getCurrentUser(): User | null {
+  if (typeof window === 'undefined') return null;
+  const userEmail = localStorage.getItem('loggedInUser');
+  if (!userEmail) return null;
+  return users.find(u => u.email === userEmail) || null;
+}
+
 export default function LecturerAttendancePage() {
   const [isMounted, setIsMounted] = useState(false);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
   const [attendanceStatus, setAttendanceStatus] = useState<Record<string, AttendanceStatus>>({});
-  const students = mockStudents.filter(s => s.class === 'XI TKJ 1');
-
+  
   useEffect(() => {
+    setCurrentUser(getCurrentUser());
     setIsMounted(true);
   }, []);
+
+  const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === currentUser?.name);
+  const [selectedClass, setSelectedClass] = useState(lecturerClasses[0]?.className || '');
+
+  useEffect(() => {
+    if (lecturerClasses.length > 0 && !selectedClass) {
+        setSelectedClass(lecturerClasses[0].className);
+    }
+  }, [lecturerClasses, selectedClass]);
+  
+  const students = mockStudents.filter(s => s.class === selectedClass);
   
   const handleStatusChange = (studentId: string, status: AttendanceStatus) => {
     setAttendanceStatus(prev => ({
@@ -162,13 +189,14 @@ export default function LecturerAttendancePage() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <CardTitle>Rekap Absensi</CardTitle>
             <div className="flex gap-2">
-               <Select defaultValue="XI TKJ 1">
+               <Select value={selectedClass} onValueChange={setSelectedClass}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Pilih Kelas" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="XI TKJ 1">XI TKJ 1</SelectItem>
-                  <SelectItem value="XI TKJ 2">XI TKJ 2</SelectItem>
+                  {lecturerClasses.map(c => (
+                    <SelectItem key={c.id} value={c.className}>{c.className}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
                <DatePickerComponent />
@@ -186,6 +214,7 @@ export default function LecturerAttendancePage() {
                       checked={isAllSelected || (isSomeSelected && 'indeterminate')}
                       onCheckedChange={handleSelectAll}
                       aria-label="Pilih semua"
+                      disabled={students.length === 0}
                     />
                   </TableHead>
                   <TableHead>Nama Siswa</TableHead>
@@ -193,7 +222,7 @@ export default function LecturerAttendancePage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {students.map((student) => (
+                {students.length > 0 ? students.map((student) => (
                   <TableRow key={student.id} data-state={selectedStudents.includes(student.id) && 'selected'}>
                     <TableCell>
                       <Checkbox
@@ -227,7 +256,13 @@ export default function LecturerAttendancePage() {
                        </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                )) : (
+                  <TableRow>
+                    <TableCell colSpan={3} className="h-24 text-center">
+                      Pilih kelas untuk melihat daftar siswa.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </div>
@@ -237,10 +272,10 @@ export default function LecturerAttendancePage() {
                 {selectedStudents.length} dari {students.length} siswa dipilih.
             </div>
             <div className="flex gap-2">
-                <Button variant="outline" onClick={() => handleBulkAction('Hadir')}>Hadir Semua</Button>
-                <Button variant="outline" onClick={() => handleBulkAction('Izin')}>Izin</Button>
-                <Button variant="outline" onClick={() => handleBulkAction('Sakit')}>Sakit</Button>
-                <Button variant="destructive" onClick={() => handleBulkAction('Alpa')}>Alpa</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Hadir')} disabled={selectedStudents.length === 0}>Hadir Semua</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Izin')} disabled={selectedStudents.length === 0}>Izin</Button>
+                <Button variant="outline" onClick={() => handleBulkAction('Sakit')} disabled={selectedStudents.length === 0}>Sakit</Button>
+                <Button variant="destructive" onClick={() => handleBulkAction('Alpa')} disabled={selectedStudents.length === 0}>Alpa</Button>
             </div>
         </CardFooter>
       </Card>
