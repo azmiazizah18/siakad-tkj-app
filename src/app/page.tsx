@@ -29,8 +29,6 @@ import Link from "next/link";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Info } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -100,14 +98,6 @@ function LoginPageContent() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardContent className="space-y-4">
-              <Alert className="text-sm">
-                <Info className="h-4 w-4" />
-                <AlertTitle>Demo Akun Guru</AlertTitle>
-                <AlertDescription>
-                  Email: <span className="font-semibold">dedi.s@gmail.com</span><br/>
-                  Password: <span className="font-semibold">password123</span>
-                </AlertDescription>
-              </Alert>
               <FormField
                 control={form.control}
                 name="email"
