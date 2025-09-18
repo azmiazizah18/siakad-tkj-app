@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    allowedDevOrigins: [
+        'https://6000-firebase-tkj-1758129580228.cluster-ejd22kqny5htuv5dfowoyipt52.cloudworkstations.dev'
+    ]
+  }
 };
 
 export default nextConfig;
