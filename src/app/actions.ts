@@ -74,5 +74,5 @@ export async function registerUser(formData: unknown) {
   // Therefore, you cannot log in with this newly created user.
   console.log('New user registered (simulation):', { name, email, role });
   
-  redirect('/login');
+  redirect('/');
 }
