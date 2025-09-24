@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState } from "react";
@@ -77,7 +78,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4 font-body">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-muted p-4 font-body">
       <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4 flex items-center justify-center gap-3">
@@ -196,7 +197,7 @@ export default function RegisterPage() {
               </Button>
               <div className="text-center text-sm">
                 Already have an account?{" "}
-                <Link href="/" className="text-primary hover:underline">
+                <Link href="/login" className="text-primary hover:underline">
                   Sign In
                 </Link>
               </div>
