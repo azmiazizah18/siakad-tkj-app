@@ -172,7 +172,7 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={onLogout} asChild>
-                    <Link href="/login">
+                    <Link href="/">
                         <LogOut className="mr-2 h-4 w-4" />
                         <span>Log out</span>
                     </Link>

@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,14 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -24,7 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, GraduationCap } from "lucide-react";
+import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -34,7 +25,7 @@ const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
   password: z
     .string()
-    .min(6, { message: "Password must be at least 6 characters." }),
+    .min(1, { message: "Password tidak boleh kosong." }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -53,8 +44,6 @@ function LoginPageContent() {
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
-    // In a real app, use a proper auth context/session management
-    // For this prototype, we use localStorage to simulate a logged-in user session
     if (typeof window !== 'undefined') {
       localStorage.setItem('loggedInUser', data.email);
     }
@@ -69,11 +58,10 @@ function LoginPageContent() {
       if (error instanceof Error) {
         toast({
           variant: "destructive",
-          title: "Login Failed",
+          title: "Login Gagal",
           description: error.message,
         });
       }
-      // Clear the simulated session on failure
       if (typeof window !== 'undefined') {
         localStorage.removeItem('loggedInUser');
       }
@@ -83,85 +71,95 @@ function LoginPageContent() {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <Card className="w-full max-w-md rounded-2xl shadow-xl border-gray-200/50">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex items-center justify-center gap-3">
-            <GraduationCap className="h-10 w-10 text-primary" />
-            <div className="text-left">
-              <CardTitle className="tracking-tight text-foreground">SIAKAD TKJ</CardTitle>
-              <CardDescription>SMKN 1 Karawang</CardDescription>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#343a40] p-4 font-body text-white">
+      <div className="w-full max-w-4xl rounded-lg bg-[#2c3e50] p-8 md:p-12 shadow-2xl">
+        <div className="flex flex-col md:flex-row items-center gap-8">
+
+          {/* Left Side: Info */}
+          <div className="w-full md:w-1/2 space-y-6 text-center md:text-left">
+            <div className="flex justify-center md:justify-start items-center gap-3">
+              <GraduationCap className="h-12 w-12 text-yellow-400" />
+              <div>
+                <h1 className="text-3xl font-bold text-white">SIAKAD TKJ</h1>
+                <p className="text-lg text-gray-300">Sistem Informasi Akademik Terpadu</p>
+              </div>
             </div>
-          </div>
-          <p className="text-sm text-muted-foreground">Sign in to your account</p>
-        </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="you@gmail.com"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter>
-              <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Sign In
+            <p className="text-gray-300 text-sm">
+             Sistem Informasi Akademik (SIAKAD) adalah sistem manajemen berbasis web yang dirancang untuk dosen dan siswa. Program ini memanfaatkan teknologi internet (online) untuk memfasilitasi pengalaman belajar yang fleksibel tanpa batasan ruang dan waktu, memungkinkan pendidikan 'kapan saja di mana saja'.
+            </p>
+             <Link href="/signup" passHref>
+               <Button variant="outline" className="w-full md:w-auto bg-transparent border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black">
+                Belum punya akun? Daftar
               </Button>
-            </CardFooter>
-          </form>
-        </Form>
-        <CardFooter className="flex-col gap-4 pt-4 border-t">
-          <div className="text-center text-sm">
-            Don't have an account?{" "}
-            <Link href="/signup" className="text-primary hover:underline">
-              Sign Up
             </Link>
           </div>
-        </CardFooter>
-      </Card>
-    </div>
+
+          {/* Right Side: Login Form */}
+          <div className="w-full md:w-1/2">
+            <div className="p-8 rounded-lg bg-[#34495e]">
+              <h2 className="text-2xl font-bold mb-6 text-center">Login Akun</h2>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="you@gmail.com"
+                            {...field}
+                            disabled={isLoading}
+                             className="bg-[#2c3e50] border-gray-600 text-white focus:ring-cyan-500"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Password</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="password"
+                            placeholder="••••••••"
+                            {...field}
+                            disabled={isLoading}
+                             className="bg-[#2c3e50] border-gray-600 text-white focus:ring-cyan-500"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-700" disabled={isLoading}>
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Login'}
+                    {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+                  </Button>
+                </form>
+              </Form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+       <footer className="mt-8 text-center text-sm text-gray-400">
+          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
+        </footer>
+    </main>
   );
 }
 
-
-export default function LoginPage() {
+export default function Page() {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    // Clear any previous simulated session on load
     if (typeof window !== 'undefined') {
       localStorage.removeItem('loggedInUser');
     }
@@ -169,15 +167,12 @@ export default function LoginPage() {
 
   if (!isMounted) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-muted p-4 font-body">
-        <Skeleton className="h-[550px] w-full max-w-md rounded-2xl" />
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#343a40] p-4">
+        <Skeleton className="h-[450px] w-full max-w-4xl rounded-lg bg-[#2c3e50]" />
       </main>
     )
   }
 
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-muted p-4 font-body">
-      <LoginPageContent />
-    </main>
-  );
+  return <LoginPageContent />;
 }
+

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -186,7 +187,7 @@ export default function RegisterPage() {
 
              <div className="text-center text-sm text-gray-400 pt-4 border-t border-gray-700">
                 Sudah punya akun?{" "}
-                <Link href="/" className="text-yellow-400 hover:underline">
+                <Link href="/login" className="text-yellow-400 hover:underline">
                   Login di sini
                 </Link>
               </div>
