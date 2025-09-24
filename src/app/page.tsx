@@ -1,113 +1,181 @@
 
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, LayoutDashboard, CheckCircle, BarChart, BrainCircuit, School, Users } from "lucide-react";
-import placeholderImages from "@/lib/placeholder-images.json";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { authenticate } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
-function FeatureCard({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
+const loginSchema = z.object({
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z
+    .string()
+    .min(1, { message: "Password tidak boleh kosong." }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+
+function LoginPageContent() {
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  useEffect(() => {
+    // Clear any previous user session on mount
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('loggedInUser');
+    }
+  }, [])
+
+  const onSubmit = async (data: LoginFormValues) => {
+    setIsLoading(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('loggedInUser', data.email);
+    }
+
+    try {
+      await authenticate(data);
+    } catch (error) {
+      if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
+          throw error;
+      }
+      
+      if (error instanceof Error) {
+        toast({
+          variant: "destructive",
+          title: "Login Gagal",
+          description: error.message,
+        });
+      }
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('loggedInUser');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
-    <div className="bg-card p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border border-border">
-      <div className="flex items-center gap-4 mb-4">
-        <div className="bg-primary/10 p-3 rounded-full">
-          <Icon className="h-6 w-6 text-primary" />
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#343a40] p-4 font-body text-white">
+      <div className="w-full max-w-4xl rounded-lg bg-[#2c3e50] p-8 md:p-12 shadow-2xl">
+        <div className="flex flex-col md:flex-row items-center gap-8">
+
+          {/* Left Side: Info */}
+          <div className="w-full md:w-1/2 space-y-6 text-center md:text-left">
+            <div className="flex justify-center md:justify-start items-center gap-3">
+              <GraduationCap className="h-12 w-12 text-yellow-400" />
+              <div>
+                <h1 className="text-3xl font-bold text-white">SIAKAD TKJ</h1>
+                <p className="text-lg text-gray-300">Sistem Informasi Akademik Terpadu</p>
+              </div>
+            </div>
+            <p className="text-gray-300 text-sm">
+             Sistem Informasi Akademik (SIAKAD) adalah sistem manajemen berbasis web yang dirancang untuk dosen dan siswa. Program ini memanfaatkan teknologi internet (online) untuk memfasilitasi pengalaman belajar yang fleksibel tanpa batasan ruang dan waktu, memungkinkan pendidikan 'kapan saja di mana saja'.
+            </p>
+             <Link href="/signup" passHref>
+               <Button variant="outline" className="w-full md:w-auto bg-transparent border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black">
+                Belum punya akun? Daftar
+              </Button>
+            </Link>
+          </div>
+
+          {/* Right Side: Login Form */}
+          <div className="w-full md:w-1/2">
+            <div className="p-8 rounded-lg bg-[#34495e]">
+              <h2 className="text-2xl font-bold mb-6 text-center">Login Akun</h2>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="you@gmail.com"
+                            {...field}
+                            disabled={isLoading}
+                             className="bg-[#2c3e50] border-gray-600 text-white focus:ring-cyan-500"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Password</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="password"
+                            placeholder="••••••••"
+                            {...field}
+                            disabled={isLoading}
+                             className="bg-[#2c3e50] border-gray-600 text-white focus:ring-cyan-500"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-700" disabled={isLoading}>
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Login'}
+                    {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+                  </Button>
+                </form>
+              </Form>
+            </div>
+          </div>
+
         </div>
-        <h3 className="text-xl font-bold text-card-foreground">{title}</h3>
       </div>
-      <p className="text-muted-foreground">{description}</p>
-    </div>
+       <footer className="mt-8 text-center text-sm text-gray-400">
+          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
+        </footer>
+    </main>
   );
 }
 
-export default function LandingPage() {
-  const { dashboardAdmin } = placeholderImages.placeholderImages;
+export default function Page() {
+  const [isMounted, setIsMounted] = useState(false);
 
-  return (
-    <div className="min-h-screen bg-background text-foreground font-body">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
-        <div className="container mx-auto flex items-center justify-between h-20 px-4">
-          <div className="flex items-center gap-2">
-            <GraduationCap className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold">SIAKAD TKJ</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <Link href="#fitur" className="hover:text-primary transition-colors">Fitur</Link>
-            <Link href="#tentang" className="hover:text-primary transition-colors">Tentang</Link>
-            <Link href="#kontak" className="hover:text-primary transition-colors">Kontak</Link>
-          </nav>
-          <Button asChild>
-            <Link href="/login">Masuk</Link>
-          </Button>
-        </div>
-      </header>
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
-      {/* Hero Section */}
-      <main>
-        <section className="py-20 md:py-32 bg-card/50">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-primary">
-              Platform Manajemen Sekolah Modern
-            </h1>
-            <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-              SIAKAD TKJ adalah solusi terintegrasi untuk mengelola semua aspek akademik, mulai dari data siswa, jadwal, hingga penilaian, semuanya dalam satu platform yang mudah digunakan.
-            </p>
-            <div className="mt-8 flex justify-center gap-4">
-              <Button asChild size="lg">
-                <Link href="/signup">Mulai Sekarang</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="#fitur">Pelajari Lebih Lanjut</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-        
-        {/* Features Section */}
-        <section id="fitur" className="py-20 md:py-28">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold">Fitur Unggulan Kami</h2>
-              <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-                Dirancang untuk memenuhi kebutuhan administrasi, guru, dan siswa dengan teknologi terkini.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <FeatureCard icon={LayoutDashboard} title="Dasbor Terpusat" description="Satu tempat untuk melihat ringkasan data siswa, guru, kelas, dan statistik penting lainnya." />
-              <FeatureCard icon={Users} title="Manajemen Pengguna" description="Kelola data siswa dan guru dengan mudah, termasuk penambahan, pengeditan, dan penghapusan data." />
-              <FeatureCard icon={School} title="Pengelolaan Kelas" description="Atur kelas dan mata pelajaran dengan efisien. Tetapkan guru dan lihat siswa di setiap kelas." />
-              <FeatureCard icon={CheckCircle} title="Pemantauan Absensi" description="Guru dapat dengan mudah mencatat dan memantau kehadiran siswa secara real-time." />
-              <FeatureCard icon={BarChart} title="Penilaian Terintegrasi" description="Masukkan nilai tugas, kuis, dan ujian dalam sistem penilaian yang komprehensif dan mudah diakses." />
-              <FeatureCard icon={BrainCircuit} title="Saran Berbasis AI" description="Manfaatkan AI untuk mendapatkan rekomendasi perbaikan materi ajar berdasarkan tren dan berita terkini." />
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section id="tentang" className="py-20 md:py-28 bg-card/50">
-            <div className="container mx-auto px-4 text-center">
-                <h2 className="text-3xl md:text-4xl font-bold text-primary">Siap untuk Transformasi Digital Sekolah Anda?</h2>
-                <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
-                    Bergabunglah dengan SIAKAD TKJ dan rasakan kemudahan mengelola kegiatan akademik secara efisien, transparan, dan modern.
-                </p>
-                <div className="mt-8">
-                    <Button asChild size="lg">
-                        <Link href="/signup">Daftar Gratis</Link>
-                    </Button>
-                </div>
-            </div>
-        </section>
-
+  if (!isMounted) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#343a40] p-4">
+        <Skeleton className="h-[450px] w-full max-w-4xl rounded-lg bg-[#2c3e50]" />
       </main>
+    )
+  }
 
-      {/* Footer */}
-      <footer id="kontak" className="border-t border-border">
-        <div className="container mx-auto py-8 px-4 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dikembangkan untuk SMKN 1 Karawang.</p>
-        </div>
-      </footer>
-    </div>
-  );
+  return <LoginPageContent />;
 }
