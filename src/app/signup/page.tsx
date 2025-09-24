@@ -20,6 +20,7 @@ import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
+import { Logo } from "@/components/logo";
 
 const registerSchema = z.object({
   name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
@@ -69,16 +70,14 @@ export default function RegisterPage() {
   };
 
   return (
-     <main className="flex min-h-screen flex-col items-center justify-center bg-[#343a40] p-4 font-body text-white">
-      <div className="w-full max-w-md rounded-lg bg-[#2c3e50] p-8 shadow-2xl">
-         <div className="text-center mb-6">
+     <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
+      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
+         <div className="text-center mb-8">
             <div className="flex justify-center items-center gap-3 mb-4">
-              <GraduationCap className="h-10 w-10 text-yellow-400" />
-              <div>
-                <h1 className="text-2xl font-bold text-white">Buat Akun Baru</h1>
-                <p className="text-md text-gray-300">SIAKAD TKJ - SMKN 1 Karawang</p>
-              </div>
+               <Logo />
             </div>
+             <h1 className="text-2xl font-bold text-foreground">Buat Akun Baru</h1>
+             <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
           </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -93,7 +92,6 @@ export default function RegisterPage() {
                         placeholder="e.g., Budi Sanjaya"
                         {...field}
                         disabled={isLoading}
-                        className="bg-[#34495e] border-gray-600 text-white focus:ring-cyan-500"
                       />
                     </FormControl>
                     <FormMessage />
@@ -111,7 +109,6 @@ export default function RegisterPage() {
                         placeholder="anda@gmail.com"
                         {...field}
                         disabled={isLoading}
-                        className="bg-[#34495e] border-gray-600 text-white focus:ring-cyan-500"
                       />
                     </FormControl>
                     <FormMessage />
@@ -130,7 +127,6 @@ export default function RegisterPage() {
                         placeholder="••••••••"
                         {...field}
                         disabled={isLoading}
-                        className="bg-[#34495e] border-gray-600 text-white focus:ring-cyan-500"
                       />
                     </FormControl>
                     <FormMessage />
@@ -147,14 +143,14 @@ export default function RegisterPage() {
                       <RadioGroup
                         onValueChange={field.onChange}
                         defaultValue={field.value}
-                        className="flex items-center space-x-4"
+                        className="flex items-center space-x-4 pt-1"
                         disabled={isLoading}
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
                           <FormControl>
                             <RadioGroupItem value="student" id="student" />
                           </FormControl>
-                          <FormLabel htmlFor="student" className="font-normal text-gray-200">
+                          <FormLabel htmlFor="student" className="font-normal text-foreground">
                             Siswa
                           </FormLabel>
                         </FormItem>
@@ -162,7 +158,7 @@ export default function RegisterPage() {
                           <FormControl>
                             <RadioGroupItem value="lecturer" id="lecturer"/>
                           </FormControl>
-                          <FormLabel htmlFor="lecturer" className="font-normal text-gray-200">
+                          <FormLabel htmlFor="lecturer" className="font-normal text-foreground">
                             Guru
                           </FormLabel>
                         </FormItem>
@@ -170,7 +166,7 @@ export default function RegisterPage() {
                           <FormControl>
                             <RadioGroupItem value="admin" id="admin"/>
                           </FormControl>
-                          <FormLabel htmlFor="admin" className="font-normal text-gray-200">
+                          <FormLabel htmlFor="admin" className="font-normal text-foreground">
                             Admin
                           </FormLabel>
                         </FormItem>
@@ -180,20 +176,23 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
-            <Button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-700" disabled={isLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Buat Akun
             </Button>
 
-             <div className="text-center text-sm text-gray-400 pt-4 border-t border-gray-700">
+             <div className="text-center text-sm text-muted-foreground pt-4 border-t">
                 Sudah punya akun?{" "}
-                <Link href="/login" className="text-yellow-400 hover:underline">
+                <Link href="/login" className="text-primary hover:underline font-medium">
                   Login di sini
                 </Link>
               </div>
           </form>
         </Form>
       </div>
+       <footer className="mt-8 text-center text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
+        </footer>
     </main>
   );
 }
