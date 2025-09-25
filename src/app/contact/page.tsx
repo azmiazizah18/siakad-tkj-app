@@ -56,13 +56,19 @@ export default function ContactPage() {
         {/* Navigation Menu */}
         <nav className="sticky top-0 w-full bg-white shadow-md z-10">
           <div className="container mx-auto flex items-center justify-between px-4 h-14">
-            <Link href="/" className="flex items-center justify-center mr-6">
-              <Logo />
-            </Link>
-            <div className="flex gap-6 items-center">
-              <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
-                Beranda
+            <div className="flex items-center justify-start flex-1">
+              <Link href="/" className="flex items-center justify-center mr-6">
+                <Logo />
               </Link>
+            </div>
+            
+            <div className="flex items-center justify-center flex-1">
+                <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
+                    Beranda
+                </Link>
+            </div>
+
+            <div className="flex items-center justify-end flex-1 gap-4">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
@@ -83,8 +89,6 @@ export default function ContactPage() {
               <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
                 Kontak
               </Link>
-            </div>
-            <div className="flex-1 justify-end flex">
               <form onSubmit={handleSearch} className="relative max-w-xs w-full">
                 <Input
                   type="search"
