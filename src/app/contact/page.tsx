@@ -1,4 +1,6 @@
 
+"use client";
+
 import { Button } from '@/components/ui/button';
 import { Mail, Phone, MapPin, ChevronDown, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -7,8 +9,36 @@ import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
 
 export default function ContactPage() {
+  const router = useRouter();
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const query = formData.get('search') as string;
+    const lowerCaseQuery = query.toLowerCase();
+
+    // Simple keyword-based routing for prototype
+    const routes: { [key: string]: string } = {
+      'siswa': '/dashboard/admin/students',
+      'guru': '/dashboard/admin/lecturers',
+      'kelas': '/dashboard/admin/classes',
+      'jadwal': '/dashboard/admin/schedule',
+      'nilai': '/dashboard/student/grades',
+    };
+
+    const foundRoute = Object.keys(routes).find(key => lowerCaseQuery.includes(key));
+
+    if (foundRoute) {
+      router.push(routes[foundRoute]);
+    } else {
+      alert("Maaf, yang Anda cari tidak ada di sini");
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
         {/* Header */}
@@ -16,19 +46,6 @@ export default function ContactPage() {
           <Link href="/" className="flex items-center justify-center">
             <Logo />
           </Link>
-          <div className="flex-1 max-w-xl mx-4">
-            <div className="relative">
-              <Input
-                type="search"
-                placeholder="Cari..."
-                className="pl-4 pr-12 h-10 rounded-full"
-              />
-              <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
-                <Search className="h-5 w-5" />
-                <span className="sr-only">Cari</span>
-              </Button>
-            </div>
-          </div>
           <div className="flex items-center gap-4">
             <Button asChild variant="outline">
               <Link href="/login">Masuk</Link>
@@ -41,7 +58,7 @@ export default function ContactPage() {
 
         {/* Navigation Menu */}
         <nav className="sticky top-0 w-full bg-white shadow-md z-10">
-          <div className="container mx-auto flex items-center justify-center px-4 h-14">
+          <div className="container mx-auto flex items-center justify-between px-4 h-14">
             <div className="flex gap-6 items-center">
               <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
                 Beranda
@@ -66,6 +83,20 @@ export default function ContactPage() {
               <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
                 Kontak
               </Link>
+            </div>
+            <div className="flex-1 max-w-xs">
+              <form onSubmit={handleSearch} className="relative">
+                <Input
+                  type="search"
+                  name="search"
+                  placeholder="Cari..."
+                  className="pl-4 pr-12 h-10 rounded-full"
+                />
+                <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
+                  <Search className="h-5 w-5" />
+                  <span className="sr-only">Cari</span>
+                </Button>
+              </form>
             </div>
           </div>
         </nav>
