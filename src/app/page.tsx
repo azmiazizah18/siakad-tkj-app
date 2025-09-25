@@ -100,21 +100,6 @@ export default function LandingPage() {
             <aside className="lg:col-span-3 space-y-8">
               <Card>
                 <CardHeader>
-                  <CardTitle>Akses Cepat</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-2">
-                    <Button asChild>
-                        <Link href="/login" className="flex items-center justify-center gap-2">
-                            <LogIn className="h-4 w-4" /> Masuk
-                        </Link>
-                    </Button>
-                    <Button asChild variant="outline">
-                        <Link href="/signup">Daftar Sekarang</Link>
-                    </Button>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
                   <CardTitle>Fitur Unggulan</CardTitle>
                   <CardDescription>Jelajahi kemampuan inti platform kami.</CardDescription>
                 </CardHeader>
