@@ -9,7 +9,7 @@ export function Logo({ className }: LogoProps) {
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <GraduationCap className="h-6 w-6 text-primary" />
-      <span className="text-xl font-bold tracking-tight text-foreground">
+      <span className="text-xl font-bold tracking-tight text-white">
         SIAKAD TKJ
       </span>
     </div>
