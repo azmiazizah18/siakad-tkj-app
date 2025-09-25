@@ -6,6 +6,7 @@ import { ChevronDown, Search, User, BookOpen, FileText, Calendar } from 'lucide-
 import { Logo } from '@/components/logo';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { LandingLoginForm } from '@/components/landing-login-form';
 
 export default function LandingPage() {
   return (
@@ -109,6 +110,7 @@ export default function LandingPage() {
 
             {/* Right Content */}
             <aside className="lg:col-span-3 space-y-8">
+               <LandingLoginForm />
                <Card>
                 <CardHeader>
                   <CardTitle>Pengumuman</CardTitle>
