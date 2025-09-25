@@ -9,11 +9,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import type { FormEvent } from 'react';
+import { cn } from '@/lib/utils';
 
 export default function ContactPage() {
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -39,10 +41,13 @@ export default function ContactPage() {
     }
   };
 
+  const navLinkClasses = "px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 rounded-md";
+  const activeLinkClasses = "bg-primary text-primary-foreground";
+
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
         {/* Navigation Menu */}
-        <nav className="sticky top-0 w-full bg-white shadow-md z-10">
+        <nav className="sticky top-0 w-full bg-gray-800 z-10">
           <div className="container mx-auto flex items-center justify-between px-4 h-14">
             <div className="flex items-center justify-start flex-1">
               <Link href="/" className="flex items-center justify-center mr-6">
@@ -50,13 +55,13 @@ export default function ContactPage() {
               </Link>
             </div>
             
-            <div className="flex items-center justify-center flex-1 gap-6">
-                <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
+            <div className="flex items-center justify-center flex-1 gap-2">
+                <Link href="/" className={cn(navLinkClasses, pathname === '/' && activeLinkClasses)}>
                     Beranda
                 </Link>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
+                    <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-white hover:bg-primary/90 hover:text-white">
                       Fitur <ChevronDown className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -68,10 +73,10 @@ export default function ContactPage() {
                     <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary">
+                <Link href="/about" className={cn(navLinkClasses, pathname === '/about' && activeLinkClasses)}>
                   Tentang
                 </Link>
-                <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
+                <Link href="/contact" className={cn(navLinkClasses, pathname === '/contact' && activeLinkClasses)}>
                   Kontak
                 </Link>
             </div>
@@ -82,7 +87,7 @@ export default function ContactPage() {
                   type="search"
                   name="search"
                   placeholder="Cari..."
-                  className="pl-4 pr-12 h-10 rounded-full"
+                  className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
                 />
                 <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
                   <Search className="h-5 w-5" />
@@ -135,7 +140,7 @@ export default function ContactPage() {
                                         <h4 className="font-medium">Telepon</h4>
                                         <p className="text-muted-foreground">(021) 123-4567</p>
                                     </div>
-                                </div>
+                                 </div>
                                 <div className="flex items-start gap-4">
                                     <MapPin className="h-5 w-5 text-primary mt-1" />
                                     <div>
