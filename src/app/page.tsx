@@ -142,20 +142,12 @@ export default function LandingPage() {
             </aside>
 
             {/* Main Content */}
-            <section className="relative lg:col-span-6 rounded-lg overflow-hidden flex flex-col justify-center items-center text-center p-8">
-               <Image
-                src="https://storage.googleapis.com/aifirebase.appspot.com/project-assets/firebase-tkj/SIAKAD_TKJ_DATA_AKCISMIX_SISWA_Queu_Aeriou_Jose_B556_26_Ja_Sloor_ARTINIPES_SSEGLAH_Rogation_lartw_Rapet_Omu_X.png"
-                alt="Seseorang menggunakan tablet dengan aplikasi SIAKAD TKJ di ruang kelas"
-                fill
-                className="object-cover"
-                data-ai-hint="classroom technology"
-               />
-               <div className="absolute inset-0 bg-black/50" />
-               <div className="relative z-10 space-y-4">
-                  <h1 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl xl:text-5xl/none">
+            <section className="lg:col-span-6 bg-card border rounded-lg p-8 flex flex-col justify-center items-center text-center">
+               <div className="space-y-4">
+                  <h1 className="text-3xl font-bold tracking-tighter text-foreground sm:text-4xl xl:text-5xl/none">
                     Platform Manajemen Sekolah Modern
                   </h1>
-                  <p className="max-w-[600px] text-gray-200 md:text-xl">
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     SIAKAD TKJ adalah solusi lengkap untuk mengelola data akademik, siswa, guru, dan aktivitas sekolah dalam satu platform terpusat.
                   </p>
                   <div className="flex flex-col gap-2 min-[400px]:flex-row justify-center">
