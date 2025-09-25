@@ -66,7 +66,7 @@ export default function LandingPage() {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-56">
-                        <DropdownMenuItem asChild><Link href="/login?role=student">Manajemen Siswa</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/login?role=lecturer">Manajemen Guru</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/login?role=admin">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
@@ -109,7 +109,9 @@ export default function LandingPage() {
                   <CardDescription>Jelajahi kemampuan inti platform kami.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <FeatureItem icon={User} title="Manajemen Pengguna" description="Kelola profil siswa, guru, dan admin dengan mudah." />
+                  <Link href="/features/user-management" className="block hover:bg-gray-100 rounded-lg p-2">
+                    <FeatureItem icon={User} title="Manajemen Pengguna" description="Kelola profil siswa, guru, dan admin dengan mudah." />
+                  </Link>
                   <FeatureItem icon={BookOpen} title="Manajemen Akademik" description="Atur mata pelajaran, kelas, dan kurikulum." />
                   <FeatureItem icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel dan otomatis." />
                 </CardContent>
@@ -234,3 +236,5 @@ function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementTy
         </div>
     )
 }
+
+    
