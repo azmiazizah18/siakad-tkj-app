@@ -19,7 +19,7 @@ function LandingPage() {
           <div className="mr-8 flex items-center gap-2">
             <GraduationCap className="h-7 w-7 text-primary" />
             <span className="text-2xl font-bold tracking-tight text-white">
-              MyClass
+              SIAKAD TKJ SMK
             </span>
           </div>
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
@@ -59,7 +59,7 @@ function LandingPage() {
               Platform Manajemen Sekolah Modern
             </h1>
             <p className="mx-auto max-w-[700px] text-gray-300 md:text-xl my-6">
-              SchoolLogix adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
+              SIAKAD TKJ SMK adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
             </p>
             <div className="flex justify-center gap-4">
               <Button asChild size="lg">
