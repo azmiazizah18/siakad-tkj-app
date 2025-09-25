@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
+import { Loader2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -183,7 +183,7 @@ export default function RegisterPage() {
 
              <div className="text-center text-sm text-muted-foreground pt-4 border-t">
                 Sudah punya akun?{" "}
-                <Link href="/" className="text-primary hover:underline font-medium">
+                <Link href="/login" className="text-primary hover:underline font-medium">
                   Login di sini
                 </Link>
               </div>

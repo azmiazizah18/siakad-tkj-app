@@ -1,165 +1,149 @@
 
-"use client";
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ChevronDown, GraduationCap, School, BookOpen, User, BarChart, FileText } from 'lucide-react';
+import { Logo } from '@/components/logo';
 
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { authenticate } from "@/app/actions";
-import { useToast } from "@/hooks/use-toast";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Logo } from "@/components/logo";
-
-const loginSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z
-    .string()
-    .min(1, { message: "Password tidak boleh kosong." }),
-});
-
-type LoginFormValues = z.infer<typeof loginSchema>;
-
-function LoginPageContent() {
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  const form = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-  });
-
-  useEffect(() => {
-    // Clear any previous user session on mount
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('loggedInUser');
-    }
-  }, [])
-
-  const onSubmit = async (data: LoginFormValues) => {
-    setIsLoading(true);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('loggedInUser', data.email);
-    }
-
-    try {
-      await authenticate(data);
-    } catch (error) {
-      if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
-          throw error;
-      }
-      
-      if (error instanceof Error) {
-        toast({
-          variant: "destructive",
-          title: "Login Gagal",
-          description: error.message,
-        });
-      }
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('loggedInUser');
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+export default function LandingPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
-         <div className="text-center mb-8">
-            <div className="flex justify-center items-center gap-3 mb-4">
-              <Logo />
+    <div className="flex flex-col min-h-screen bg-gray-50 font-body">
+      <header className="px-4 lg:px-6 h-16 flex items-center bg-white border-b shadow-sm">
+        <Link href="/" className="flex items-center justify-center">
+          <Logo />
+        </Link>
+        <nav className="ml-auto hidden lg:flex gap-6 items-center">
+          <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            Beranda
+          </Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
+                Fitur <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem>Manajemen Siswa & Guru</DropdownMenuItem>
+              <DropdownMenuItem>Manajemen Kelas & Akademik</DropdownMenuItem>
+              <DropdownMenuItem>Absensi & Penilaian</DropdownMenuItem>
+              <DropdownMenuItem>Jadwal & Kalender</DropdownMenuItem>
+              <DropdownMenuItem>Laporan & Analitik</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            Tentang
+          </Link>
+          <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            Kontak
+          </Link>
+          <Button asChild variant="outline">
+            <Link href="/login">Masuk</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/signup">Daftar Sekarang</Link>
+          </Button>
+        </nav>
+        <Button variant="ghost" size="icon" className="ml-auto lg:hidden">
+          <MenuIcon className="h-6 w-6" />
+        </Button>
+      </header>
+      <main className="flex-1">
+        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-gray-100">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
+              <div className="flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h1 className="text-3xl font-bold tracking-tighter text-gray-900 sm:text-5xl xl:text-6xl/none">
+                    Platform Manajemen Sekolah Modern
+                  </h1>
+                  <p className="max-w-[600px] text-gray-500 md:text-xl">
+                    SIAKAD TKJ adalah solusi lengkap untuk mengelola data akademik, siswa, guru, dan aktivitas sekolah dalam satu platform terpusat.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                  <Button asChild size="lg">
+                    <Link href="/signup">Mulai Sekarang</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <Link href="#">Pelajari Lebih Lanjut</Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="hidden lg:block">
+                 <School className="w-full h-auto text-primary opacity-10" size={400}/>
+              </div>
             </div>
-             <h1 className="text-2xl font-bold text-foreground">Login Akun</h1>
-             <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
           </div>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="you@gmail.com"
-                      {...field}
-                      disabled={isLoading}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="password"
-                      placeholder="••••••••"
-                      {...field}
-                      disabled={isLoading}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Login'}
-              {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
-            </Button>
-          </form>
-        </Form>
-        <div className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t">
-            Belum punya akun?{" "}
-            <Link href="/signup" className="text-primary hover:underline font-medium">
-              Daftar di sini
-            </Link>
-        </div>
-      </div>
-       <footer className="mt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
-        </footer>
-    </main>
+        </section>
+        
+        <section className="w-full py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6">
+                 <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+                    <div className="space-y-2">
+                        <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary">Fitur Utama</div>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gray-900">Semua yang Anda Butuhkan</h2>
+                        <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                            Platform kami menyediakan alat yang komprehensif untuk menyederhanakan administrasi sekolah dan meningkatkan pengalaman belajar.
+                        </p>
+                    </div>
+                </div>
+                <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-3">
+                    <FeatureCard icon={User} title="Manajemen Pengguna" description="Kelola profil siswa, guru, dan admin dengan mudah. Atur peran dan hak akses untuk setiap pengguna." />
+                    <FeatureCard icon={BookOpen} title="Manajemen Akademik" description="Atur mata pelajaran, kelas, dan kurikulum. Pantau kemajuan akademik siswa secara real-time." />
+                    <FeatureCard icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel untuk tugas, ujian, dan absensi. Hasilkan laporan nilai otomatis." />
+                </div>
+            </div>
+        </section>
+
+      </main>
+      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t bg-white">
+        <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
+        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
+          <Link href="#" className="text-xs hover:underline underline-offset-4 text-gray-600">
+            Ketentuan Layanan
+          </Link>
+          <Link href="#" className="text-xs hover:underline underline-offset-4 text-gray-600">
+            Kebijakan Privasi
+          </Link>
+        </nav>
+      </footer>
+    </div>
   );
 }
 
-
-export default function Page() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
+function FeatureCard({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4">
-        <Skeleton className="h-[480px] w-full max-w-md rounded-xl bg-white" />
-      </main>
+        <div className="grid gap-1">
+            <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-primary/10 rounded-full">
+                    <Icon className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+            </div>
+            <p className="text-sm text-gray-500">
+                {description}
+            </p>
+        </div>
     )
-  }
+}
 
-  return <LoginPageContent />;
+function MenuIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="4" x2="20" y1="12" y2="12" />
+      <line x1="4" x2="20" y1="6" y2="6" />
+      <line x1="4" x2="20" y1="18" y2="18" />
+    </svg>
+  );
 }
