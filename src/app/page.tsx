@@ -12,6 +12,7 @@ import { LandingAuthForm } from '@/components/landing-auth-form';
 import { useRouter, usePathname } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 export default function LandingPage() {
   const router = useRouter();
@@ -141,19 +142,27 @@ export default function LandingPage() {
             </aside>
 
             {/* Main Content */}
-            <section className="lg:col-span-6 bg-gray-100 rounded-lg p-8 flex flex-col justify-center items-center text-center">
-               <div className="space-y-4">
-                  <h1 className="text-3xl font-bold tracking-tighter text-gray-900 sm:text-4xl xl:text-5xl/none">
+            <section className="relative lg:col-span-6 rounded-lg overflow-hidden flex flex-col justify-center items-center text-center p-8">
+               <Image
+                src="https://picsum.photos/seed/classroom/1200/800"
+                alt="Classroom with teacher and students"
+                fill
+                className="object-cover"
+                data-ai-hint="classroom technology"
+               />
+               <div className="absolute inset-0 bg-black/50" />
+               <div className="relative z-10 space-y-4">
+                  <h1 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl xl:text-5xl/none">
                     Platform Manajemen Sekolah Modern
                   </h1>
-                  <p className="max-w-[600px] text-gray-500 md:text-xl">
+                  <p className="max-w-[600px] text-gray-200 md:text-xl">
                     SIAKAD TKJ adalah solusi lengkap untuk mengelola data akademik, siswa, guru, dan aktivitas sekolah dalam satu platform terpusat.
                   </p>
                   <div className="flex flex-col gap-2 min-[400px]:flex-row justify-center">
                     <Button asChild size="lg">
                       <Link href="/signup">Gabung Sekarang</Link>
                     </Button>
-                    <Button asChild variant="outline" size="lg">
+                    <Button asChild variant="secondary" size="lg">
                       <Link href="#features">Pelajari Lebih Lanjut</Link>
                     </Button>
                   </div>
@@ -239,5 +248,3 @@ function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementTy
         </div>
     )
 }
-
-    
