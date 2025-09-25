@@ -112,16 +112,46 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t bg-white">
-        <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
-        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link href="#" className="text-xs hover:underline underline-offset-4 text-gray-600">
-            Ketentuan Layanan
-          </Link>
-          <Link href="#" className="text-xs hover:underline underline-offset-4 text-gray-600">
-            Kebijakan Privasi
-          </Link>
-        </nav>
+      <footer className="bg-white border-t">
+        <div className="container mx-auto py-12 px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="space-y-4 md:col-span-1">
+              <Logo />
+              <p className="text-sm text-gray-500">
+                Solusi digital untuk manajemen akademik yang efisien dan terintegrasi.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:col-span-3">
+              <div className="space-y-4">
+                <h4 className="font-semibold text-gray-800">Produk</h4>
+                <nav className="flex flex-col space-y-2">
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Fitur</Link>
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Harga</Link>
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Demo</Link>
+                </nav>
+              </div>
+              <div className="space-y-4">
+                <h4 className="font-semibold text-gray-800">Perusahaan</h4>
+                <nav className="flex flex-col space-y-2">
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Tentang Kami</Link>
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Karir</Link>
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Kontak</Link>
+                </nav>
+              </div>
+              <div className="space-y-4">
+                <h4 className="font-semibold text-gray-800">Legal</h4>
+                <nav className="flex flex-col space-y-2">
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Kebijakan Privasi</Link>
+                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Ketentuan Layanan</Link>
+                </nav>
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 border-t pt-6 flex flex-col sm:flex-row items-center justify-between">
+            <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
+            {/* Social media icons can be added here if needed */}
+          </div>
+        </div>
       </footer>
     </div>
   );
