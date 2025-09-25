@@ -41,10 +41,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
         {/* Header */}
-        <header className="px-4 lg:px-6 h-16 flex items-center justify-between bg-white border-b shadow-sm z-10">
-          <Link href="/" className="flex items-center justify-center">
-            <Logo />
-          </Link>
+        <header className="px-4 lg:px-6 h-16 flex items-center justify-end bg-white border-b shadow-sm z-10">
           <div className="flex items-center gap-4">
             <Button asChild variant="outline">
               <Link href="/login">Masuk</Link>
@@ -58,6 +55,9 @@ export default function AboutPage() {
         {/* Navigation Menu */}
         <nav className="sticky top-0 w-full bg-white shadow-md z-10">
           <div className="container mx-auto flex items-center justify-between px-4 h-14">
+            <Link href="/" className="flex items-center justify-center mr-6">
+              <Logo />
+            </Link>
             <div className="flex gap-6 items-center">
               <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
                 Beranda
@@ -83,8 +83,8 @@ export default function AboutPage() {
                 Kontak
               </Link>
             </div>
-            <div className="flex-1 max-w-xs">
-              <form onSubmit={handleSearch} className="relative">
+            <div className="flex-1 justify-end flex">
+              <form onSubmit={handleSearch} className="relative max-w-xs w-full">
                 <Input
                   type="search"
                   name="search"
