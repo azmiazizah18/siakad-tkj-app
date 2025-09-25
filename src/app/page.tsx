@@ -144,8 +144,8 @@ export default function LandingPage() {
             {/* Main Content */}
             <section className="relative lg:col-span-6 rounded-lg overflow-hidden flex flex-col justify-center items-center text-center p-8">
                <Image
-                src="https://picsum.photos/seed/classroom/1200/800"
-                alt="Classroom with teacher and students"
+                src="https://storage.googleapis.com/aifirebase.appspot.com/project-assets/firebase-tkj/SIAKAD_TKJ_DATA_AKCISMIX_SISWA_Queu_Aeriou_Jose_B556_26_Ja_Sloor_ARTINIPES_SSEGLAH_Rogation_lartw_Rapet_Omu_X.png"
+                alt="Seseorang menggunakan tablet dengan aplikasi SIAKAD TKJ di ruang kelas"
                 fill
                 className="object-cover"
                 data-ai-hint="classroom technology"
