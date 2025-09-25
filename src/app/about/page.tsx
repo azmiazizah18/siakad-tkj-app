@@ -72,17 +72,17 @@ export default function AboutPage() {
       {/* Main Body */}
       <main className="flex-1 py-8 lg:py-12">
         <div className="container mx-auto px-4">
-            <PageHeader title="Tentang SIAKAD TKJ" description="Mengenal lebih jauh tentang platform kami." className="text-center" />
-            <div className="prose lg:prose-xl max-w-4xl mx-auto text-center">
+            <PageHeader title="Tentang SIAKAD TKJ" description="Mengenal lebih jauh tentang platform kami." />
+            <div className="prose lg:prose-xl max-w-4xl mx-auto">
                 <p>
                     SIAKAD TKJ adalah sebuah Sistem Informasi Akademik yang dirancang khusus untuk program keahlian Teknik Komputer dan Jaringan (TKJ) di Sekolah Menengah Kejuruan (SMK). Platform ini bertujuan untuk menjadi solusi digital terintegrasi yang memudahkan pengelolaan berbagai aspek akademik dan administrasi sekolah.
                 </p>
-                <h2 className="text-center">Misi Kami</h2>
+                <h2>Misi Kami</h2>
                 <p>
                     Misi kami adalah memberdayakan sekolah dengan teknologi modern untuk menciptakan proses belajar-mengajar yang lebih efisien, transparan, dan kolaboratif. Kami percaya bahwa dengan sistem yang terorganisir dengan baik, guru dapat lebih fokus pada pengajaran, siswa dapat memantau perkembangan akademis mereka dengan mudah, dan admin sekolah dapat mengelola data dengan lebih efektif.
                 </p>
-                <h2 className="text-center">Fitur Utama</h2>
-                <ul className="list-none p-0 text-center">
+                <h2>Fitur Utama</h2>
+                <ul className="list-disc pl-5">
                     <li><strong>Manajemen Terpusat:</strong> Kelola data siswa, guru, kelas, dan mata pelajaran dalam satu dasbor yang intuitif.</li>
                     <li><strong>Portal Peran:</strong> Dasbor terpisah untuk Admin, Guru, dan Siswa, masing-masing dengan fitur yang disesuaikan dengan kebutuhannya.</li>
                     <li><strong>Fleksibilitas Akademik:</strong> Atur jadwal pelajaran, kelola absensi, dan masukkan nilai dengan mudah.</li>
