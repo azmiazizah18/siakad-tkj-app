@@ -19,7 +19,7 @@ export default function LandingPage() {
           <div className="relative">
             <Input
               type="search"
-              placeholder="Cari tutorial, contoh HTML..."
+              placeholder="Cari..."
               className="pl-4 pr-12 h-10 rounded-full"
             />
             <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
@@ -99,7 +99,7 @@ export default function LandingPage() {
                 </p>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row justify-center">
                   <Button asChild size="lg">
-                    <Link href="/signup">Mulai Sekarang</Link>
+                    <Link href="/signup">Gabung Sekarang</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
                     <Link href="#features">Pelajari Lebih Lanjut</Link>
@@ -126,7 +126,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t">
+      <footer className="bg-white border-t mt-auto">
         <div className="container mx-auto py-12 px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4 md:col-span-1">
@@ -163,7 +163,6 @@ export default function LandingPage() {
           </div>
           <div className="mt-8 border-t pt-6 flex flex-col sm:flex-row items-center justify-between">
             <p className="text-xs text-gray-500">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
-            {/* Social media icons can be added here if needed */}
           </div>
         </div>
       </footer>
