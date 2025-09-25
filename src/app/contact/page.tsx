@@ -62,33 +62,33 @@ export default function ContactPage() {
               </Link>
             </div>
             
-            <div className="flex items-center justify-center flex-1">
+            <div className="flex items-center justify-center flex-1 gap-6">
                 <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
                     Beranda
+                </Link>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
+                      Fitur <ChevronDown className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56">
+                    <DropdownMenuItem asChild><Link href="/login?role=student">Manajemen Siswa</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/login?role=lecturer">Manajemen Guru</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/login?role=admin">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary">
+                  Tentang
+                </Link>
+                <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
+                  Kontak
                 </Link>
             </div>
 
             <div className="flex items-center justify-end flex-1 gap-4">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
-                    Fitur <ChevronDown className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56">
-                  <DropdownMenuItem asChild><Link href="/login?role=student">Manajemen Siswa</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/login?role=lecturer">Manajemen Guru</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/login?role=admin">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary">
-                Tentang
-              </Link>
-              <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
-                Kontak
-              </Link>
               <form onSubmit={handleSearch} className="relative max-w-xs w-full">
                 <Input
                   type="search"

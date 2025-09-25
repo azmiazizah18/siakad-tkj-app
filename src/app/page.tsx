@@ -62,13 +62,10 @@ export default function LandingPage() {
                 </Link>
             </div>
 
-            <div className="flex items-center justify-center flex-1">
+            <div className="flex items-center justify-center flex-1 gap-6">
                 <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
                     Beranda
                 </Link>
-            </div>
-
-            <div className="flex items-center justify-end flex-1 gap-4">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary">
@@ -89,6 +86,9 @@ export default function LandingPage() {
                 <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
                     Kontak
                 </Link>
+            </div>
+
+            <div className="flex items-center justify-end flex-1 gap-4">
                 <form onSubmit={handleSearch} className="relative max-w-xs w-full">
                 <Input
                     type="search"
