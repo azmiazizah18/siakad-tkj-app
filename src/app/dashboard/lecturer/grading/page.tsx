@@ -31,10 +31,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { MoreHorizontal, Users, PlusCircle } from "lucide-react";
 import type { Student, Assignment, User, Classroom } from "@/lib/types";
-import { mockStudents, mockAssignments, mockStudentGrades } from "@/lib/mock-data";
+import { mockStudents, mockAssignments, mockStudentGrades, mockClassrooms } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { users } from "@/lib/users";
-import { getClassrooms } from "@/lib/firebase/firestore";
 
 type GradeData = {
   [studentId: string]: {
@@ -101,15 +100,12 @@ export default function LecturerGradingPage() {
     setIsMounted(true);
 
     if (user) {
-        const fetchClasses = async () => {
-            const allClasses = await getClassrooms();
-            const userClasses = allClasses.filter(c => c.lecturerName === user.name);
-            setLecturerClasses(userClasses);
-            if (userClasses.length > 0) {
-                setSelectedClass(userClasses[0].className);
-            }
-        };
-        fetchClasses();
+        // Filter classes for the current lecturer
+        const userClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+        setLecturerClasses(userClasses);
+        if (userClasses.length > 0) {
+            setSelectedClass(userClasses[0].className);
+        }
     }
   }, []);
   

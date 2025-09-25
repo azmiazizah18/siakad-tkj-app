@@ -11,14 +11,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockCourses } from "@/lib/mock-data";
+import { mockCourses, mockClassrooms } from "@/lib/mock-data";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import type { User, Classroom } from "@/lib/types";
 import { users } from "@/lib/users";
-import { getClassrooms } from "@/lib/firebase/firestore";
 
 
 function getCurrentUser(): User | null {
@@ -37,27 +36,24 @@ export default function LecturerSchedulePage() {
     setCurrentUser(user);
 
     if(user) {
-        const fetchSchedule = async () => {
-            const allSchedules = [
-                { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 1' },
-                { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 2' },
-                { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
-                { time: '10:00 - 11:30', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 2' },
-                { time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 3' },
-                { time: '08:30 - 10:00', courseName: 'Produk Kreatif dan Kewirausahaan', courseCode: 'PKK', location: 'Ruang Teori 1' },
-            ];
-            
-            const classrooms = await getClassrooms();
-            const userSchedule = allSchedules.filter(schedule => {
-                const classroom = classrooms.find(c => c.courseName === schedule.courseName);
-                return classroom?.lecturerName === user.name;
-            }).map(schedule => {
-                const classroom = classrooms.find(c => c.courseName === schedule.courseName);
-                return { ...schedule, class: classroom?.className || 'N/A' };
-            });
-            setLecturerSchedule(userSchedule);
-        };
-        fetchSchedule();
+      const allSchedules = [
+          { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 1' },
+          { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 2' },
+          { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
+          { time: '10:00 - 11:30', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 2' },
+          { time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 3' },
+          { time: '08:30 - 10:00', courseName: 'Produk Kreatif dan Kewirausahaan', courseCode: 'PKK', location: 'Ruang Teori 1' },
+      ];
+      
+      const userSchedule = allSchedules.filter(schedule => {
+          const classroom = mockClassrooms.find(c => c.courseName === schedule.courseName);
+          return classroom?.lecturerName === user.name;
+      }).map(schedule => {
+          const classroom = mockClassrooms.find(c => c.courseName === schedule.courseName);
+          return { ...schedule, class: classroom?.className || 'N/A' };
+      });
+
+      setLecturerSchedule(userSchedule);
     }
   }, []);
   

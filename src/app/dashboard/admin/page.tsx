@@ -5,10 +5,9 @@ import { PageHeader } from "@/components/page-header";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { Users, GraduationCap, BookOpen, School, Calendar } from "lucide-react";
 import { ClassroomCard } from "@/components/dashboard/classroom-card";
-import { mockLecturers, mockStudents } from "@/lib/mock-data";
+import { mockLecturers, mockStudents, mockClassrooms } from "@/lib/mock-data";
 import { useState, useEffect } from "react";
 import type { Classroom } from "@/lib/types";
-import { getClassrooms } from "@/lib/firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
@@ -17,12 +16,11 @@ export default function AdminDashboardPage() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchClasses = async () => {
-            const data = await getClassrooms();
-            setClassrooms(data);
+        // Simulate fetching data
+        setTimeout(() => {
+            setClassrooms(mockClassrooms);
             setIsLoading(false);
-        };
-        fetchClasses();
+        }, 500);
     }, []);
 
   // In a real app, these handlers would be passed to ClassroomCard

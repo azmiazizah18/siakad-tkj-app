@@ -10,8 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Classroom } from "@/lib/types";
 import { CreateClassDialog } from "@/components/dashboard/create-class-dialog";
 import { useToast } from "@/hooks/use-toast";
-import { getClassrooms, addClassroom, updateClassroom, deleteClassroom } from "@/lib/firebase/firestore";
-import { users } from "@/lib/users";
+import { mockClassrooms } from "@/lib/mock-data";
 
 
 function PageSkeleton() {
@@ -42,13 +41,11 @@ export default function ClassesPage() {
   const [selectedClass, setSelectedClass] = useState<Classroom | null>(null);
   
   useEffect(() => {
-    const fetchClassrooms = async () => {
-      setIsLoading(true);
-      const data = await getClassrooms();
-      setClassrooms(data);
+    // Simulate fetching data
+    setTimeout(() => {
+      setClassrooms(mockClassrooms);
       setIsLoading(false);
-    };
-    fetchClassrooms();
+    }, 500);
   }, []);
 
   const handleOpenDialog = (mode: "create" | "edit", classroom?: Classroom) => {
@@ -57,46 +54,35 @@ export default function ClassesPage() {
     setIsDialogOpen(true);
   };
   
-  const handleDialogSubmit = async (data: { className: string; subject: string; }) => {
+  const handleDialogSubmit = (data: { className: string; subject: string; }) => {
     if (dialogMode === "create") {
-      const newClass: Omit<Classroom, 'id'> = {
+      // This is a local-only operation for the prototype
+      const newClass: Classroom = {
+          id: `CLASS-${Date.now()}`,
           className: data.className,
           courseName: data.subject,
-          lecturerName: users.find(u => u.role === 'admin')?.name || "Admin",
+          lecturerName: "Admin", // Or assign dynamically
           studentCount: 0,
           imageUrl: `https://picsum.photos/seed/class-${Date.now()}/600/400`,
           imageHint: "classroom study",
       };
-      try {
-        const createdClass = await addClassroom(newClass);
-        setClassrooms(prev => [createdClass, ...prev]);
-        toast({ title: "Kelas Dibuat", description: `Kelas "${data.className}" telah berhasil dibuat.` });
-      } catch (error) {
-        toast({ variant: "destructive", title: "Gagal Membuat Kelas", description: "Terjadi kesalahan saat menyimpan data." });
-      }
+      setClassrooms(prev => [newClass, ...prev]);
+      toast({ title: "Kelas Dibuat", description: `Kelas "${data.className}" telah berhasil dibuat.` });
     } else if (dialogMode === "edit" && selectedClass) {
-      const updatedData = { className: data.className, courseName: data.subject };
-       try {
-        await updateClassroom(selectedClass.id, updatedData);
-        setClassrooms(prev => prev.map(c => 
-          c.id === selectedClass.id ? { ...c, ...updatedData } : c
-        ));
-        toast({ title: "Kelas Diperbarui", description: `Kelas "${data.className}" telah diperbarui.` });
-      } catch (error) {
-        toast({ variant: "destructive", title: "Gagal Memperbarui Kelas", description: "Terjadi kesalahan saat menyimpan data." });
-      }
+      // Local-only update
+      const updatedData = { ...selectedClass, className: data.className, courseName: data.subject };
+      setClassrooms(prev => prev.map(c => 
+        c.id === selectedClass.id ? updatedData : c
+      ));
+      toast({ title: "Kelas Diperbarui", description: `Kelas "${data.className}" telah diperbarui.` });
     }
   };
 
-  const handleDelete = async (classId: string) => {
+  const handleDelete = (classId: string) => {
+    // Local-only delete
     const classToDelete = classrooms.find(c => c.id === classId);
-     try {
-      await deleteClassroom(classId);
-      setClassrooms(prev => prev.filter(c => c.id !== classId));
-      toast({ title: "Kelas Dihapus", description: `Kelas "${classToDelete?.className}" telah dihapus.` });
-    } catch (error) {
-      toast({ variant: "destructive", title: "Gagal Menghapus Kelas", description: "Terjadi kesalahan saat menghapus data." });
-    }
+    setClassrooms(prev => prev.filter(c => c.id !== classId));
+    toast({ title: "Kelas Dihapus", description: `Kelas "${classToDelete?.className}" telah dihapus.` });
   };
 
   if (isLoading) {

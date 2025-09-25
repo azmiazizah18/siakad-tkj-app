@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { PlusCircle, MoreHorizontal } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { ScheduleItem, Classroom } from "@/lib/types";
-import { getClassrooms } from "@/lib/firebase/firestore";
+import { mockClassrooms } from "@/lib/mock-data";
 
 const localizer = momentLocalizer(moment);
 
@@ -39,21 +39,9 @@ const getDayOfWeekNumber = (day: string) => {
 
 export default function AdminSchedulePage() {
     const [events, setEvents] = useState<any[]>([]);
-    const [classrooms, setClassrooms] = useState<Classroom[]>([]);
 
     useEffect(() => {
-        const fetchClassrooms = async () => {
-            const data = await getClassrooms();
-            setClassrooms(data);
-        };
-        fetchClassrooms();
-    }, []);
-
-    useEffect(() => {
-        if (classrooms.length === 0) return;
-
         const startOfWeek = moment().startOf('week').toDate();
-
         const calendarEvents = allSchedules.map(item => {
             const dayIndex = getDayOfWeekNumber(item.day!);
             const eventDate = moment(startOfWeek).add(dayIndex, 'days').toDate();
@@ -62,7 +50,7 @@ export default function AdminSchedulePage() {
             const startDate = parseTime(startTimeStr, eventDate);
             const endDate = parseTime(endTimeStr, eventDate);
             
-            const lecturer = classrooms.find(c => c.className === item.class)?.lecturerName || "N/A";
+            const lecturer = mockClassrooms.find(c => c.className === item.class)?.lecturerName || "N/A";
             
             return {
                 title: `${item.courseName} (${item.class}) - ${lecturer}`,
@@ -73,7 +61,7 @@ export default function AdminSchedulePage() {
         });
 
         setEvents(calendarEvents);
-    }, [classrooms]);
+    }, []);
 
     return (
         <div className="container mx-auto py-4">
@@ -137,7 +125,7 @@ export default function AdminSchedulePage() {
                                             <TableCell>{item.time}</TableCell>
                                             <TableCell>{item.courseName}</TableCell>
                                             <TableCell>{item.class}</TableCell>
-                                            <TableCell>{classrooms.find(c => c.className === item.class)?.lecturerName}</TableCell>
+                                            <TableCell>{mockClassrooms.find(c => c.className === item.class)?.lecturerName}</TableCell>
                                             <TableCell>{item.location}</TableCell>
                                             <TableCell>
                                                 <Button variant="ghost" size="icon">

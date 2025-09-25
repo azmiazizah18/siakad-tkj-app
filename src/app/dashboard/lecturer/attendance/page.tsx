@@ -22,12 +22,11 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { mockStudents } from "@/lib/mock-data";
+import { mockStudents, mockClassrooms } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Student, User, Classroom } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { users } from "@/lib/users";
-import { getClassrooms } from "@/lib/firebase/firestore";
 
 type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
 
@@ -133,15 +132,12 @@ export default function LecturerAttendancePage() {
     setIsMounted(true);
     
     if (user) {
-        const fetchClasses = async () => {
-            const allClasses = await getClassrooms();
-            const userClasses = allClasses.filter(c => c.lecturerName === user.name);
-            setLecturerClasses(userClasses);
-            if (userClasses.length > 0) {
-                setSelectedClass(userClasses[0].className);
-            }
-        };
-        fetchClasses();
+        // Filter classes for the current lecturer from mock data
+        const userClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+        setLecturerClasses(userClasses);
+        if (userClasses.length > 0) {
+            setSelectedClass(userClasses[0].className);
+        }
     }
   }, []);
 
