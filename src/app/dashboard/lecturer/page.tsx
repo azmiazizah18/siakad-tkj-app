@@ -4,7 +4,7 @@
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockClassrooms, mockStudents, mockLecturers } from "@/lib/mock-data";
-import { Activity, PlusCircle, MoreVertical } from "lucide-react";
+import { Activity, PlusCircle, MoreVertical, TrendingUp, Folder } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -102,21 +102,35 @@ export default function LecturerDashboardPage() {
                       <h3 className="font-semibold">{course.courseName} <span className="text-sm text-muted-foreground font-normal">({course.className})</span></h3>
                       <p className="text-sm text-muted-foreground">{course.studentCount} Siswa</p>
                     </div>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                          <MoreVertical className="h-5 w-5" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Move</DropdownMenuItem>
-                        <DropdownMenuItem>Copy invite link</DropdownMenuItem>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem>Copy</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive">Archive</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-1">
+                      <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                        <Link href="/dashboard/lecturer/grading">
+                          <TrendingUp className="h-5 w-5" />
+                          <span className="sr-only">Buka Penilaian</span>
+                        </Link>
+                      </Button>
+                      <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                        <Link href="#" target="_blank">
+                          <Folder className="h-5 w-5" />
+                          <span className="sr-only">Buka Folder Kelas</span>
+                        </Link>
+                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                            <MoreVertical className="h-5 w-5" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem>Move</DropdownMenuItem>
+                          <DropdownMenuItem>Copy invite link</DropdownMenuItem>
+                          <DropdownMenuItem>Edit</DropdownMenuItem>
+                          <DropdownMenuItem>Copy</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem className="text-destructive">Archive</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
                   </div>
                 ))
               ) : (
