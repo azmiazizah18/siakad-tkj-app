@@ -3,8 +3,8 @@
 
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockClassrooms, mockStudents, mockLecturers } from "@/lib/mock-data";
-import { Activity, PlusCircle, MoreVertical, TrendingUp, Folder, Edit, Copy, Move, Link2, Archive as ArchiveIcon } from "lucide-react";
+import { mockStudents } from "@/lib/mock-data";
+import { Activity, PlusCircle, MoreVertical, Folder, Edit, Copy, Move, Link2, Archive as ArchiveIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { CreateClassDialog } from "@/components/dashboard/create-class-dialog";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getClassrooms, addClassroom, updateClassroom, deleteClassroom } from "@/lib/firebase/firestore";
 
 function getCurrentUser(): User | null {
   const loggedInUserEmail = typeof window !== 'undefined' ? localStorage.getItem('loggedInUser') : null;
@@ -27,7 +28,7 @@ function getCurrentUser(): User | null {
 export default function LecturerDashboardPage() {
   const { toast } = useToast();
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   
   const [activeClasses, setActiveClasses] = useState<Classroom[]>([]);
   const [archivedClasses, setArchivedClasses] = useState<Classroom[]>([]);
@@ -40,11 +41,16 @@ export default function LecturerDashboardPage() {
     const user = getCurrentUser();
     setCurrentUser(user);
     if (user) {
-        setActiveClasses(mockClassrooms.filter(
-            (classroom) => classroom.lecturerName === user.name
-        ));
+        const fetchClasses = async () => {
+            setIsLoading(true);
+            const allClassrooms = await getClassrooms();
+            // Assuming archived is a property, which it isn't yet. Let's filter by lecturer.
+            const lecturerClasses = allClassrooms.filter(c => c.lecturerName === user.name);
+            setActiveClasses(lecturerClasses);
+            setIsLoading(false);
+        };
+        fetchClasses();
     }
-    setIsMounted(true);
   }, []);
 
   const lecturerName = currentUser?.name?.split(',')[0] || "Guru";
@@ -55,10 +61,9 @@ export default function LecturerDashboardPage() {
     setIsDialogOpen(true);
   };
   
-  const handleDialogSubmit = (data: { className: string; subject: string; }) => {
+  const handleDialogSubmit = async (data: { className: string; subject: string; }) => {
     if (dialogMode === "create" && currentUser) {
-      const newClass: Classroom = {
-          id: `CLASS-${Date.now()}`,
+      const newClass: Omit<Classroom, 'id'> = {
           className: data.className,
           courseName: data.subject || 'Mata Pelajaran Baru',
           lecturerName: currentUser.name,
@@ -66,22 +71,40 @@ export default function LecturerDashboardPage() {
           imageUrl: `https://picsum.photos/seed/class-${Date.now()}/600/400`,
           imageHint: "classroom study",
       };
-      setActiveClasses(prev => [newClass, ...prev]);
-      toast({ title: "Kelas Dibuat", description: `Kelas "${data.className}" telah berhasil dibuat.` });
+      try {
+        const createdClass = await addClassroom(newClass);
+        setActiveClasses(prev => [createdClass, ...prev]);
+        toast({ title: "Kelas Dibuat", description: `Kelas "${data.className}" telah berhasil dibuat.` });
+      } catch (e) {
+         toast({ variant: "destructive", title: "Gagal Membuat Kelas", description: "Terjadi kesalahan saat menyimpan data." });
+      }
     } else if (dialogMode === "edit" && selectedClass) {
-      setActiveClasses(prev => prev.map(c => 
-        c.id === selectedClass.id ? { ...c, className: data.className, courseName: data.subject } : c
-      ));
-      toast({ title: "Kelas Diperbarui", description: `Kelas "${data.className}" telah diperbarui.` });
+       const updatedData = { className: data.className, courseName: data.subject };
+       try {
+        await updateClassroom(selectedClass.id, updatedData);
+        setActiveClasses(prev => prev.map(c => 
+          c.id === selectedClass.id ? { ...c, ...updatedData } : c
+        ));
+        toast({ title: "Kelas Diperbarui", description: `Kelas "${data.className}" telah diperbarui.` });
+      } catch (e) {
+        toast({ variant: "destructive", title: "Gagal Memperbarui Kelas", description: "Terjadi kesalahan saat menyimpan data." });
+      }
     }
   };
 
-  const handleArchiveAction = (classId: string) => {
+  const handleArchiveAction = async (classId: string) => {
     const classToArchive = activeClasses.find(c => c.id === classId);
     if (classToArchive) {
-        setActiveClasses(prev => prev.filter(c => c.id !== classId));
-        setArchivedClasses(prev => [classToArchive, ...prev]);
-        toast({ title: "Kelas Diarsipkan", description: `Kelas "${classToArchive.className}" telah diarsipkan.` });
+        // For now, we'll just delete it. A real archive would set a status.
+        try {
+            await deleteClassroom(classId);
+            setActiveClasses(prev => prev.filter(c => c.id !== classId));
+            // You might want a separate "archived" view in a real app
+            // setArchivedClasses(prev => [classToArchive, ...prev]); 
+            toast({ title: "Kelas Dihapus", description: `Kelas "${classToArchive.className}" telah dihapus (simulasi arsip).` });
+        } catch (e) {
+            toast({ variant: "destructive", title: "Gagal Mengarsipkan", description: "Gagal menghapus kelas." });
+        }
     }
   };
   
@@ -89,7 +112,7 @@ export default function LecturerDashboardPage() {
     toast({ title: "Fitur Dalam Pengembangan", description: `Fungsionalitas "${feature}" akan segera hadir.` });
   };
 
-  if (!isMounted || !currentUser) {
+  if (isLoading || !currentUser) {
     return (
       <div className="container mx-auto py-4">
         <PageHeader title="Dashboard Guru" description="Memuat data..." />

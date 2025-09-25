@@ -1,8 +1,9 @@
 import { db } from './firebase';
 import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, Timestamp } from 'firebase/firestore';
-import type { Student } from '@/lib/types';
+import type { Student, Classroom } from '@/lib/types';
 
 const STUDENTS_COLLECTION = 'students';
+const CLASSROOMS_COLLECTION = 'classrooms';
 
 // Type for data being sent to Firestore (handles date conversion)
 type StudentFirestoreData = Omit<Student, 'id' | 'enrollmentDate'> & {
@@ -82,5 +83,60 @@ export const updateStudentStatus = async (studentId: string, newStatus: Student[
     } catch (error) {
         console.error("Error updating status: ", error);
         throw new Error("Failed to update student status in database.");
+    }
+};
+
+// ==== Classroom Functions ====
+
+// Function to fetch all classrooms from Firestore
+export const getClassrooms = async (): Promise<Classroom[]> => {
+    try {
+        const q = query(collection(db, CLASSROOMS_COLLECTION), orderBy("className", "asc"));
+        const querySnapshot = await getDocs(q);
+        return querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data
+            } as Classroom;
+        });
+    } catch (error) {
+        console.error("Error getting classrooms: ", error);
+        return [];
+    }
+};
+
+// Function to add a new classroom to Firestore
+export const addClassroom = async (classroomData: Omit<Classroom, 'id'>) => {
+    try {
+        const docRef = await addDoc(collection(db, CLASSROOMS_COLLECTION), classroomData);
+        console.log("Classroom written with ID: ", docRef.id);
+        return { ...classroomData, id: docRef.id };
+    } catch (error) {
+        console.error("Error adding classroom: ", error);
+        throw new Error("Failed to add classroom to database.");
+    }
+};
+
+// Function to update an existing classroom in Firestore
+export const updateClassroom = async (classroomId: string, classroomData: Partial<Omit<Classroom, 'id'>>) => {
+    try {
+        const classroomRef = doc(db, CLASSROOMS_COLLECTION, classroomId);
+        await updateDoc(classroomRef, classroomData);
+        console.log("Classroom updated with ID: ", classroomId);
+    } catch (error) {
+        console.error("Error updating classroom: ", error);
+        throw new Error("Failed to update classroom in database.");
+    }
+};
+
+// Function to delete a classroom from Firestore
+export const deleteClassroom = async (classroomId: string) => {
+    try {
+        await deleteDoc(doc(db, CLASSROOMS_COLLECTION, classroomId));
+        console.log("Classroom deleted with ID: ", classroomId);
+    } catch (error) {
+        console.error("Error deleting classroom: ", error);
+        throw new Error("Failed to delete classroom from database.");
     }
 };

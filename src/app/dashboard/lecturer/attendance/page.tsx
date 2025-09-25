@@ -22,11 +22,12 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { mockStudents, mockClassrooms } from "@/lib/mock-data";
+import { mockStudents } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { Student, User } from "@/lib/types";
+import type { Student, User, Classroom } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { users } from "@/lib/users";
+import { getClassrooms } from "@/lib/firebase/firestore";
 
 type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
 
@@ -121,23 +122,29 @@ function getCurrentUser(): User | null {
 export default function LecturerAttendancePage() {
   const [isMounted, setIsMounted] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [lecturerClasses, setLecturerClasses] = useState<Classroom[]>([]);
+  const [selectedClass, setSelectedClass] = useState('');
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
   const [attendanceStatus, setAttendanceStatus] = useState<Record<string, AttendanceStatus>>({});
   
   useEffect(() => {
-    setCurrentUser(getCurrentUser());
+    const user = getCurrentUser();
+    setCurrentUser(user);
     setIsMounted(true);
+    
+    if (user) {
+        const fetchClasses = async () => {
+            const allClasses = await getClassrooms();
+            const userClasses = allClasses.filter(c => c.lecturerName === user.name);
+            setLecturerClasses(userClasses);
+            if (userClasses.length > 0) {
+                setSelectedClass(userClasses[0].className);
+            }
+        };
+        fetchClasses();
+    }
   }, []);
 
-  const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === currentUser?.name);
-  const [selectedClass, setSelectedClass] = useState(lecturerClasses[0]?.className || '');
-
-  useEffect(() => {
-    if (lecturerClasses.length > 0 && !selectedClass) {
-        setSelectedClass(lecturerClasses[0].className);
-    }
-  }, [lecturerClasses, selectedClass]);
-  
   const students = mockStudents.filter(s => s.class === selectedClass);
   
   const handleStatusChange = (studentId: string, status: AttendanceStatus) => {

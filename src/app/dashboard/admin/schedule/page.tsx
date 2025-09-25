@@ -6,13 +6,13 @@ import { PageHeader } from "@/components/page-header";
 import { Calendar as BigCalendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
-import { mockClassrooms } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { PlusCircle, MoreHorizontal } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { ScheduleItem } from "@/lib/types";
+import type { ScheduleItem, Classroom } from "@/lib/types";
+import { getClassrooms } from "@/lib/firebase/firestore";
 
 const localizer = momentLocalizer(moment);
 
@@ -39,9 +39,19 @@ const getDayOfWeekNumber = (day: string) => {
 
 export default function AdminSchedulePage() {
     const [events, setEvents] = useState<any[]>([]);
+    const [classrooms, setClassrooms] = useState<Classroom[]>([]);
 
     useEffect(() => {
-        const today = new Date();
+        const fetchClassrooms = async () => {
+            const data = await getClassrooms();
+            setClassrooms(data);
+        };
+        fetchClassrooms();
+    }, []);
+
+    useEffect(() => {
+        if (classrooms.length === 0) return;
+
         const startOfWeek = moment().startOf('week').toDate();
 
         const calendarEvents = allSchedules.map(item => {
@@ -52,7 +62,7 @@ export default function AdminSchedulePage() {
             const startDate = parseTime(startTimeStr, eventDate);
             const endDate = parseTime(endTimeStr, eventDate);
             
-            const lecturer = mockClassrooms.find(c => c.className === item.class)?.lecturerName || "N/A";
+            const lecturer = classrooms.find(c => c.className === item.class)?.lecturerName || "N/A";
             
             return {
                 title: `${item.courseName} (${item.class}) - ${lecturer}`,
@@ -63,7 +73,7 @@ export default function AdminSchedulePage() {
         });
 
         setEvents(calendarEvents);
-    }, []);
+    }, [classrooms]);
 
     return (
         <div className="container mx-auto py-4">
@@ -127,7 +137,7 @@ export default function AdminSchedulePage() {
                                             <TableCell>{item.time}</TableCell>
                                             <TableCell>{item.courseName}</TableCell>
                                             <TableCell>{item.class}</TableCell>
-                                            <TableCell>{mockClassrooms.find(c => c.className === item.class)?.lecturerName}</TableCell>
+                                            <TableCell>{classrooms.find(c => c.className === item.class)?.lecturerName}</TableCell>
                                             <TableCell>{item.location}</TableCell>
                                             <TableCell>
                                                 <Button variant="ghost" size="icon">
