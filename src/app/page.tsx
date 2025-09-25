@@ -74,7 +74,7 @@ export default function LandingPage() {
       <main className="flex-1 py-8 lg:py-12">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Content */}
-            <aside className="lg:col-span-3">
+            <aside className="lg:col-span-3 space-y-8">
               <Card>
                 <CardHeader>
                   <CardTitle>Fitur Unggulan</CardTitle>
@@ -84,6 +84,25 @@ export default function LandingPage() {
                   <FeatureItem icon={User} title="Manajemen Pengguna" description="Kelola profil siswa, guru, dan admin dengan mudah." />
                   <FeatureItem icon={BookOpen} title="Manajemen Akademik" description="Atur mata pelajaran, kelas, dan kurikulum." />
                   <FeatureItem icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel dan otomatis." />
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Jadwal dan Kalender</CardTitle>
+                  <CardDescription>Lihat jadwal pelajaran dan acara sekolah.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                   <div className="flex items-center gap-3">
+                      <div className="p-2 bg-primary/10 rounded-full">
+                          <Calendar className="h-5 w-5 text-primary" />
+                      </div>
+                      <p className="text-sm text-gray-500">
+                          Akses jadwal kelas dan kalender akademik terpusat untuk semua pengguna.
+                      </p>
+                  </div>
+                  <Button asChild variant="outline" className="w-full">
+                    <Link href="/login?role=student">Lihat Jadwal</Link>
+                  </Button>
                 </CardContent>
               </Card>
             </aside>
@@ -119,25 +138,6 @@ export default function LandingPage() {
                 <CardContent className="space-y-3">
                   <p className="text-sm text-muted-foreground">Pendaftaran siswa baru tahun ajaran 2024/2025 telah dibuka.</p>
                   <p className="text-sm text-muted-foreground">Jadwal Ujian Akhir Semester akan segera diumumkan.</p>
-                </CardContent>
-              </Card>
-               <Card>
-                <CardHeader>
-                  <CardTitle>Jadwal dan Kalender</CardTitle>
-                  <CardDescription>Lihat jadwal pelajaran dan acara sekolah.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                   <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-full">
-                          <Calendar className="h-5 w-5 text-primary" />
-                      </div>
-                      <p className="text-sm text-gray-500">
-                          Akses jadwal kelas dan kalender akademik terpusat untuk semua pengguna.
-                      </p>
-                  </div>
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href="/login?role=student">Lihat Jadwal</Link>
-                  </Button>
                 </CardContent>
               </Card>
             </aside>
