@@ -122,7 +122,9 @@ export default function ContactPage() {
         <div className="container mx-auto py-12 px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4 md:col-span-1">
-              <Logo />
+              <Link href="/">
+                <Logo />
+              </Link>
               <p className="text-sm text-gray-500">
                 Solusi digital untuk manajemen akademik yang efisien dan terintegrasi.
               </p>

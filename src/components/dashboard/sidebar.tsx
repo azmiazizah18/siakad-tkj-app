@@ -35,7 +35,9 @@ export function DashboardSidebar() {
     <aside className="hidden lg:block w-64 flex-shrink-0 border-r bg-card">
       <div className="flex h-full flex-col">
         <div className="h-16 flex items-center px-6 border-b">
-          <Logo />
+          <Link href="/">
+            <Logo />
+          </Link>
         </div>
         <nav className="flex-1 px-4 py-6">
           <SidebarNav />

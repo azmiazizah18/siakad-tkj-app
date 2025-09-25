@@ -69,7 +69,9 @@ export function DashboardHeader() {
                <div className="flex h-full flex-col">
                 <SheetHeader className="h-16 flex items-center px-6 border-b">
                   <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                  <Logo />
+                  <Link href="/">
+                    <Logo />
+                  </Link>
                 </SheetHeader>
                 <nav className="flex-1 px-4 py-6">
                   <SidebarNav />

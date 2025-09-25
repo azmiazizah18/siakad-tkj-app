@@ -73,9 +73,9 @@ export default function RegisterPage() {
      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
          <div className="text-center mb-8">
-            <div className="flex justify-center items-center gap-3 mb-4">
+            <Link href="/" className="flex justify-center items-center gap-3 mb-4">
                <Logo />
-            </div>
+            </Link>
              <h1 className="text-2xl font-bold text-foreground">Buat Akun Baru</h1>
              <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
           </div>
