@@ -69,7 +69,7 @@ export default function LandingPage() {
                         <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/features/academic-management">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/features/grading-reporting">Penilaian & Laporan</Link></DropdownMenuItem>
-                        <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/features/schedule-calendar">Jadwal & Kalender</Link></DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
                 <Link href="/about" className={cn(navLinkClasses, pathname === '/about' && activeLinkClasses)}>
@@ -134,7 +134,7 @@ export default function LandingPage() {
                       </p>
                   </div>
                   <Button asChild variant="outline" className="w-full">
-                    <Link href="/dashboard/admin/schedule">Lihat Jadwal</Link>
+                    <Link href="/features/schedule-calendar">Lihat Jadwal</Link>
                   </Button>
                 </CardContent>
               </Card>

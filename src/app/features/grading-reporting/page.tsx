@@ -62,13 +62,13 @@ export default function GradingReportingPage() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-white hover:bg-primary/90 hover:text-white">
                       Fitur <ChevronDown className="h-4 w-4" />
-                    </Button>
+                    </Button>                  
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56">
                     <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/features/academic-management">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/features/grading-reporting">Penilaian & Laporan</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/features/schedule-calendar">Jadwal & Kalender</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
                 <Link href="/about" className={cn(navLinkClasses, pathname === '/about' && activeLinkClasses)}>
