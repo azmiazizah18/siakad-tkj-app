@@ -183,7 +183,7 @@ export default function RegisterPage() {
 
              <div className="text-center text-sm text-muted-foreground pt-4 border-t">
                 Sudah punya akun?{" "}
-                <Link href="/login" className="text-primary hover:underline font-medium">
+                <Link href="/" className="text-primary hover:underline font-medium">
                   Login di sini
                 </Link>
               </div>

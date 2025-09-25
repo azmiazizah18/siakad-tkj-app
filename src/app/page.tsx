@@ -1,76 +1,165 @@
 
 "use client";
 
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { GraduationCap, ChevronDown } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Loader2, GraduationCap, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { authenticate } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Logo } from "@/components/logo";
 
-function LandingPage() {
+const loginSchema = z.object({
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z
+    .string()
+    .min(1, { message: "Password tidak boleh kosong." }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+
+function LoginPageContent() {
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  useEffect(() => {
+    // Clear any previous user session on mount
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('loggedInUser');
+    }
+  }, [])
+
+  const onSubmit = async (data: LoginFormValues) => {
+    setIsLoading(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('loggedInUser', data.email);
+    }
+
+    try {
+      await authenticate(data);
+    } catch (error) {
+      if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
+          throw error;
+      }
+      
+      if (error instanceof Error) {
+        toast({
+          variant: "destructive",
+          title: "Login Gagal",
+          description: error.message,
+        });
+      }
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('loggedInUser');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
-    <div className="flex flex-col min-h-screen bg-gray-600 font-body text-white">
-      <header className="sticky top-0 z-50 w-full bg-gray-800 shadow-md">
-        <div className="container flex h-20 items-center">
-          <div className="mr-8 flex items-center gap-2">
-            <GraduationCap className="h-7 w-7 text-primary" />
-            <span className="text-2xl font-bold tracking-tight text-white">
-              SIAKAD TKJ SMK
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-            <Link href="#" className="text-gray-300 transition-colors hover:text-white">Beranda</Link>
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center gap-1 text-gray-300 hover:bg-gray-700 hover:text-white px-2">
-                  Fitur
-                  <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-white text-gray-800">
-                <DropdownMenuItem asChild><Link href="#">Manajemen Siswa & Guru</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="#">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="#">Penjadwalan Cerdas</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="#">Laporan & Analitik</Link></DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Link href="#" className="text-gray-300 transition-colors hover:text-white">Tentang</Link>
-            <Link href="#" className="text-gray-300 transition-colors hover:text-white">Kontak</Link>
-          </nav>
-          <div className="flex flex-1 items-center justify-end space-x-4">
-             <Button asChild variant="ghost" className="text-white hover:bg-gray-700 hover:text-white">
-              <Link href="/login">Masuk</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/signup">Daftar Sekarang</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 flex items-center justify-center">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48">
-          <div className="container text-center">
-            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-white">
-              Platform Manajemen Sekolah Modern
-            </h1>
-            <p className="mx-auto max-w-[700px] text-gray-300 md:text-xl my-6">
-              SIAKAD TKJ SMK adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
-            </p>
-            <div className="flex justify-center gap-4">
-              <Button asChild size="lg">
-                <Link href="/signup">Mulai Sekarang</Link>
-              </Button>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
+      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
+         <div className="text-center mb-8">
+            <div className="flex justify-center items-center gap-3 mb-4">
+              <Logo />
             </div>
+             <h1 className="text-2xl font-bold text-foreground">Login Akun</h1>
+             <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
           </div>
-        </section>
-      </main>
-    </div>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="you@gmail.com"
+                      {...field}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Password</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="password"
+                      placeholder="••••••••"
+                      {...field}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Login'}
+              {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+            </Button>
+          </form>
+        </Form>
+        <div className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t">
+            Belum punya akun?{" "}
+            <Link href="/signup" className="text-primary hover:underline font-medium">
+              Daftar di sini
+            </Link>
+        </div>
+      </div>
+       <footer className="mt-8 text-center text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
+        </footer>
+    </main>
   );
 }
 
-export default LandingPage;
+
+export default function Page() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4">
+        <Skeleton className="h-[480px] w-full max-w-md rounded-xl bg-white" />
+      </main>
+    )
+  }
+
+  return <LoginPageContent />;
+}
