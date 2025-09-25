@@ -68,7 +68,7 @@ export default function LandingPage() {
                     <DropdownMenuContent align="start" className="w-56">
                         <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/features/academic-management">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
-                        <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/features/grading-reporting">Penilaian & Laporan</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
@@ -114,7 +114,9 @@ export default function LandingPage() {
                    <Link href="/features/academic-management" className="block hover:bg-gray-100 rounded-lg p-2">
                     <FeatureItem icon={BookOpen} title="Manajemen Akademik" description="Atur mata pelajaran, kelas, dan kurikulum." />
                   </Link>
-                  <FeatureItem icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel dan otomatis." />
+                  <Link href="/features/grading-reporting" className="block hover:bg-gray-100 rounded-lg p-2">
+                    <FeatureItem icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel dan otomatis." />
+                  </Link>
                 </CardContent>
               </Card>
               <Card>
@@ -237,3 +239,5 @@ function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementTy
         </div>
     )
 }
+
+    

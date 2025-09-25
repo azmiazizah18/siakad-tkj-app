@@ -67,7 +67,7 @@ export default function AboutPage() {
                   <DropdownMenuContent align="start" className="w-56">
                     <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/features/academic-management">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/features/grading-reporting">Penilaian & Laporan</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -182,3 +182,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
