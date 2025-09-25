@@ -17,16 +17,30 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreVertical, Users, Folder, TrendingUp } from "lucide-react";
+import { MoreVertical, Users, Folder, TrendingUp, Edit, Copy, Move, Link2, Archive } from "lucide-react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
+import { useToast } from "@/hooks/use-toast";
 
 interface ClassroomCardProps {
   classroom: Classroom;
+  onEdit?: () => void;
+  onArchive?: () => void;
+  // Add other handlers as needed
 }
 
-export function ClassroomCard({ classroom }: ClassroomCardProps) {
+export function ClassroomCard({ classroom, onEdit, onArchive }: ClassroomCardProps) {
+  const { toast } = useToast();
+
+  const showNotImplementedToast = (feature: string) => {
+    toast({ title: "Fitur Dalam Pengembangan", description: `Fungsionalitas "${feature}" akan segera hadir.` });
+  };
+  
+  // Use passed handlers if they exist, otherwise use the toast.
+  const handleEdit = onEdit ?? (() => showNotImplementedToast('Edit'));
+  const handleArchive = onArchive ?? (() => showNotImplementedToast('Archive'));
+
   return (
     <Card className="flex flex-col overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="p-0 relative h-32">
@@ -46,18 +60,47 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
             <p className="text-sm text-gray-200">{classroom.courseName}</p>
           </Link>
         </div>
+         <div className="absolute top-2 right-2">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="text-white hover:bg-black/20 hover:text-white h-8 w-8">
+                        <MoreVertical className="h-5 w-5" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuItem onSelect={() => showNotImplementedToast('Move')}>
+                      <Move className="mr-2 h-4 w-4"/> Move
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy invite link')}>
+                      <Link2 className="mr-2 h-4 w-4"/> Copy invite link
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={handleEdit}>
+                      <Edit className="mr-2 h-4 w-4"/> Edit
+                    </DropdownMenuItem>
+                     <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy')}>
+                      <Copy className="mr-2 h-4 w-4"/> Copy
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem className="text-destructive" onSelect={handleArchive}>
+                      <Archive className="mr-2 h-4 w-4"/> Archive
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </div>
       </CardHeader>
       <CardContent className="flex-grow p-4">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Users className="h-4 w-4"/>
-          <span>{classroom.studentCount} Siswa</span>
-        </div>
-         <div className="flex items-center gap-3 mt-4">
-            <Avatar className="h-8 w-8">
-                <AvatarImage src={`https://i.pravatar.cc/40?u=${classroom.lecturerName}`} alt={classroom.lecturerName} data-ai-hint="lecturer avatar"/>
-                <AvatarFallback>{classroom.lecturerName.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <span className="text-sm font-medium text-foreground">{classroom.lecturerName}</span>
+         <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+                <Avatar className="h-8 w-8">
+                    <AvatarImage src={`https://i.pravatar.cc/40?u=${classroom.lecturerName}`} alt={classroom.lecturerName} data-ai-hint="lecturer avatar"/>
+                    <AvatarFallback>{classroom.lecturerName.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="text-sm font-medium text-foreground">{classroom.lecturerName}</span>
+            </div>
+             <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Users className="h-4 w-4"/>
+                <span>{classroom.studentCount}</span>
+            </div>
         </div>
       </CardContent>
       <CardFooter className="border-t p-2 bg-muted/50">
@@ -90,22 +133,6 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
                         <p>Buka Folder Kelas</p>
                     </TooltipContent>
                 </Tooltip>
-            
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8">
-                            <MoreVertical className="h-5 w-5" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Ubah</DropdownMenuItem>
-                        <DropdownMenuItem>Salin</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive">
-                            Arsipkan
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
             </div>
         </TooltipProvider>
       </CardFooter>

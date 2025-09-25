@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import {
   Form,
@@ -23,12 +24,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
+import type { Classroom } from "@/lib/types";
 
 const createClassSchema = z.object({
   className: z.string().min(1, { message: "Nama kelas tidak boleh kosong." }),
-  section: z.string().optional(),
-  subject: z.string().optional(),
-  room: z.string().optional(),
+  subject: z.string().min(1, { message: "Mata pelajaran tidak boleh kosong." }),
 });
 
 type CreateClassFormValues = z.infer<typeof createClassSchema>;
@@ -36,63 +36,66 @@ type CreateClassFormValues = z.infer<typeof createClassSchema>;
 interface CreateClassDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onCreate: (data: CreateClassFormValues) => void;
+  onSubmit: (data: CreateClassFormValues) => void;
+  mode: "create" | "edit";
+  initialData?: Classroom | null;
 }
 
-export function CreateClassDialog({ isOpen, onClose, onCreate }: CreateClassDialogProps) {
+export function CreateClassDialog({ isOpen, onClose, onSubmit, mode, initialData }: CreateClassDialogProps) {
   const form = useForm<CreateClassFormValues>({
     resolver: zodResolver(createClassSchema),
     defaultValues: {
       className: "",
-      section: "",
       subject: "",
-      room: "",
     },
   });
 
   const { formState: { isSubmitting }, reset } = form;
 
   useEffect(() => {
-    if (!isOpen) {
-      reset();
+    if (isOpen) {
+      if (mode === 'edit' && initialData) {
+        reset({
+          className: initialData.className,
+          subject: initialData.courseName,
+        });
+      } else {
+        reset({
+          className: "",
+          subject: "",
+        });
+      }
     }
-  }, [isOpen, reset]);
+  }, [isOpen, mode, initialData, reset]);
 
-  const onSubmit = async (data: CreateClassFormValues) => {
-    onCreate(data);
+  const handleFormSubmit = async (data: CreateClassFormValues) => {
+    onSubmit(data);
     onClose();
   };
+  
+  const title = mode === 'edit' ? 'Ubah Kelas' : 'Buat Kelas';
+  const description = mode === 'edit' ? 'Ubah detail untuk kelas ini.' : 'Isi detail di bawah untuk membuat kelas baru.';
+  const buttonText = mode === 'edit' ? 'Simpan Perubahan' : 'Buat';
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Buat Kelas</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+          <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4 py-4">
             <FormField
               control={form.control}
               name="className"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nama Kelas (wajib)</FormLabel>
+                  <FormLabel>Nama Kelas (contoh: XI TKJ 1)</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input {...field} placeholder="Nama Kelas" />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="section"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Bagian</FormLabel>
-                  <FormControl>
-                    <Input {...field} />
-                  </FormControl>
                 </FormItem>
               )}
             />
@@ -103,20 +106,9 @@ export function CreateClassDialog({ isOpen, onClose, onCreate }: CreateClassDial
                 <FormItem>
                   <FormLabel>Mata Pelajaran</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input {...field} placeholder="e.g., Jaringan Komputer" />
                   </FormControl>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="room"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Ruang</FormLabel>
-                  <FormControl>
-                    <Input {...field} />
-                  </FormControl>
+                   <FormMessage />
                 </FormItem>
               )}
             />
@@ -126,7 +118,7 @@ export function CreateClassDialog({ isOpen, onClose, onCreate }: CreateClassDial
               </Button>
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Buat
+                {buttonText}
               </Button>
             </DialogFooter>
           </form>

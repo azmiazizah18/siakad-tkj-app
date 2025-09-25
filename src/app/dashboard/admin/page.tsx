@@ -3,12 +3,26 @@
 
 import { PageHeader } from "@/components/page-header";
 import { StatsCard } from "@/components/dashboard/stats-card";
-import { Users, GraduationCap, BookOpen, Wallet, School, Calendar } from "lucide-react";
+import { Users, GraduationCap, BookOpen, School, Calendar } from "lucide-react";
 import { ClassroomCard } from "@/components/dashboard/classroom-card";
 import { mockClassrooms, mockLecturers, mockStudents } from "@/lib/mock-data";
 
 
 export default function AdminDashboardPage() {
+  // In a real app, these handlers would be passed to ClassroomCard
+  // to update a central state or make API calls. For this prototype,
+  // we define them here to show the structure, but they won't be used
+  // directly by the current ClassroomCard implementation.
+  const handleEdit = (classId: string) => {
+    console.log(`Admin wants to edit class: ${classId}`);
+    // Logic to open an edit dialog would go here
+  };
+
+  const handleArchive = (classId: string) => {
+    console.log(`Admin wants to archive class: ${classId}`);
+    // Logic to archive the class would go here
+  };
+
   return (
     <div className="container mx-auto py-4">
       <PageHeader title="Dashboard Admin" description="Ringkasan statistik dan aktivitas sekolah." />
@@ -25,7 +39,13 @@ export default function AdminDashboardPage() {
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {mockClassrooms.map((classroom) => (
-            <ClassroomCard key={classroom.id} classroom={classroom} />
+            <ClassroomCard 
+              key={classroom.id} 
+              classroom={classroom}
+              // In a real app, you'd pass handler functions like this:
+              // onEdit={() => handleEdit(classroom.id)}
+              // onArchive={() => handleArchive(classroom.id)}
+            />
           ))}
         </div>
       </div>
