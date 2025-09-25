@@ -2,19 +2,33 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, User, BookOpen, FileText } from 'lucide-react';
+import { ChevronDown, User, BookOpen, FileText, Search } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 
 export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 font-body">
       {/* Header */}
-      <header className="px-4 lg:px-6 h-16 flex items-center bg-white border-b shadow-sm z-10">
+      <header className="px-4 lg:px-6 h-16 flex items-center justify-between bg-white border-b shadow-sm z-10">
         <Link href="/" className="flex items-center justify-center">
           <Logo />
         </Link>
-        <div className="ml-auto flex items-center gap-4">
+        <div className="flex-1 max-w-xl mx-4">
+          <div className="relative">
+            <Input
+              type="search"
+              placeholder="Cari tutorial, contoh HTML..."
+              className="pl-4 pr-12 h-10 rounded-full"
+            />
+            <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
+              <Search className="h-5 w-5" />
+              <span className="sr-only">Cari</span>
+            </Button>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
           <Button asChild variant="outline">
             <Link href="/login">Masuk</Link>
           </Button>
