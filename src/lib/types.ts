@@ -52,6 +52,8 @@ export type ScheduleItem = {
   courseName: string;
   courseCode: string;
   location: string;
+  day?: string;
+  class?: string;
 };
 
 export type Notification = {

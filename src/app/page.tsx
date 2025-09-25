@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, Search, User, BookOpen, FileText } from 'lucide-react';
+import { ChevronDown, Search, User, BookOpen, FileText, Calendar } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -108,7 +108,7 @@ export default function LandingPage() {
             </section>
 
             {/* Right Content */}
-            <aside className="lg:col-span-3">
+            <aside className="lg:col-span-3 space-y-8">
                <Card>
                 <CardHeader>
                   <CardTitle>Pengumuman</CardTitle>
@@ -117,6 +117,25 @@ export default function LandingPage() {
                 <CardContent className="space-y-3">
                   <p className="text-sm text-muted-foreground">Pendaftaran siswa baru tahun ajaran 2024/2025 telah dibuka.</p>
                   <p className="text-sm text-muted-foreground">Jadwal Ujian Akhir Semester akan segera diumumkan.</p>
+                </CardContent>
+              </Card>
+               <Card>
+                <CardHeader>
+                  <CardTitle>Jadwal dan Kalender</CardTitle>
+                  <CardDescription>Lihat jadwal pelajaran dan acara sekolah.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                   <div className="flex items-center gap-3">
+                      <div className="p-2 bg-primary/10 rounded-full">
+                          <Calendar className="h-5 w-5 text-primary" />
+                      </div>
+                      <p className="text-sm text-gray-500">
+                          Akses jadwal kelas dan kalender akademik terpusat untuk semua pengguna.
+                      </p>
+                  </div>
+                  <Button asChild variant="outline" className="w-full">
+                    <Link href="/login?role=student">Lihat Jadwal</Link>
+                  </Button>
                 </CardContent>
               </Card>
             </aside>
