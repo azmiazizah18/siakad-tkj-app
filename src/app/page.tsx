@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, Search, User, BookOpen, FileText, Calendar } from 'lucide-react';
+import { ChevronDown, Search, User, BookOpen, FileText, Calendar, LogIn } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -43,14 +43,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/* Header */}
       <header className="px-4 lg:px-6 h-16 flex items-center justify-end bg-white border-b shadow-sm z-10">
-        <div className="flex items-center gap-4">
-          <Button asChild variant="outline">
-            <Link href="/login">Masuk</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/signup">Daftar Sekarang</Link>
-          </Button>
-        </div>
+        {/* The login and signup buttons have been moved to the left sidebar */}
       </header>
 
       {/* Navigation Menu */}
@@ -110,6 +103,21 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Content */}
             <aside className="lg:col-span-3 space-y-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Akses Cepat</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                    <Button asChild>
+                        <Link href="/login" className="flex items-center justify-center gap-2">
+                            <LogIn className="h-4 w-4" /> Masuk
+                        </Link>
+                    </Button>
+                    <Button asChild variant="outline">
+                        <Link href="/signup">Daftar Sekarang</Link>
+                    </Button>
+                </CardContent>
+              </Card>
               <Card>
                 <CardHeader>
                   <CardTitle>Fitur Unggulan</CardTitle>
