@@ -78,13 +78,17 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
       </CardContent>
       <CardFooter className="border-t p-2 bg-muted/50">
         <div className="flex w-full justify-end gap-1">
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-            <BarChart2 className="h-5 w-5" />
-            <span className="sr-only">Lihat Laporan</span>
+          <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+            <Link href="/dashboard/lecturer/grading">
+                <BarChart2 className="h-5 w-5" />
+                <span className="sr-only">Buka Penilaian</span>
+            </Link>
           </Button>
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-            <Folder className="h-5 w-5" />
-            <span className="sr-only">Buka Folder</span>
+          <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+            <Link href="#" target="_blank">
+                <Folder className="h-5 w-5" />
+                <span className="sr-only">Buka Folder Kelas</span>
+            </Link>
           </Button>
         </div>
       </CardFooter>
