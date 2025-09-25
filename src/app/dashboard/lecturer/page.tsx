@@ -4,7 +4,7 @@
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockClassrooms, mockStudents, mockLecturers } from "@/lib/mock-data";
-import { BookOpen, Activity } from "lucide-react";
+import { Activity, PlusCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { useState, useEffect } from "react";
 import type { User } from "@/lib/types";
 import { users } from "@/lib/users";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 function getCurrentUser(): User | null {
   // In a real app, this would come from a session/auth context.
@@ -80,7 +81,17 @@ export default function LecturerDashboardPage() {
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Mata Pelajaran Saya</CardTitle>
-            <BookOpen className="h-5 w-5 text-muted-foreground" />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <PlusCircle className="h-5 w-5 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>Gabung Kelas</DropdownMenuItem>
+                <DropdownMenuItem>Buat Kelas</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
