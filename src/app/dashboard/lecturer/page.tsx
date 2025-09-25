@@ -4,7 +4,7 @@
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockClassrooms, mockStudents, mockLecturers } from "@/lib/mock-data";
-import { Activity, PlusCircle } from "lucide-react";
+import { Activity, PlusCircle, MoreVertical } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { useState, useEffect } from "react";
 import type { User } from "@/lib/types";
 import { users } from "@/lib/users";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 function getCurrentUser(): User | null {
   // In a real app, this would come from a session/auth context.
@@ -102,9 +102,21 @@ export default function LecturerDashboardPage() {
                       <h3 className="font-semibold">{course.courseName} <span className="text-sm text-muted-foreground font-normal">({course.className})</span></h3>
                       <p className="text-sm text-muted-foreground">{course.studentCount} Siswa</p>
                     </div>
-                    <Button asChild variant="outline" size="sm">
-                      <Link href="#">Kelola</Link>
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreVertical className="h-5 w-5" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem>Move</DropdownMenuItem>
+                        <DropdownMenuItem>Copy invite link</DropdownMenuItem>
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem>Copy</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="text-destructive">Archive</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 ))
               ) : (
