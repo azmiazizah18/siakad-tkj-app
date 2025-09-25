@@ -40,11 +40,6 @@ export default function AboutPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-        {/* Header */}
-        <header className="px-4 lg:px-6 h-16 flex items-center justify-end bg-white border-b shadow-sm z-10">
-          {/* The login and signup buttons have been moved to the main page's left sidebar */}
-        </header>
-
         {/* Navigation Menu */}
         <nav className="sticky top-0 w-full bg-white shadow-md z-10">
           <div className="container mx-auto flex items-center justify-between px-4 h-14">
