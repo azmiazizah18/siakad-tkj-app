@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreVertical, Users, Folder, BarChart2 } from "lucide-react";
+import { MoreVertical, Users, Folder, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
@@ -80,7 +80,7 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
         <div className="flex w-full justify-end gap-1">
           <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
             <Link href="/dashboard/lecturer/grading">
-                <BarChart2 className="h-5 w-5" />
+                <TrendingUp className="h-5 w-5" />
                 <span className="sr-only">Buka Penilaian</span>
             </Link>
           </Button>
