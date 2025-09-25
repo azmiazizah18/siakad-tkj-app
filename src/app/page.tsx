@@ -42,7 +42,7 @@ export default function LandingPage() {
       <nav className="sticky top-0 w-full bg-white shadow-md z-10">
         <div className="container mx-auto flex items-center justify-center px-4 h-14">
           <div className="flex gap-6 items-center">
-            <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary">
               Beranda
             </Link>
             <DropdownMenu>
@@ -52,17 +52,17 @@ export default function LandingPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
-                <DropdownMenuItem>Manajemen Siswa & Guru</DropdownMenuItem>
-                <DropdownMenuItem>Manajemen Kelas & Akademik</DropdownMenuItem>
-                <DropdownMenuItem>Absensi & Penilaian</DropdownMenuItem>
-                <DropdownMenuItem>Jadwal & Kalender</DropdownMenuItem>
-                <DropdownMenuItem>Laporan & Analitik</DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/login?role=student">Manajemen Siswa</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/login?role=lecturer">Manajemen Guru</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/login?role=admin">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/login?role=lecturer">Absensi & Penilaian</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/login?role=student">Jadwal & Kalender</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary">
               Tentang
             </Link>
-            <Link href="#" className="text-sm font-medium text-gray-600 hover:text-primary">
+            <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary">
               Kontak
             </Link>
           </div>
@@ -102,7 +102,7 @@ export default function LandingPage() {
                     <Link href="/signup">Mulai Sekarang</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
-                    <Link href="#">Pelajari Lebih Lanjut</Link>
+                    <Link href="#features">Pelajari Lebih Lanjut</Link>
                   </Button>
                 </div>
               </div>
@@ -147,9 +147,9 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <h4 className="font-semibold text-gray-800">Perusahaan</h4>
                 <nav className="flex flex-col space-y-2">
-                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Tentang Kami</Link>
+                  <Link href="/about" className="text-sm text-gray-600 hover:text-primary">Tentang Kami</Link>
                   <Link href="#" className="text-sm text-gray-600 hover:text-primary">Karir</Link>
-                  <Link href="#" className="text-sm text-gray-600 hover:text-primary">Kontak</Link>
+                  <Link href="/contact" className="text-sm text-gray-600 hover:text-primary">Kontak</Link>
                 </nav>
               </div>
               <div className="space-y-4">
@@ -173,7 +173,7 @@ export default function LandingPage() {
 
 function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
     return (
-        <div className="grid gap-1">
+        <div id="features" className="grid gap-1">
             <div className="flex items-center gap-3">
                 <div className="p-2 bg-primary/10 rounded-full">
                     <Icon className="h-5 w-5 text-primary" />
