@@ -1,6 +1,6 @@
 
 import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade } from './types';
-import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School } from 'lucide-react';
+import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School, Archive } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,6 +24,7 @@ export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer/grading', label: 'Penilaian', icon: Award },
   { href: '/dashboard/lecturer/ai-suggestions', label: 'Saran AI', icon: BrainCircuit },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+  { href: '#', label: 'Archive', icon: Archive },
 ];
 
 // This is now just for initial setup reference or fallback, 
