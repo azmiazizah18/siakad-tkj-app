@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { MoreVertical, Users, Folder, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 
 interface ClassroomCardProps {
   classroom: Classroom;
@@ -37,23 +38,6 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
           data-ai-hint={classroom.imageHint}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute top-4 right-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white h-8 w-8">
-                <MoreVertical className="h-5 w-5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem>Ubah</DropdownMenuItem>
-              <DropdownMenuItem>Salin</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">
-                Arsipkan
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
         <div className="absolute bottom-0 p-4">
           <Link href="#" className="hover:underline">
             <h3 className="text-xl font-bold text-white truncate">
@@ -77,20 +61,53 @@ export function ClassroomCard({ classroom }: ClassroomCardProps) {
         </div>
       </CardContent>
       <CardFooter className="border-t p-2 bg-muted/50">
-        <div className="flex w-full justify-end gap-1">
-          <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-            <Link href="/dashboard/lecturer/grading">
-                <TrendingUp className="h-5 w-5" />
-                <span className="sr-only">Buka Penilaian</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
-            <Link href="#" target="_blank">
-                <Folder className="h-5 w-5" />
-                <span className="sr-only">Buka Folder Kelas</span>
-            </Link>
-          </Button>
-        </div>
+        <TooltipProvider>
+            <div className="flex w-full justify-end items-center gap-1">
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                            <Link href="/dashboard/lecturer/grading">
+                                <TrendingUp className="h-5 w-5" />
+                                <span className="sr-only">Buka Penilaian</span>
+                            </Link>
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Buka Penilaian</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                            <Link href="#" target="_blank">
+                                <Folder className="h-5 w-5" />
+                                <span className="sr-only">Buka Folder Kelas</span>
+                            </Link>
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Buka Folder Kelas</p>
+                    </TooltipContent>
+                </Tooltip>
+            
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-8 w-8">
+                            <MoreVertical className="h-5 w-5" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem>Ubah</DropdownMenuItem>
+                        <DropdownMenuItem>Salin</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="text-destructive">
+                            Arsipkan
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+        </TooltipProvider>
       </CardFooter>
     </Card>
   );
