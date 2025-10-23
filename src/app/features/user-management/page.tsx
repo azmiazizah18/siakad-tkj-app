@@ -76,7 +76,7 @@ export default function UserManagementPage() {
                   Tentang
                 </Link>
                 <Link href="/contact" className={cn(navLinkClasses, pathname === '/contact' && activeLinkClasses)}>
-                  Kontak
+                  Alamat
                 </Link>
             </div>
 

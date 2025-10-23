@@ -75,7 +75,7 @@ export default function GradingReportingPage() {
                   Tentang
                 </Link>
                 <Link href="/contact" className={cn(navLinkClasses, pathname === '/contact' && activeLinkClasses)}>
-                  Kontak
+                  Alamat
                 </Link>
             </div>
 
