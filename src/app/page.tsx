@@ -169,12 +169,13 @@ export default function LandingPage() {
                 </nav>
               </div>
               <div className="space-y-4">
-                <h4 className="font-semibold text-white">Perusahaan</h4>
-                <nav className="flex flex-col space-y-2">
-                  <Link href="/about" className="text-sm text-gray-300 hover:text-primary">Tentang Kami</Link>
-                  <Link href="#" className="text-sm text-gray-300 hover:text-primary">Karir</Link>
-                  <Link href="/contact" className="text-sm text-gray-300 hover:text-primary">Kontak</Link>
-                </nav>
+                <h4 className="font-semibold text-white">Kantor</h4>
+                <address className="text-sm text-gray-300 not-italic">
+                  Jl. Pangkal Perjuangan<br />
+                  Kec. Karawang Barat<br />
+                  Karawang - Jawa Barat<br />
+                  41316
+                </address>
               </div>
               <div className="space-y-4">
                 <h4 className="font-semibold text-white">Legal</h4>
