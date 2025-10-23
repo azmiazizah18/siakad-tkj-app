@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState, type FormEvent } from 'react';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -9,13 +10,26 @@ import { Logo } from '@/components/logo';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { LoginDialog } from '@/app/login/page';
+import { RegisterDialog } from '@/app/signup/page';
 
 export default function GradingReportingPage() {
   const router = useRouter();
   const pathname = usePathname();
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+
+  const handleSwitchToRegister = () => {
+    setIsLoginOpen(false);
+    setIsRegisterOpen(true);
+  };
+
+  const handleSwitchToLogin = () => {
+    setIsRegisterOpen(false);
+    setIsLoginOpen(true);
+  };
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -111,12 +125,15 @@ export default function GradingReportingPage() {
             </div>
              <div className="mt-12 text-center">
                 <p className="text-lg text-muted-foreground">Lihat bagaimana guru mengelola penilaian dengan mudah.</p>
-                <Button asChild size="lg" className="mt-4">
-                    <Link href="/login?role=lecturer">Masuk Sebagai Guru</Link>
+                <Button size="lg" className="mt-4" onClick={() => setIsLoginOpen(true)}>
+                    Masuk Sebagai Guru
                 </Button>
             </div>
           </div>
         </main>
+        
+        <LoginDialog isOpen={isLoginOpen} onOpenChange={setIsLoginOpen} onSwitchToRegister={handleSwitchToRegister} />
+        <RegisterDialog isOpen={isRegisterOpen} onOpenChange={setIsRegisterOpen} onSwitchToLogin={handleSwitchToLogin} />
 
         {/* Footer */}
         <footer className="bg-gray-900 mt-auto">
