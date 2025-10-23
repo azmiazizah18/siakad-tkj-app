@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
                   </nav>
                 </div>
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-white">Kantor</h4>
+                  <h4 className="font-semibold text-white">Alamat</h4>
                   <address className="text-sm text-gray-300 not-italic">
                     Jl. Pangkal Perjuangan<br />
                     Kec. Karawang Barat<br />
@@ -153,7 +153,7 @@ export default function PrivacyPolicyPage() {
                   </address>
                 </div>
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-white">Legal</h4>
+                  <h4 className="font-semibold text-white">FAQ</h4>
                   <nav className="flex flex-col space-y-2">
                     <Link href="/privacy-policy" className="text-sm text-gray-300 hover:text-primary">Kebijakan Privasi</Link>
                     <Link href="/terms-of-service" className="text-sm text-gray-300 hover:text-primary">Ketentuan Layanan</Link>
