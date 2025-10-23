@@ -40,12 +40,12 @@ export default function LandingPage() {
       <header className="relative flex flex-col items-center justify-center h-[60vh] md:h-[70vh] text-center text-white px-4">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2728&auto=format&fit=crop"
-            alt="Perpustakaan sekolah yang modern"
+            src="https://www.tabloidpilarpost.com/wp-content/uploads/2024/04/IMG-20240419-WA0002.jpg"
+            alt="Gedung sekolah SMKN 1 Karawang"
             fill
             className="object-cover"
             priority
-            data-ai-hint="library books"
+            data-ai-hint="school building"
           />
           <div className="absolute inset-0 bg-black/60" />
         </div>
