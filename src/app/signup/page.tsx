@@ -171,11 +171,13 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
               </form>
             </Form>
             
-            <DialogFooter className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t w-full justify-center">
+            <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full">
+              <p>
                 Sudah punya akun?{" "}
                 <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
                   Masuk di sini
                 </Button>
+              </p>
             </DialogFooter>
         </DialogContent>
     </Dialog>
