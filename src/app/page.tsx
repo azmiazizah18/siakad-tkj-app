@@ -162,11 +162,10 @@ export default function LandingPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:col-span-3">
               <div className="space-y-4">
-                <h4 className="font-semibold text-white">Produk</h4>
+                <h4 className="font-semibold text-white">Fitur</h4>
                 <nav className="flex flex-col space-y-2">
-                  <Link href="#features" className="text-sm text-gray-300 hover:text-primary">Fitur</Link>
-                  <Link href="#" className="text-sm text-gray-300 hover:text-primary">Harga</Link>
-                  <Link href="#" className="text-sm text-gray-300 hover:text-primary">Demo</Link>
+                  <Link href="#" className="text-sm text-gray-300 hover:text-primary">Developer</Link>
+                  <Link href="/about" className="text-sm text-gray-300 hover:text-primary">Tentang TKJ</Link>
                 </nav>
               </div>
               <div className="space-y-4">
