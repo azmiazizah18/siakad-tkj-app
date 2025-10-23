@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useState } from 'react';
 import { LoginDialog } from '@/app/login/page';
 import { RegisterDialog } from '@/app/signup/page';
+import { Marquee } from '@/components/marquee';
 
 export default function LandingPage() {
   const pathname = usePathname();
@@ -107,6 +108,13 @@ export default function LandingPage() {
           </div>
         </div>
       </header>
+      
+      <Marquee>
+        <span className="font-semibold mx-4">Selamat Datang di SIAKAD TKJ!</span>
+        <span className="text-muted-foreground mx-4">Platform manajemen sekolah modern untuk efisiensi dan transparansi.</span>
+        <span className="font-semibold mx-4">Pendaftaran Siswa Baru Telah Dibuka!</span>
+        <span className="text-muted-foreground mx-4">Segera daftarkan diri Anda dan jadilah bagian dari kami.</span>
+      </Marquee>
 
       {/* Main Body */}
       <main id="features" className="flex-1 py-12 lg:py-20">
