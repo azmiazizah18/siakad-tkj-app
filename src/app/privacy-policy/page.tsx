@@ -87,7 +87,7 @@ export default function PrivacyPolicyPage() {
         {/* Main Body */}
         <main className="flex-1 py-8 lg:py-12">
           <div className="container mx-auto px-4 max-w-4xl">
-              <PageHeader title="Kebijakan Privasi" description="Terakhir diperbarui: 25 Juli 2024" />
+              <PageHeader title="Kebijakan Privasi" description="Terakhir diperbarui: 25 Juli 2025" />
               <div className="prose lg:prose-lg max-w-none">
                   <p>
                       Selamat datang di Kebijakan Privasi SIAKAD TKJ. Kami menghargai privasi Anda dan berkomitmen untuk melindungi informasi pribadi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda.

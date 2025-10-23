@@ -87,7 +87,7 @@ export default function TermsOfServicePage() {
         {/* Main Body */}
         <main className="flex-1 py-8 lg:py-12">
           <div className="container mx-auto px-4 max-w-4xl">
-              <PageHeader title="Ketentuan Layanan" description="Terakhir diperbarui: 25 Juli 2024" />
+              <PageHeader title="Ketentuan Layanan" description="Terakhir diperbarui: 25 Juli 2025" />
               <div className="prose lg:prose-lg max-w-none">
                   <p>
                       Dengan mengakses atau menggunakan platform SIAKAD TKJ ("Layanan"), Anda setuju untuk terikat oleh Ketentuan Layanan ini. Jika Anda tidak setuju dengan bagian mana pun dari ketentuan ini, maka Anda tidak boleh mengakses Layanan.
