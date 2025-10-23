@@ -80,18 +80,7 @@ export default function GradingReportingPage() {
             </div>
 
             <div className="flex items-center justify-end flex-1 gap-4">
-              <form onSubmit={handleSearch} className="relative max-w-xs w-full">
-                <Input
-                  type="search"
-                  name="search"
-                  placeholder="Cari..."
-                  className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
-                />
-                <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
-                  <Search className="h-5 w-5" />
-                  <span className="sr-only">Cari</span>
-                </Button>
-              </form>
+              
             </div>
           </div>
         </nav>
