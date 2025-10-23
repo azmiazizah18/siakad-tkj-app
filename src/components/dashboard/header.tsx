@@ -25,7 +25,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../u
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { users } from '@/lib/users';
 import type { User } from '@/lib/types';
 

@@ -120,21 +120,25 @@ export default function LandingPage() {
                     icon={Users}
                     title="Manajemen Pengguna"
                     description="Kelola profil siswa, guru, dan admin dengan sistem berbasis peran yang aman dan mudah."
+                    href="/features/user-management"
                 />
                 <FeatureCard 
                     icon={BookOpen}
                     title="Manajemen Akademik"
                     description="Atur kelas, mata pelajaran, dan kurikulum tahun ajaran dengan fleksibilitas penuh."
+                    href="/features/academic-management"
                 />
                 <FeatureCard 
                     icon={FileText}
                     title="Penilaian & Laporan"
                     description="Input nilai secara efisien dan hasilkan rapor atau transkrip nilai otomatis."
+                    href="/features/grading-reporting"
                 />
                 <FeatureCard 
                     icon={CalendarCheck}
                     title="Jadwal & Kalender"
                     description="Buat jadwal pelajaran terpusat dan kalender akademik yang tersinkronisasi untuk semua."
+                    href="/features/schedule-calendar"
                 />
             </div>
         </div>
@@ -191,9 +195,10 @@ export default function LandingPage() {
   );
 }
 
-function FeatureCard({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
+function FeatureCard({ icon: Icon, title, description, href }: { icon: React.ElementType, title: string, description: string, href: string }) {
     return (
-        <Card className="text-center hover:shadow-lg hover:-translate-y-1 transition-transform duration-300">
+      <Link href={href}>
+        <Card className="text-center h-full hover:shadow-lg hover:-translate-y-1 transition-transform duration-300">
             <CardHeader className="items-center">
                 <div className="p-4 bg-primary/10 rounded-full mb-2">
                     <Icon className="h-8 w-8 text-primary" />
@@ -204,5 +209,6 @@ function FeatureCard({ icon: Icon, title, description }: { icon: React.ElementTy
                 <CardDescription>{description}</CardDescription>
             </CardContent>
         </Card>
+      </Link>
     );
 }
