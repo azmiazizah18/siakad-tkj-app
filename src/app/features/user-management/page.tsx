@@ -139,7 +139,7 @@ export default function UserManagementPage() {
                   <Logo />
                 </Link>
                 <p className="text-sm text-gray-400">
-                  Solusi digital untuk manajemen akademik yang efisien dan terintegrasi.
+                  Dirancang untuk menyederhanakan dan memaksimalkan waktu belajar mengajar.
                 </p>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:col-span-3">
