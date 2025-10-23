@@ -15,12 +15,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Loader2 } from "lucide-react";
-import Link from "next/link";
+import { Loader2, BookOpen } from "lucide-react";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import { Logo } from "@/components/logo";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const registerSchema = z.object({
   name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
@@ -33,8 +32,13 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
+interface RegisterDialogProps {
+    isOpen: boolean;
+    onOpenChange: (isOpen: boolean) => void;
+    onSwitchToLogin: () => void;
+}
 
-export default function RegisterPage() {
+export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: RegisterDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -44,6 +48,7 @@ export default function RegisterPage() {
       name: "",
       email: "",
       password: "",
+      role: "student",
     },
   });
 
@@ -56,8 +61,9 @@ export default function RegisterPage() {
         description:
           "Akun telah disimulasikan. Silakan login dengan akun demo yang telah disediakan.",
       });
+      onSwitchToLogin();
     } catch (error) {
-      if (error instanceof Error) {
+      if (error instanceof Error && error.message !== 'NEXT_REDIRECT') {
         toast({
           variant: "destructive",
           title: "Pendaftaran Gagal",
@@ -70,129 +76,113 @@ export default function RegisterPage() {
   };
 
   return (
-     <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
-         <div className="text-center mb-8">
-            <Link href="/" className="flex justify-center items-center gap-3 mb-4">
-               <Logo />
-            </Link>
-             <h1 className="text-2xl font-bold text-foreground">Buat Akun Baru</h1>
-             <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
-          </div>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nama Lengkap</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="e.g., Budi Sanjaya"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="anda@gmail.com"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>Pilih peran Anda</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex items-center space-x-4 pt-1"
-                        disabled={isLoading}
-                      >
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="student" id="student" />
-                          </FormControl>
-                          <FormLabel htmlFor="student" className="font-normal text-foreground">
-                            Siswa
-                          </FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="lecturer" id="lecturer"/>
-                          </FormControl>
-                          <FormLabel htmlFor="lecturer" className="font-normal text-foreground">
-                            Guru
-                          </FormLabel>
-                        </FormItem>
-                         <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="admin" id="admin"/>
-                          </FormControl>
-                          <FormLabel htmlFor="admin" className="font-normal text-foreground">
-                            Admin
-                          </FormLabel>
-                        </FormItem>
-                      </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Buat Akun
-            </Button>
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md">
+            <DialogHeader className="items-center text-center">
+                <div className="p-3 bg-primary/10 rounded-full w-fit mb-2">
+                    <BookOpen className="h-6 w-6 text-primary" />
+                </div>
+                <DialogTitle className="text-2xl">Buat Akun Baru</DialogTitle>
+                <DialogDescription>
+                    Daftar untuk mulai mengelola kelas Anda.
+                </DialogDescription>
+            </DialogHeader>
 
-             <div className="text-center text-sm text-muted-foreground pt-4 border-t">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Nama Lengkap</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Masukkan nama lengkap Anda"
+                            {...field}
+                            disabled={isLoading}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Masukkan email Anda"
+                            {...field}
+                            disabled={isLoading}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Password</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="password"
+                            placeholder="Buat password Anda"
+                            {...field}
+                            disabled={isLoading}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="role"
+                    render={({ field }) => (
+                      <FormItem>
+                      <FormLabel>Daftar sebagai</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                          <SelectTrigger disabled={isLoading}>
+                              <SelectValue placeholder="Pilih peran Anda" />
+                          </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                          <SelectItem value="student">Siswa</SelectItem>
+                          <SelectItem value="lecturer">Guru</SelectItem>
+                          <SelectItem value="admin">Admin</SelectItem>
+                          </SelectContent>
+                      </Select>
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Daftar Sekarang
+                </Button>
+              </form>
+            </Form>
+            
+            <DialogFooter className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t w-full justify-center">
                 Sudah punya akun?{" "}
-                <Link href="/login" className="text-primary hover:underline font-medium" onClick={(e) => { e.preventDefault(); alert("Silakan klik tombol 'Masuk' di navigasi utama."); }}>
-                  Login di sini
-                </Link>
-              </div>
-          </form>
-        </Form>
-      </div>
-       <footer className="mt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
-        </footer>
-    </main>
+                <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
+                  Masuk di sini
+                </Button>
+            </DialogFooter>
+        </DialogContent>
+    </Dialog>
   );
+}
+
+// Default export renders null as the page is now a dialog
+export default function SignUpPage() {
+    return null;
 }

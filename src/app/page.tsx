@@ -12,10 +12,24 @@ import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState } from 'react';
 import { LoginDialog } from '@/app/login/page';
+import { RegisterDialog } from '@/app/signup/page';
 
 export default function LandingPage() {
   const pathname = usePathname();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+
+
+  const handleSwitchToRegister = () => {
+    setIsLoginOpen(false);
+    setIsRegisterOpen(true);
+  };
+
+  const handleSwitchToLogin = () => {
+    setIsRegisterOpen(false);
+    setIsLoginOpen(true);
+  };
+
 
   const navLinkClasses = "text-sm font-medium text-white hover:text-primary-foreground/80 transition-colors";
   const activeLinkClasses = "text-primary-foreground font-semibold";
@@ -69,8 +83,8 @@ export default function LandingPage() {
                 <Button variant="ghost" onClick={() => setIsLoginOpen(true)} className="text-white hover:bg-white/10">
                     Masuk
                 </Button>
-                <Button asChild>
-                    <Link href="/signup">Daftar Sekarang</Link>
+                <Button onClick={() => setIsRegisterOpen(true)}>
+                    Daftar Sekarang
                 </Button>
             </div>
              <div className="md:hidden">
@@ -87,8 +101,8 @@ export default function LandingPage() {
             SIAKAD TKJ adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
           </p>
           <div className="mt-6">
-            <Button size="lg" asChild>
-              <Link href="/signup">Mulai Sekarang</Link>
+            <Button size="lg" onClick={() => setIsRegisterOpen(true)}>
+              Mulai Sekarang
             </Button>
           </div>
         </div>
@@ -126,8 +140,9 @@ export default function LandingPage() {
         </div>
       </main>
 
-      {/* Login Modal */}
-      <LoginDialog isOpen={isLoginOpen} onOpenChange={setIsLoginOpen} />
+      {/* Modals */}
+      <LoginDialog isOpen={isLoginOpen} onOpenChange={setIsLoginOpen} onSwitchToRegister={handleSwitchToRegister} />
+      <RegisterDialog isOpen={isRegisterOpen} onOpenChange={setIsRegisterOpen} onSwitchToLogin={handleSwitchToLogin} />
 
       {/* Footer */}
       <footer className="bg-gray-900 mt-auto">

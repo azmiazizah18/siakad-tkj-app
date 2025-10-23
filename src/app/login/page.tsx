@@ -43,9 +43,10 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 interface LoginDialogProps {
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
+    onSwitchToRegister: () => void;
 }
 
-export function LoginDialog({ isOpen, onOpenChange }: LoginDialogProps) {
+export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const searchParams = useSearchParams();
@@ -180,9 +181,9 @@ export function LoginDialog({ isOpen, onOpenChange }: LoginDialogProps) {
         </Form>
         <DialogFooter className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t w-full justify-center">
             Belum punya akun?{" "}
-            <Link href="/signup" className="text-primary hover:underline font-medium">
+            <Button variant="link" className="p-0 h-auto" onClick={onSwitchToRegister}>
               Daftar di sini
-            </Link>
+            </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
