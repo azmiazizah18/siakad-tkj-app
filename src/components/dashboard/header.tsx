@@ -25,7 +25,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../u
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { users } from '@/lib/users';
 import type { User } from '@/lib/types';
 
@@ -43,6 +43,7 @@ function Skeleton({ className }: { className?: string }) {
 
 export function DashboardHeader() {
   const [isMounted, setIsMounted] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsMounted(true);
@@ -52,6 +53,7 @@ export function DashboardHeader() {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('loggedInUser');
     }
+    router.push('/'); // Redirect to homepage after logout
   };
 
   return (
@@ -173,11 +175,9 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
                     <span>Settings</span>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onLogout} asChild>
-                    <Link href="/login">
-                        <LogOut className="mr-2 h-4 w-4" />
-                        <span>Log out</span>
-                    </Link>
+                <DropdownMenuItem onClick={onLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
