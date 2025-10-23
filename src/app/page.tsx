@@ -36,24 +36,7 @@ export default function LandingPage() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const query = formData.get('search') as string;
-    const lowerCaseQuery = query.toLowerCase();
-
-    // Simple keyword-based routing for prototype
-    const routes: { [key: string]: string } = {
-      'siswa': '/dashboard/admin/students',
-      'guru': '/dashboard/admin/lecturers',
-      'kelas': '/dashboard/admin/classes',
-      'jadwal': '/dashboard/admin/schedule',
-      'nilai': '/dashboard/student/grades',
-    };
-
-    const foundRoute = Object.keys(routes).find(key => lowerCaseQuery.includes(key));
-
-    if (foundRoute) {
-      router.push(routes[foundRoute]);
-    } else {
-      alert("Maaf, yang Anda cari tidak ada di sini");
-    }
+    alert(`Pencarian untuk "${query}" belum diimplementasikan.`);
   };
 
 
