@@ -168,8 +168,8 @@ export default function AboutPage() {
                 <div className="space-y-4">
                   <h4 className="font-semibold text-white">Legal</h4>
                   <nav className="flex flex-col space-y-2">
-                    <Link href="#" className="text-sm text-gray-300 hover:text-primary">Kebijakan Privasi</Link>
-                    <Link href="#" className="text-sm text-gray-300 hover:text-primary">Ketentuan Layanan</Link>
+                    <Link href="/privacy-policy" className="text-sm text-gray-300 hover:text-primary">Kebijakan Privasi</Link>
+                    <Link href="/terms-of-service" className="text-sm text-gray-300 hover:text-primary">Ketentuan Layanan</Link>
                   </nav>
                 </div>
               </div>
