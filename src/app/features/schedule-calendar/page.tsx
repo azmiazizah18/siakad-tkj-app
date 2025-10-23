@@ -112,7 +112,7 @@ export default function ScheduleCalendarPage() {
              <div className="mt-12 text-center">
                 <p className="text-lg text-muted-foreground">Lihat jadwal sekolah yang terorganisir dengan rapi.</p>
                 <Button asChild size="lg" className="mt-4">
-                    <Link href="/dashboard/admin/schedule">Lihat Jadwal</Link>
+                    <Link href="https://docs.google.com/spreadsheets/d/12eTEw2pQHtrAUdd7Nac6tL7Eu4f8W8RiYaZiaYX53u8/edit?gid=309659004#gid=309659004" target="_blank" rel="noopener noreferrer">Lihat Jadwal</Link>
                 </Button>
             </div>
           </div>
