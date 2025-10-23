@@ -98,7 +98,7 @@ export default function LandingPage() {
             Teknik Komputer dan Jaringan
           </h1>
           <p className="max-w-[700px] text-lg text-gray-200 md:text-xl">
-            Dirancang untuk menyederhanakan dan memaksimalkan waktu belajar mengajar.
+            Platform Manajemen Sekolah yang dirancang untuk memaksimalkan waktu belajar mengajar.
           </p>
           <div className="mt-6">
             <Button size="lg" onClick={() => setIsRegisterOpen(true)}>
@@ -213,4 +213,5 @@ function FeatureCard({ icon: Icon, title, description, href }: { icon: React.Ele
     );
 }
 
+    
     
