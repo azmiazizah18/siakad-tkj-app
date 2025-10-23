@@ -100,35 +100,9 @@ export default function ContactPage() {
         {/* Main Body */}
         <main className="flex-1 py-8 lg:py-12">
             <div className="container mx-auto px-4">
-                <PageHeader title="Hubungi Kami" description="Kami siap membantu Anda. Hubungi kami melalui detail di bawah ini." />
-                <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-                    <Card>
-                        <CardContent className="pt-6 space-y-4">
-                             <h3 className="text-lg font-semibold mb-4">Informasi Kontak</h3>
-                            <div className="flex items-start gap-4">
-                                <Mail className="h-5 w-5 text-primary mt-1" />
-                                <div>
-                                    <h4 className="font-medium">Email</h4>
-                                    <p className="text-muted-foreground">info@siakadtkj.com</p>
-                                </div>
-                            </div>
-                             <div className="flex items-start gap-4">
-                                <Phone className="h-5 w-5 text-primary mt-1" />
-                                <div>
-                                    <h4 className="font-medium">Telepon</h4>
-                                    <p className="text-muted-foreground">(021) 123-4567</p>
-                                </div>
-                             </div>
-                            <div className="flex items-start gap-4">
-                                <MapPin className="h-5 w-5 text-primary mt-1" />
-                                <div>
-                                    <h4 className="font-medium">Alamat</h4>
-                                    <p className="text-muted-foreground">Jl. Pangkal Perjuangan, Tanjungpura, Kec. Karawang Barat, Karawang, Jawa Barat 41316</p>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card>
+                <PageHeader title="Lokasi Kami" description="Temukan kami di alamat berikut." />
+                <div className="max-w-6xl mx-auto mt-8">
+                    <Card className="h-[60vh]">
                         <CardContent className="p-0 h-full rounded-lg overflow-hidden">
                            <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.195321526433!2d107.2833987153676!3d-6.284082695484876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6982aca5fe0815%3A0xa7ea3fae1f54165b!2sSMK%20Negeri%201%20Karawang!5e0!3m2!1sid!2sid!4v1689758156321!5m2!1sid!2sid"
@@ -191,5 +165,7 @@ export default function ContactPage() {
     </div>
   );
 }
+
+    
 
     
