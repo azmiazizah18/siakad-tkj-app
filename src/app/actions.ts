@@ -9,6 +9,8 @@ import { z } from 'zod';
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string(),
+  // role is now part of the form data but not strictly needed by the core auth logic
+  role: z.enum(['student', 'lecturer', 'admin']).optional(),
 });
 
 const registerSchema = z.object({

@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -28,7 +28,7 @@ const registerSchema = z.object({
   password: z
     .string()
     .min(6, { message: "Password harus memiliki setidaknya 6 karakter." }),
-  role: z.enum(["admin", "lecturer", "student"], { required_error: "Anda harus memilih peran." }),
+  role: z.enum(["student", "lecturer", "admin"], { required_error: "Anda harus memilih peran." }),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -183,7 +183,7 @@ export default function RegisterPage() {
 
              <div className="text-center text-sm text-muted-foreground pt-4 border-t">
                 Sudah punya akun?{" "}
-                <Link href="/login" className="text-primary hover:underline font-medium">
+                <Link href="/login" className="text-primary hover:underline font-medium" onClick={(e) => { e.preventDefault(); alert("Silakan klik tombol 'Masuk' di navigasi utama."); }}>
                   Login di sini
                 </Link>
               </div>

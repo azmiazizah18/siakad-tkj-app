@@ -6,13 +6,16 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { ChevronDown, BookOpen, Users, FileText, CalendarCheck } from 'lucide-react';
 import { Logo } from '@/components/logo';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState } from 'react';
+import { LoginDialog } from '@/app/login/page';
 
 export default function LandingPage() {
   const pathname = usePathname();
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   const navLinkClasses = "text-sm font-medium text-white hover:text-primary-foreground/80 transition-colors";
   const activeLinkClasses = "text-primary-foreground font-semibold";
@@ -63,8 +66,8 @@ export default function LandingPage() {
             </div>
 
             <div className="hidden md:flex items-center justify-end gap-2">
-                <Button variant="ghost" asChild className="text-white hover:bg-white/10">
-                    <Link href="/login">Masuk</Link>
+                <Button variant="ghost" onClick={() => setIsLoginOpen(true)} className="text-white hover:bg-white/10">
+                    Masuk
                 </Button>
                 <Button asChild>
                     <Link href="/signup">Daftar Sekarang</Link>
@@ -122,6 +125,9 @@ export default function LandingPage() {
             </div>
         </div>
       </main>
+
+      {/* Login Modal */}
+      <LoginDialog isOpen={isLoginOpen} onOpenChange={setIsLoginOpen} />
 
       {/* Footer */}
       <footer className="bg-gray-900 mt-auto">

@@ -15,39 +15,62 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Logo } from "@/components/logo";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useSearchParams } from "next/navigation";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
   password: z
     .string()
     .min(1, { message: "Password tidak boleh kosong." }),
+  role: z.enum(['student', 'lecturer', 'admin'], { required_error: "You must select a role." }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-function LoginPageContent() {
+interface LoginDialogProps {
+    isOpen: boolean;
+    onOpenChange: (isOpen: boolean) => void;
+}
+
+export function LoginDialog({ isOpen, onOpenChange }: LoginDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const searchParams = useSearchParams();
+  const defaultRole = searchParams.get('role') || 'student';
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
+      role: defaultRole as 'student' | 'lecturer' | 'admin',
     },
   });
+  
+  useEffect(() => {
+    const role = (searchParams.get('role') || 'student') as 'student' | 'lecturer' | 'admin';
+    form.setValue('role', role);
+  }, [searchParams, form]);
+
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('loggedInUser');
     }
-  }, [])
+  }, []);
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
@@ -56,7 +79,9 @@ function LoginPageContent() {
     }
 
     try {
-      await authenticate(data);
+      // We need to pass the form data in a way the server action expects.
+      // The current `authenticate` action only takes email and password.
+      await authenticate({ email: data.email, password: data.password });
     } catch (error) {
       if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
           throw error;
@@ -78,17 +103,19 @@ function LoginPageContent() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 font-body">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl border">
-         <div className="text-center mb-8">
-            <Link href="/" className="flex justify-center items-center gap-3 mb-4">
-              <Logo />
-            </Link>
-             <h1 className="text-2xl font-bold text-foreground">Login Akun</h1>
-             <p className="text-md text-muted-foreground">Sistem Informasi Akademik TKJ</p>
-          </div>
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader className="items-center text-center">
+            <div className="p-3 bg-primary/10 rounded-full w-fit mb-2">
+                <BookOpen className="h-6 w-6 text-primary" />
+            </div>
+          <DialogTitle className="text-2xl">Selamat Datang Kembali</DialogTitle>
+          <DialogDescription>
+            Masuk untuk mengakses dasbor Anda.
+          </DialogDescription>
+        </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-4">
             <FormField
               control={form.control}
               name="email"
@@ -124,41 +151,46 @@ function LoginPageContent() {
                 </FormItem>
               )}
             />
+            <FormField
+              control={form.control}
+              name="role"
+              render={({ field }) => (
+                  <FormItem>
+                  <FormLabel>Login sebagai</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                      <SelectTrigger disabled={isLoading}>
+                          <SelectValue placeholder="Pilih peran Anda" />
+                      </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                      <SelectItem value="student">Siswa</SelectItem>
+                      <SelectItem value="lecturer">Guru</SelectItem>
+                      <SelectItem value="admin">Admin</SelectItem>
+                      </SelectContent>
+                  </Select>
+                  <FormMessage />
+                  </FormItem>
+              )}
+            />
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Login'}
-              {!isLoading && <ArrowRight className="ml-2 h-4 w-4" />}
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Masuk'}
             </Button>
           </form>
         </Form>
-        <div className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t">
+        <DialogFooter className="text-center text-sm text-muted-foreground pt-4 mt-4 border-t w-full justify-center">
             Belum punya akun?{" "}
             <Link href="/signup" className="text-primary hover:underline font-medium">
               Daftar di sini
             </Link>
-        </div>
-      </div>
-       <footer className="mt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} SIAKAD TKJ. Dibuat untuk SMKN 1 Karawang.</p>
-        </footer>
-    </main>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 
 
-export default function Page() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4">
-        <Skeleton className="h-[480px] w-full max-w-md rounded-xl bg-white" />
-      </main>
-    )
-  }
-
-  return <LoginPageContent />;
+// The default export now renders nothing as the login is a dialog
+export default function LoginPage() {
+    return null;
 }
