@@ -4,18 +4,20 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, BookOpen, Users, FileText, CalendarCheck } from 'lucide-react';
+import { ChevronDown, BookOpen, Users, FileText, CalendarCheck, Search } from 'lucide-react';
 import { Logo } from '@/components/logo';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { LoginDialog } from '@/app/login/page';
 import { RegisterDialog } from '@/app/signup/page';
+import { Input } from '@/components/ui/input';
 
 export default function LandingPage() {
   const pathname = usePathname();
+  const router = useRouter();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
 
@@ -28,6 +30,30 @@ export default function LandingPage() {
   const handleSwitchToLogin = () => {
     setIsRegisterOpen(false);
     setIsLoginOpen(true);
+  };
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const query = formData.get('search') as string;
+    const lowerCaseQuery = query.toLowerCase();
+
+    // Simple keyword-based routing for prototype
+    const routes: { [key: string]: string } = {
+      'siswa': '/dashboard/admin/students',
+      'guru': '/dashboard/admin/lecturers',
+      'kelas': '/dashboard/admin/classes',
+      'jadwal': '/dashboard/admin/schedule',
+      'nilai': '/dashboard/student/grades',
+    };
+
+    const foundRoute = Object.keys(routes).find(key => lowerCaseQuery.includes(key));
+
+    if (foundRoute) {
+      router.push(routes[foundRoute]);
+    } else {
+      alert("Maaf, yang Anda cari tidak ada di sini");
+    }
   };
 
 
@@ -79,7 +105,19 @@ export default function LandingPage() {
                 </Link>
             </div>
 
-            <div className="hidden md:flex items-center justify-end gap-2">
+            <div className="hidden md:flex items-center justify-end gap-4">
+              <form onSubmit={handleSearch} className="relative max-w-xs w-full">
+                <Input
+                  type="search"
+                  name="search"
+                  placeholder="Cari..."
+                  className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
+                />
+                <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
+                  <Search className="h-5 w-5" />
+                  <span className="sr-only">Cari</span>
+                </Button>
+              </form>
                 <Button variant="ghost" onClick={() => setIsLoginOpen(true)} className="text-white hover:bg-white/10">
                     Masuk
                 </Button>
@@ -212,3 +250,5 @@ function FeatureCard({ icon: Icon, title, description, href }: { icon: React.Ele
       </Link>
     );
 }
+
+    
