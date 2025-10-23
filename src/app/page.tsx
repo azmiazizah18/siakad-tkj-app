@@ -95,10 +95,10 @@ export default function LandingPage() {
 
         <div className="relative z-10 flex flex-col items-center space-y-4">
           <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-            Platform Manajemen Sekolah Modern
+            Teknik Komputer dan Jaringan
           </h1>
           <p className="max-w-[700px] text-lg text-gray-200 md:text-xl">
-            SIAKAD TKJ adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
+            Solusi digital untuk manajemen akademik yang efisien dan terintegrasi.
           </p>
           <div className="mt-6">
             <Button size="lg" onClick={() => setIsRegisterOpen(true)}>
