@@ -40,12 +40,12 @@ export default function LandingPage() {
       <header className="relative flex flex-col items-center justify-center h-[60vh] md:h-[70vh] text-center text-white px-4">
         <div className="absolute inset-0">
           <Image
-            src="https://www.tabloidpilarpost.com/wp-content/uploads/2024/04/IMG-20240419-WA0002.jpg"
-            alt="Gedung sekolah SMKN 1 Karawang"
+            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2728&auto=format&fit=crop"
+            alt="Students in a library"
             fill
             className="object-cover"
             priority
-            data-ai-hint="school building"
+            data-ai-hint="library students"
           />
           <div className="absolute inset-0 bg-black/60" />
         </div>
@@ -53,7 +53,7 @@ export default function LandingPage() {
         <nav className="absolute top-0 left-0 right-0 z-20">
           <div className="container mx-auto flex items-center justify-between p-4 h-20">
             <Link href="/" className="flex items-center justify-center">
-              <Logo className="text-white" />
+              <Logo className="text-primary" />
             </Link>
             
             <div className="hidden md:flex items-center justify-center gap-6">
