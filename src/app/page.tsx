@@ -4,69 +4,50 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, Search, User, BookOpen, FileText, Calendar } from 'lucide-react';
+import { ChevronDown, BookOpen, Users, FileText, CalendarCheck } from 'lucide-react';
 import { Logo } from '@/components/logo';
-import { Input } from '@/components/ui/input';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { LandingAuthForm } from '@/components/landing-auth-form';
 import { useRouter, usePathname } from 'next/navigation';
-import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function LandingPage() {
-  const router = useRouter();
   const pathname = usePathname();
 
-  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const query = formData.get('search') as string;
-    const lowerCaseQuery = query.toLowerCase();
-
-    // Simple keyword-based routing for prototype
-    const routes: { [key: string]: string } = {
-      'siswa': '/dashboard/admin/students',
-      'guru': '/dashboard/admin/lecturers',
-      'kelas': '/dashboard/admin/classes',
-      'jadwal': '/dashboard/admin/schedule',
-      'nilai': '/dashboard/student/grades',
-    };
-
-    const foundRoute = Object.keys(routes).find(key => lowerCaseQuery.includes(key));
-
-    if (foundRoute) {
-      router.push(routes[foundRoute]);
-    } else {
-      alert("Maaf, yang Anda cari tidak ada di sini");
-    }
-  };
-  
-  const navLinkClasses = "px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 rounded-md";
-  const activeLinkClasses = "bg-primary text-primary-foreground";
+  const navLinkClasses = "text-sm font-medium text-white hover:text-primary-foreground/80 transition-colors";
+  const activeLinkClasses = "text-primary-foreground font-semibold";
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      {/* Navigation Menu */}
-      <nav className="sticky top-0 w-full bg-gray-800 z-10">
-        <div className="container mx-auto flex items-center justify-between px-4 h-14">
-            <div className="flex items-center justify-start flex-1">
-                <Link href="/" className="flex items-center justify-center mr-6">
-                    <Logo />
-                </Link>
-            </div>
+    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-950">
+      {/* Header & Hero Section */}
+      <header className="relative flex flex-col items-center justify-center h-[60vh] md:h-[70vh] text-center text-white px-4">
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2728&auto=format&fit=crop"
+            alt="Perpustakaan sekolah yang modern"
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint="library books"
+          />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
 
-            <div className="flex items-center justify-center flex-1 gap-2">
+        <nav className="absolute top-0 left-0 right-0 z-20">
+          <div className="container mx-auto flex items-center justify-between p-4 h-20">
+            <Link href="/" className="flex items-center justify-center">
+              <Logo className="text-white" />
+            </Link>
+            
+            <div className="hidden md:flex items-center justify-center gap-6">
                 <Link href="/" className={cn(navLinkClasses, pathname === '/' && activeLinkClasses)}>
                     Beranda
                 </Link>
                 <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                         <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-white hover:bg-primary/90 hover:text-white">
-                            Fitur <ChevronDown className="h-4 w-4" />
-                        </Button>
+                    <DropdownMenuTrigger className={cn(navLinkClasses, "flex items-center gap-1 focus:outline-none")}>
+                        Fitur <ChevronDown className="h-4 w-4" />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="w-56">
+                    <DropdownMenuContent align="start" className="w-56 bg-gray-800 text-white border-gray-700">
                         <DropdownMenuItem asChild><Link href="/features/user-management">Manajemen Pengguna</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/features/academic-management">Manajemen Kelas & Akademik</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/features/grading-reporting">Penilaian & Laporan</Link></DropdownMenuItem>
@@ -81,100 +62,64 @@ export default function LandingPage() {
                 </Link>
             </div>
 
-            <div className="flex items-center justify-end flex-1 gap-4">
-                <form onSubmit={handleSearch} className="relative max-w-xs w-full">
-                <Input
-                    type="search"
-                    name="search"
-                    placeholder="Cari..."
-                    className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
-                />
-                <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
-                    <Search className="h-5 w-5" />
-                    <span className="sr-only">Cari</span>
+            <div className="hidden md:flex items-center justify-end gap-2">
+                <Button variant="ghost" asChild className="text-white hover:bg-white/10">
+                    <Link href="/login">Masuk</Link>
                 </Button>
-                </form>
+                <Button asChild>
+                    <Link href="/signup">Daftar Sekarang</Link>
+                </Button>
             </div>
+             <div className="md:hidden">
+                {/* Mobile menu could be implemented here */}
+             </div>
+          </div>
+        </nav>
+
+        <div className="relative z-10 flex flex-col items-center space-y-4">
+          <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
+            Platform Manajemen Sekolah Modern
+          </h1>
+          <p className="max-w-[700px] text-lg text-gray-200 md:text-xl">
+            SIAKAD TKJ adalah solusi lengkap untuk mengelola semua aspek sekolah Anda, dari data siswa hingga penjadwalan dan laporan.
+          </p>
+          <div className="mt-6">
+            <Button size="lg" asChild>
+              <Link href="/signup">Mulai Sekarang</Link>
+            </Button>
+          </div>
         </div>
-      </nav>
+      </header>
 
       {/* Main Body */}
-      <main className="flex-1 py-8 lg:py-12">
-        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Content */}
-            <aside className="lg:col-span-3 space-y-8">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Fitur Unggulan</CardTitle>
-                  <CardDescription>Jelajahi kemampuan inti platform kami.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Link href="/features/user-management" className="block hover:bg-gray-100 rounded-lg p-2">
-                    <FeatureItem icon={User} title="Manajemen Pengguna" description="Kelola profil siswa, guru, dan admin dengan mudah." />
-                  </Link>
-                   <Link href="/features/academic-management" className="block hover:bg-gray-100 rounded-lg p-2">
-                    <FeatureItem icon={BookOpen} title="Manajemen Akademik" description="Atur mata pelajaran, kelas, dan kurikulum." />
-                  </Link>
-                  <Link href="/features/grading-reporting" className="block hover:bg-gray-100 rounded-lg p-2">
-                    <FeatureItem icon={FileText} title="Penilaian & Laporan" description="Sistem penilaian yang fleksibel dan otomatis." />
-                  </Link>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Jadwal dan Kalender</CardTitle>
-                  <CardDescription>Lihat jadwal pelajaran dan acara sekolah.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                   <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-full">
-                          <Calendar className="h-5 w-5 text-primary" />
-                      </div>
-                      <p className="text-sm text-gray-500">
-                          Akses jadwal kelas dan kalender akademik terpusat untuk semua pengguna.
-                      </p>
-                  </div>
-                  <Button asChild variant="outline" className="w-full">
-                    <Link href="/features/schedule-calendar">Lihat Jadwal</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </aside>
-
-            {/* Main Content */}
-            <section className="lg:col-span-6 bg-card border rounded-lg p-8 flex flex-col justify-center items-center text-center">
-               <div className="space-y-4">
-                  <h1 className="text-3xl font-bold tracking-tighter text-foreground sm:text-4xl xl:text-5xl/none">
-                    Platform Manajemen Sekolah Modern
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    SIAKAD TKJ adalah solusi lengkap untuk mengelola data akademik, siswa, guru, dan aktivitas sekolah dalam satu platform terpusat.
-                  </p>
-                  <div className="flex flex-col gap-2 min-[400px]:flex-row justify-center">
-                    <Button asChild size="lg">
-                      <Link href="/signup">Gabung Sekarang</Link>
-                    </Button>
-                    <Button asChild variant="secondary" size="lg">
-                      <Link href="#features">Pelajari Lebih Lanjut</Link>
-                    </Button>
-                  </div>
-                </div>
-            </section>
-
-            {/* Right Content */}
-            <aside className="lg:col-span-3 space-y-8">
-               <LandingAuthForm />
-               <Card>
-                <CardHeader>
-                  <CardTitle>Pengumuman</CardTitle>
-                  <CardDescription>Informasi terbaru dari sekolah.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Pendaftaran siswa baru tahun ajaran 2024/2025 telah dibuka.</p>
-                  <p className="text-sm text-muted-foreground">Jadwal Ujian Akhir Semester akan segera diumumkan.</p>
-                </CardContent>
-              </Card>
-            </aside>
+      <main id="features" className="flex-1 py-12 lg:py-20">
+        <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Fitur Unggulan Kami</h2>
+                <p className="mt-4 text-lg text-muted-foreground">Semua yang Anda butuhkan untuk digitalisasi sekolah dalam satu platform.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <FeatureCard 
+                    icon={Users}
+                    title="Manajemen Pengguna"
+                    description="Kelola profil siswa, guru, dan admin dengan sistem berbasis peran yang aman dan mudah."
+                />
+                <FeatureCard 
+                    icon={BookOpen}
+                    title="Manajemen Akademik"
+                    description="Atur kelas, mata pelajaran, dan kurikulum tahun ajaran dengan fleksibilitas penuh."
+                />
+                <FeatureCard 
+                    icon={FileText}
+                    title="Penilaian & Laporan"
+                    description="Input nilai secara efisien dan hasilkan rapor atau transkrip nilai otomatis."
+                />
+                <FeatureCard 
+                    icon={CalendarCheck}
+                    title="Jadwal & Kalender"
+                    description="Buat jadwal pelajaran terpusat dan kalender akademik yang tersinkronisasi untuk semua."
+                />
+            </div>
         </div>
       </main>
 
@@ -184,7 +129,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-4 md:col-span-1">
               <Link href="/">
-                <Logo />
+                <Logo className="text-white" />
               </Link>
               <p className="text-sm text-gray-400">
                 Solusi digital untuk manajemen akademik yang efisien dan terintegrasi.
@@ -194,7 +139,7 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <h4 className="font-semibold text-white">Produk</h4>
                 <nav className="flex flex-col space-y-2">
-                  <Link href="#" className="text-sm text-gray-300 hover:text-primary">Fitur</Link>
+                  <Link href="#features" className="text-sm text-gray-300 hover:text-primary">Fitur</Link>
                   <Link href="#" className="text-sm text-gray-300 hover:text-primary">Harga</Link>
                   <Link href="#" className="text-sm text-gray-300 hover:text-primary">Demo</Link>
                 </nav>
@@ -225,20 +170,18 @@ export default function LandingPage() {
   );
 }
 
-function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
+function FeatureCard({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) {
     return (
-        <div id="features" className="grid gap-1">
-            <div className="flex items-center gap-3">
-                <div className="p-2 bg-primary/10 rounded-full">
-                    <Icon className="h-5 w-5 text-primary" />
+        <Card className="text-center hover:shadow-lg hover:-translate-y-1 transition-transform duration-300">
+            <CardHeader className="items-center">
+                <div className="p-4 bg-primary/10 rounded-full mb-2">
+                    <Icon className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-md font-bold text-gray-900">{title}</h3>
-            </div>
-            <p className="text-sm text-gray-500 ml-10">
-                {description}
-            </p>
-        </div>
-    )
+                <CardTitle>{title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <CardDescription>{description}</CardDescription>
+            </CardContent>
+        </Card>
+    );
 }
-
-    
