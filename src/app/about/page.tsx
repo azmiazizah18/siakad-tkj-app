@@ -4,13 +4,14 @@
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, Search, Target, CheckCircle } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function AboutPage() {
   const router = useRouter();
@@ -87,42 +88,40 @@ export default function AboutPage() {
 
         {/* Main Body */}
         <main className="flex-1 py-8 lg:py-12">
-          <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Left Content Placeholder */}
-                <aside className="hidden lg:block lg:col-span-3">
-                    <div className="sticky top-20 space-y-6">
-                        {/* You can add relevant cards or navigation here */}
-                    </div>
-                </aside>
+          <div className="container mx-auto px-4 max-w-4xl">
+              <PageHeader title="Tentang SIAKAD TKJ" description="Mengenal lebih jauh tentang platform kami." />
+              <div className="space-y-8 mt-8">
+                  <p className="text-lg text-center text-muted-foreground">
+                      SIAKAD TKJ adalah sebuah Sistem Informasi Akademik yang dirancang khusus untuk program keahlian Teknik Komputer dan Jaringan (TKJ) di Sekolah Menengah Kejuruan (SMK). Platform ini bertujuan untuk menjadi solusi digital terintegrasi yang memudahkan pengelolaan berbagai aspek akademik dan administrasi sekolah.
+                  </p>
 
-                {/* Main Content */}
-                <section className="lg:col-span-6">
-                    <PageHeader title="Tentang SIAKAD TKJ" description="Mengenal lebih jauh tentang platform kami." />
-                    <div className="prose lg:prose-xl max-w-none">
-                        <p>
-                            SIAKAD TKJ adalah sebuah Sistem Informasi Akademik yang dirancang khusus untuk program keahlian Teknik Komputer dan Jaringan (TKJ) di Sekolah Menengah Kejuruan (SMK). Platform ini bertujuan untuk menjadi solusi digital terintegrasi yang memudahkan pengelolaan berbagai aspek akademik dan administrasi sekolah.
-                        </p>
-                        <h2>Misi Kami</h2>
-                        <p>
-                            Misi kami adalah memberdayakan sekolah dengan teknologi modern untuk menciptakan proses belajar-mengajar yang lebih efisien, transparan, dan kolaboratif. Kami percaya bahwa dengan sistem yang terorganisir dengan baik, guru dapat lebih fokus pada pengajaran, siswa dapat memantau perkembangan akademis mereka dengan mudah, dan admin sekolah dapat mengelola data dengan lebih efektif.
-                        </p>
-                        <h2>Fitur Utama</h2>
-                        <ul className="list-disc pl-5">
-                            <li><strong>Manajemen Terpusat:</strong> Kelola data siswa, guru, kelas, dan mata pelajaran dalam satu dasbor yang intuitif.</li>
-                            <li><strong>Portal Peran:</strong> Dasbor terpisah untuk Admin, Guru, dan Siswa, masing-masing dengan fitur yang disesuaikan dengan kebutuhannya.</li>
-                            <li><strong>Fleksibilitas Akademik:</strong> Atur jadwal pelajaran, kelola absensi, dan masukkan nilai dengan mudah.</li>
-                            <li><strong>Laporan Otomatis:</strong> Hasilkan laporan kemajuan siswa, rekapitulasi kehadiran, dan transkrip nilai secara otomatis.</li>
-                        </ul>
-                    </div>
-                </section>
+                  <Card className="bg-primary/5 border-primary/20">
+                      <CardHeader className="items-center text-center">
+                          <div className="p-3 bg-primary/10 rounded-full mb-2">
+                              <Target className="h-8 w-8 text-primary" />
+                          </div>
+                          <CardTitle className="text-2xl">Misi Kami</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <p className="text-center text-muted-foreground max-w-2xl mx-auto">
+                              Misi kami adalah memberdayakan sekolah dengan teknologi modern untuk menciptakan proses belajar-mengajar yang lebih efisien, transparan, dan kolaboratif. Kami percaya bahwa dengan sistem yang terorganisir, semua pihak dapat fokus pada tujuan utama pendidikan.
+                          </p>
+                      </CardContent>
+                  </Card>
 
-                {/* Right Content Placeholder */}
-                <aside className="hidden lg:block lg:col-span-3">
-                     <div className="sticky top-20 space-y-6">
-                        {/* You can add relevant cards or navigation here */}
-                    </div>
-                </aside>
-            </div>
+                  <div className="text-center">
+                      <h2 className="text-2xl font-bold tracking-tight">Fitur Utama Platform</h2>
+                      <p className="mt-2 text-muted-foreground">Pilar yang mendukung efisiensi manajemen sekolah Anda.</p>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FeatureItem title="Manajemen Terpusat" description="Kelola data siswa, guru, kelas, dan mata pelajaran dalam satu dasbor yang intuitif." />
+                      <FeatureItem title="Portal Berbasis Peran" description="Dasbor terpisah untuk Admin, Guru, dan Siswa, masing-masing dengan fitur yang disesuaikan." />
+                      <FeatureItem title="Fleksibilitas Akademik" description="Atur jadwal pelajaran, kelola absensi, dan masukkan nilai dengan proses yang disederhanakan." />
+                      <FeatureItem title="Laporan Otomatis" description="Hasilkan laporan kemajuan siswa, rekapitulasi kehadiran, dan transkrip nilai secara otomatis." />
+                  </div>
+              </div>
+          </div>
         </main>
 
         {/* Footer */}
@@ -172,4 +171,18 @@ export default function AboutPage() {
   );
 }
 
+function FeatureItem({ title, description }: { title: string, description: string }) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="flex-shrink-0">
+        <CheckCircle className="h-6 w-6 text-green-500" />
+      </div>
+      <div>
+        <h3 className="font-semibold text-foreground">{title}</h3>
+        <p className="text-sm text-muted-foreground">{description}</p>
+      </div>
+    </div>
+  )
+}
     
+
