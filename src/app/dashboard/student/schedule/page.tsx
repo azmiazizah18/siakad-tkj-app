@@ -1,3 +1,4 @@
+
 import { PageHeader } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
@@ -19,7 +20,7 @@ export default function SchedulePage() {
   ]
 
   return (
-    <div className="container mx-auto py-4">
+    <div className="container mx-auto p-4 md:p-6">
       <PageHeader
         title="Jadwal Pelajaran"
         description="Berikut adalah jadwal pelajaran Anda untuk minggu ini."
