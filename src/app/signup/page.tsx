@@ -209,9 +209,12 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                             </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                            <SelectItem value="X TKJ">X TKJ</SelectItem>
-                            <SelectItem value="XI TKJ">XI TKJ</SelectItem>
-                            <SelectItem value="XII TKJ">XII TKJ</SelectItem>
+                            <SelectItem value="X TKJ 1">X TKJ 1</SelectItem>
+                            <SelectItem value="X TKJ 2">X TKJ 2</SelectItem>
+                            <SelectItem value="XI TKJ 1">XI TKJ 1</SelectItem>
+                            <SelectItem value="XI TKJ 2">XI TKJ 2</SelectItem>
+                            <SelectItem value="XII TKJ 1">XII TKJ 1</SelectItem>
+                            <SelectItem value="XII TKJ 2">XII TKJ 2</SelectItem>
                             </SelectContent>
                         </Select>
                         <FormMessage />

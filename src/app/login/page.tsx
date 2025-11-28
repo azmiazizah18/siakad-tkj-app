@@ -75,24 +75,30 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
 
   const onSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('loggedInUser', data.email);
-    }
-
+    
     try {
-      await authenticate({ email: data.email, password: data.password });
+      // In a real app, you wouldn't store sensitive info in localStorage.
+      // This is for prototype demonstration purposes only.
+      await authenticate(data);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('loggedInUser', data.email);
+      }
     } catch (error) {
       if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
-          throw error;
+          throw error; // Let Next.js handle the redirect
       }
       
+      let errorMessage = "An unexpected error occurred.";
       if (error instanceof Error) {
-        toast({
-          variant: "destructive",
-          title: "Login Gagal",
-          description: error.message,
-        });
+        errorMessage = error.message;
       }
+      
+      toast({
+        variant: "destructive",
+        title: "Login Gagal",
+        description: errorMessage,
+      });
+
       if (typeof window !== 'undefined') {
         localStorage.removeItem('loggedInUser');
       }
