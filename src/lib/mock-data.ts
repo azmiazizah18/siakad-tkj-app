@@ -197,7 +197,7 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan', 
                 items: [
-                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1', contentType: 'iframe' },
                     { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
                 ]
             },
@@ -233,6 +233,7 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
 
 
     
+
 
 
 
