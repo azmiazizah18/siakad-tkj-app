@@ -28,7 +28,7 @@ export default function GradesPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Mata Pelajaran</TableHead>
-                <TableHead>Semester</TableHead>
+                <TableHead>Kelas</TableHead>
                 <TableHead className="text-right">Nilai</TableHead>
               </TableRow>
             </TableHeader>

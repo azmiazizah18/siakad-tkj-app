@@ -54,11 +54,11 @@ export const mockCourses: Course[] = [
 ];
 
 export const mockGrades: Grade[] = [
-    { courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', grade: 'A', semester: 'Ganjil 2023' },
-    { courseName: 'Jaringan Komputer', courseCode: 'INF102', grade: 'B+', semester: 'Ganjil 2023' },
-    { courseName: 'Keamanan Jaringan', courseCode: 'INF202', grade: 'B', semester: 'Ganjil 2023' },
-    { courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', grade: 'A-', semester: 'Ganjil 2023' },
-    { courseName: 'Sistem Komputer', courseCode: 'INF103', grade: 'B+', semester: 'Ganjil 2023' },
+    { courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', grade: 'A', semester: 'X TKJ' },
+    { courseName: 'Jaringan Komputer', courseCode: 'INF102', grade: 'B+', semester: 'X TKJ' },
+    { courseName: 'Keamanan Jaringan', courseCode: 'INF202', grade: 'B', semester: 'X TKJ' },
+    { courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', grade: 'A-', semester: 'X TKJ' },
+    { courseName: 'Sistem Komputer', courseCode: 'INF103', grade: 'B+', semester: 'X TKJ' },
 ];
 
 export const mockAttendance: Attendance[] = [
@@ -87,7 +87,7 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Dasar Dasar Pemrograman",
         lecturerName: "Dedi Suandi Setiawan, S.Pd., M.Pd.",
         studentCount: 36,
-        imageUrl: "https://picsum.photos/seed/class-1/600/400",
+        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
         imageHint: "coding classroom",
     },
     {
@@ -96,7 +96,7 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Jaringan Komputer",
         lecturerName: "Ahmad Bustomi Sahrul, S.Pd.",
         studentCount: 34,
-        imageUrl: "https://picsum.photos/seed/class-2/600/400",
+        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
         imageHint: "network server",
     },
     {
@@ -105,7 +105,7 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Keamanan Jaringan",
         lecturerName: "Ahmad Sanusi, S.Kom., M.Sos.",
         studentCount: 35,
-        imageUrl: "https://picsum.photos/seed/class-3/600/400",
+        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
         imageHint: "cyber security",
     },
     {
@@ -276,6 +276,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
