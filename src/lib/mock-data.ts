@@ -46,7 +46,8 @@ export const mockLecturers: Lecturer[] = [
 ];
 
 export const mockCourses: Course[] = [
-    { id: 'C002', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
+    { id: 'C001', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
+    { id: 'C002', name: 'Jaringan Komputer', code: 'INF102', credits: 3 },
 ];
 
 export const mockGrades: Grade[] = [
@@ -177,7 +178,7 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
 };
 
 export const initialCourseData = {
-    title: 'Jaringan Komputer',
+    title: 'Dasar Dasar Pemrograman',
     sessions: [
         { 
             title: 'Sesi 1', 
@@ -205,3 +206,4 @@ export const initialCourseData = {
 
 
     
+
