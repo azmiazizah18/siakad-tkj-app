@@ -52,7 +52,7 @@ export default function SubjectsPage() {
     <div className="container mx-auto py-4">
       <PageHeader
         title="Mata Pelajaran Saya"
-        description="Berikut adalah daftar mata pelajaran yang Anda ikuti semester ini."
+        description=""
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studentCourses.map((course, index) => {
