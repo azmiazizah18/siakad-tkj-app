@@ -188,7 +188,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-gray-700 pt-6 flex flex-col sm:flex-row items-center justify-center">
-            <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
+            <p className="text-xs text-gray-400">Sistem Informasi Akademik TKJ © 2025</p>
           </div>
         </div>
       </footer>
@@ -213,3 +213,5 @@ function FeatureCard({ icon: Icon, title, description, href }: { icon: React.Ele
       </Link>
     );
 }
+
+    
