@@ -21,7 +21,7 @@ const courseData = {
             completed: 0, 
             total: 2,
             items: [
-                { title: 'Materi', type: 'Teks', completed: false },
+                { title: 'Materi', type: 'Teks', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1' },
                 { title: 'Absensi', type: 'Interaktif', completed: false },
             ]
         },
@@ -99,16 +99,30 @@ export default function SubjectDetailPage() {
                                 </AccordionTrigger>
                                 <AccordionContent>
                                     <ul className="space-y-2 pl-7">
-                                        {session.items.map((item, itemIndex) => (
-                                            <li key={itemIndex} className="flex items-center gap-2 cursor-pointer hover:bg-muted/50 p-2 rounded-md">
-                                                <CheckCircle className={`h-4 w-4 flex-shrink-0 ${item.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
-                                                <FileText className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
-                                                <div>
-                                                    <p className="text-sm">{item.title}</p>
-                                                    <p className="text-xs text-muted-foreground">{item.type}</p>
+                                        {session.items.map((item, itemIndex) => {
+                                            const content = (
+                                                <div className="flex items-center gap-2 cursor-pointer hover:bg-muted/50 p-2 rounded-md w-full">
+                                                    <CheckCircle className={`h-4 w-4 flex-shrink-0 ${item.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
+                                                    <FileText className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
+                                                    <div>
+                                                        <p className="text-sm">{item.title}</p>
+                                                        <p className="text-xs text-muted-foreground">{item.type}</p>
+                                                    </div>
                                                 </div>
-                                            </li>
-                                        ))}
+                                            );
+                                            
+                                            if (item.href) {
+                                                return (
+                                                    <li key={itemIndex}>
+                                                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-foreground no-underline">
+                                                            {content}
+                                                        </a>
+                                                    </li>
+                                                );
+                                            }
+
+                                            return <li key={itemIndex}>{content}</li>;
+                                        })}
                                     </ul>
                                 </AccordionContent>
                             </AccordionItem>
