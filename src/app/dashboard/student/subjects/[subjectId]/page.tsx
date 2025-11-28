@@ -112,19 +112,15 @@ export default function SubjectDetailPage() {
                     </div>
                 </div>
 
+                <div className="p-4 border-b">
+                     <div className="relative">
+                        <Input placeholder="Search lessons..." className="pl-8" />
+                        <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    </div>
+                </div>
+
                 <div className="flex-1 overflow-y-auto">
-                    <Accordion type="single" collapsible defaultValue="search-accordion" className="w-full">
-                         <AccordionItem value="search-accordion">
-                            <AccordionTrigger className="p-4 border-b hover:no-underline text-base">
-                                Search by lesson title
-                            </AccordionTrigger>
-                            <AccordionContent className="p-4 border-b">
-                                <div className="relative">
-                                    <Input placeholder="Search..." className="pl-8" />
-                                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                </div>
-                            </AccordionContent>
-                        </AccordionItem>
+                    <Accordion type="single" collapsible defaultValue="session-0" className="w-full">
                         {courseData.sessions.map((session, sessionIndex) => {
                              const completedInSession = session.items.filter(i => i.completed).length;
                              const totalInSession = session.items.length;
