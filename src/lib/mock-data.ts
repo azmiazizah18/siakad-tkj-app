@@ -62,6 +62,8 @@ export const mockAttendance: Attendance[] = [
     { courseName: 'Dasar Dasar Pemrograman', totalClasses: 30, attendedClasses: 28 },
     { courseName: 'Jaringan Komputer', totalClasses: 30, attendedClasses: 29 },
     { courseName: 'Keamanan Jaringan', totalClasses: 28, attendedClasses: 25 },
+    { courseName: 'Administrasi Sistem Jaringan', totalClasses: 32, attendedClasses: 31 },
+    { courseName: 'Sistem Komputer', totalClasses: 28, attendedClasses: 27 },
 ];
 
 export const mockSchedule: ScheduleItem[] = [
@@ -235,6 +237,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
