@@ -122,7 +122,7 @@ export default function SubjectDetailPage() {
                     <h1 className="text-xl font-bold">{courseData.title}</h1>
                     <div className="mt-2">
                         <Progress value={overallProgress} />
-                        <span className="text-sm text-muted-foreground mt-1 block">{Math.round(overallProgress)}% complete</span>
+                        <span className="text-sm text-muted-foreground mt-1 block">{Math.round(overallProgress)}% selesai</span>
                     </div>
                 </div>
 
@@ -228,7 +228,7 @@ export default function SubjectDetailPage() {
                 </div>
                  <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
                     <Button variant="outline" onClick={toggleCurrentItemCompletion} disabled={!selectedItem}>
-                        {selectedItem?.completed ? "TANDAI SEBAGAI INCOMPLETE" : "TANDAI SEBAGAI SELESAI"}
+                        {selectedItem?.completed ? "TANDAI BELUM SELESAI" : "TANDAI SEBAGAI SELESAI"}
                     </Button>
                     <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
                         LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
