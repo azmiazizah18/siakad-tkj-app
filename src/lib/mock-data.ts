@@ -73,9 +73,9 @@ export const mockSchedule: ScheduleItem[] = [
 ];
 
 export const mockNotifications: Notification[] = [
-    { id: 'N001', title: 'Pengingat Tugas', description: 'Tugas Jaringan Komputer akan jatuh tempo besok.', timestamp: '2 hari lalu', read: false },
-    { id: 'N002', title: 'Jadwal Ujian', description: 'Jadwal UTS telah dipublikasikan. Cek portal Anda.', timestamp: '4 hari lalu', read: false },
-    { id: 'N003', title: 'Pengumuman Penting', description: 'Besok adalah hari libur sekolah untuk perayaan Hari Kemerdekaan.', timestamp: '1 minggu lalu', read: true },
+    { id: 'N001', title: 'Pengingat Tugas: Algoritma Dasar', description: 'Tugas untuk mata pelajaran Dasar Dasar Pemrograman akan jatuh tempo besok.', timestamp: '1 hari lalu', read: false },
+    { id: 'N002', title: 'Jadwal UTS Diterbitkan', description: 'Jadwal Ujian Tengah Semester kini tersedia di portal akademik Anda.', timestamp: '3 hari lalu', read: false },
+    { id: 'N003', title: 'Materi Baru: Keamanan Jaringan', description: 'Materi baru untuk pertemuan ke-3 telah ditambahkan. Silakan dipelajari.', timestamp: '1 minggu lalu', read: true },
 ];
 
 export const mockClassrooms: Classroom[] = [
