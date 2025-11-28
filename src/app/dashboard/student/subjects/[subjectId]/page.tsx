@@ -87,22 +87,22 @@ export default function SubjectDetailPage() {
                 <div className="flex-1 overflow-y-auto">
                     <Accordion type="single" collapsible defaultValue="item-0">
                         {courseData.sessions.map((session, index) => (
-                            <AccordionItem value={`item-${index}`} key={index} className="px-4">
-                                <AccordionTrigger>
+                            <AccordionItem value={`item-${index}`} key={index}>
+                                <AccordionTrigger className="px-4">
                                     <div className="flex items-center justify-between w-full">
                                         <div className="flex items-center gap-2">
                                             <CheckCircle className={`h-5 w-5 ${session.completed === session.total ? 'text-green-500' : 'text-muted-foreground'}`} />
-                                            <span className="font-semibold">{session.title}</span>
+                                            <span className="font-semibold text-left">{session.title}</span>
                                         </div>
-                                        <span className="text-sm text-muted-foreground">{session.completed}/{session.total}</span>
+                                        <span className="text-sm text-muted-foreground ml-2">{session.completed}/{session.total}</span>
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent>
                                     <ul className="space-y-2 pl-7">
                                         {session.items.map((item, itemIndex) => (
-                                            <li key={itemIndex} className="flex items-center gap-2">
-                                                <CheckCircle className={`h-4 w-4 ${item.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
-                                                <FileText className="h-4 w-4 text-muted-foreground"/>
+                                            <li key={itemIndex} className="flex items-center gap-2 cursor-pointer hover:bg-muted/50 p-2 rounded-md">
+                                                <CheckCircle className={`h-4 w-4 flex-shrink-0 ${item.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
+                                                <FileText className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
                                                 <div>
                                                     <p className="text-sm">{item.title}</p>
                                                     <p className="text-xs text-muted-foreground">{item.type}</p>
