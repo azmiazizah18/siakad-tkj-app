@@ -62,7 +62,7 @@ export default function LandingPage() {
         <nav className="absolute top-0 left-0 right-0 z-20">
           <div className="container mx-auto flex items-center justify-between p-4 h-20">
             <Link href="/" className="flex items-center justify-center">
-              <Logo className="text-primary" />
+              <Logo className="text-white" />
             </Link>
             
             <div className="hidden md:flex items-center justify-center gap-6">

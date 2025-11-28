@@ -65,7 +65,7 @@ export default function AcademicManagementPage() {
           <div className="container mx-auto flex items-center justify-between px-4 h-14">
             <div className="flex items-center justify-start flex-1">
               <Link href="/" className="flex items-center justify-center mr-6">
-                <Logo />
+                <Logo className="text-white" />
               </Link>
             </div>
 
