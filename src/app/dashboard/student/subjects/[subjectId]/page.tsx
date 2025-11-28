@@ -12,29 +12,36 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator';
 
 const courseData = {
-    title: 'AI Productivity and AI API Integration for Developers',
+    title: 'Dasar Dasar Pemrograman',
     progress: 43,
     sessions: [
         { 
-            title: 'Sesi 1', 
+            title: 'Sesi 1: Pengenalan Pemrograman', 
             completed: 2, 
             total: 2,
             items: [
-                { title: 'Absensi Sesi 1', type: 'PDF - PREREQUISITE', completed: true },
-                { title: 'Sesi 1', type: 'PDF - PREREQUISITE', completed: true },
+                { title: 'Video: Apa itu Kode?', type: 'Video - 5 menit', completed: true },
+                { title: 'Bacaan: Sejarah Bahasa Pemrograman', type: 'Teks - 10 menit', completed: true },
             ]
         },
         { 
-            title: 'Sesi 2', 
-            completed: 15, 
-            total: 15,
-            items: []
+            title: 'Sesi 2: Variabel dan Tipe Data', 
+            completed: 1, 
+            total: 3,
+            items: [
+                { title: 'Video: Mengenal Variabel', type: 'Video - 7 menit', completed: true },
+                { title: 'Latihan: Deklarasi Variabel', type: 'Interaktif', completed: false },
+                { title: 'Bacaan: Tipe Data Primitif', type: 'Teks - 12 menit', completed: false },
+            ]
         },
         { 
-            title: 'Sesi 3', 
+            title: 'Sesi 3: Operator', 
             completed: 0, 
-            total: 12,
-            items: []
+            total: 2,
+            items: [
+                { title: 'Video: Operator Aritmatika', type: 'Video - 8 menit', completed: false },
+                { title: 'Latihan: Kalkulator Sederhana', type: 'Interaktif', completed: false },
+            ]
         },
     ]
 };
@@ -114,14 +121,14 @@ export default function SubjectDetailPage() {
                 <div className="border-b bg-card">
                     <div className="container mx-auto px-4">
                         <div className="flex items-center justify-between h-16">
-                            <h2 className="text-lg font-semibold">Self Learning Material - Sesi 1</h2>
+                            <h2 className="text-lg font-semibold">Video: Apa itu Kode?</h2>
                             <div className="flex items-center gap-2">
                                 <Button variant="ghost" size="icon"><ZoomIn className="h-5 w-5" /></Button>
                                 <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
                                 <Button variant="ghost" size="icon"><Download className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
                                 <Button variant="ghost" size="icon"><ArrowLeft className="h-5 w-5" /></Button>
-                                <span>1 dari 1</span>
+                                <span>1 dari 2</span>
                                 <Button variant="ghost" size="icon"><ArrowRight className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
                                 <Button variant="ghost" size="icon"><Expand className="h-5 w-5" /></Button>
@@ -131,35 +138,10 @@ export default function SubjectDetailPage() {
                 </div>
                 <div className="flex-1 overflow-y-auto p-6 bg-muted/20">
                     <Card>
-                        <CardContent className="p-8 prose max-w-none">
-                            <div className="flex justify-between items-start mb-6">
-                                <div>
-                                    <p className="text-sm text-primary font-semibold">AI Productivity and AI API Integration for Developers</p>
-                                    <h2 className="text-3xl font-bold mt-1">Sesi 1</h2>
-                                </div>
-                                <span className="font-bold text-lg">HACKTIV8</span>
+                        <CardContent className="p-8 aspect-video">
+                            <div className="w-full h-full bg-black rounded-lg flex items-center justify-center">
+                                <p className="text-white">Placeholder Video</p>
                             </div>
-
-                            <h3 className="font-semibold text-xl">Pendahuluan</h3>
-                            <p>Selamat datang di Sesi 1 program pelatihan “AI Productivity and AI API Integration for Developers”. Sesi ini akan memperkenalkan Anda pada konsep kecerdasan buatan (AI) dan bagaimana AI dapat digunakan untuk meningkatkan produktivitas dalam pengembangan perangkat lunak.</p>
-                            
-                            <h3 className="font-semibold text-xl mt-4">Tujuan Pembelajaran</h3>
-                            <p>Setelah menyelesaikan sesi ini, Anda diharapkan dapat:</p>
-                            <ul className="list-disc pl-5 space-y-1">
-                                <li>Menjelaskan konsep dasar kecerdasan buatan dan machine learning.</li>
-                                <li>Mengidentifikasi berbagai alat AI yang dapat meningkatkan produktivitas developer.</li>
-                                <li>Memahami dasar-dasar prompt engineering untuk berinteraksi dengan model AI.</li>
-                                <li>Menjelaskan kasus penggunaan integrasi API untuk AI dalam aplikasi.</li>
-                            </ul>
-
-                             <h3 className="font-semibold text-xl mt-4">Agenda Sesi</h3>
-                            <ol className="list-decimal pl-5 space-y-1">
-                                <li>Perkenalan AI dan Dampaknya pada Pengembangan Perangkat Lunak</li>
-                                <li>Pengenalan Alat Bantu AI untuk Developer (misalnya, GitHub Copilot, Tabnine)</li>
-                                <li>Dasar-dasar Prompt Engineering</li>
-                                <li>Studi Kasus: Pemanfaatan AI dalam Proyek Nyata</li>
-                                <li>Pengantar Integrasi API dengan Model AI</li>
-                            </ol>
                         </CardContent>
                     </Card>
                 </div>
@@ -172,5 +154,3 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
-
-    
