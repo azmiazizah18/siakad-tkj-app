@@ -26,6 +26,29 @@ type CourseProgressData = {
     [courseId: string]: typeof courseDataMap[string];
 };
 
+const courseImageMap: { [key: string]: { src: string; hint: string } } = {
+    'Dasar Dasar Pemrograman': {
+        src: 'https://images.unsplash.com/photo-1555066931-4365d1469c9b?q=80&w=2940&auto=format&fit=crop',
+        hint: 'coding screen',
+    },
+    'Jaringan Komputer': {
+        src: 'https://images.unsplash.com/photo-1584269655523-a54ab4535787?q=80&w=2866&auto=format&fit=crop',
+        hint: 'network servers',
+    },
+    'Keamanan Jaringan': {
+        src: 'https://images.unsplash.com/photo-1550751827-4133d5a3ca49?q=80&w=2940&auto=format&fit=crop',
+        hint: 'cyber security',
+    },
+    'Administrasi Sistem Jaringan': {
+        src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2940&auto=format&fit=crop',
+        hint: 'laptop administration',
+    },
+    'Sistem Komputer': {
+        src: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=2938&auto=format&fit=crop',
+        hint: 'computer hardware',
+    },
+};
+
 export default function SubjectsPage() {
     const [courseProgress, setCourseProgress] = useState<CourseProgressData>({});
 
@@ -62,16 +85,17 @@ export default function SubjectsPage() {
             const progressDisplay = Math.round(progressValue);
             const classroom = mockClassrooms.find(c => c.courseName === course.name);
             const lecturerName = classroom ? classroom.lecturerName : "N/A";
+            const imageDetails = courseImageMap[course.name] || { src: `https://picsum.photos/seed/course-fallback-${index}/600/400`, hint: "online course" };
 
             return (
                 <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
                     <div className="relative h-48 bg-gray-200">
                         <Image
-                        src={`https://picsum.photos/seed/course-${index + 5}/600/400`}
+                        src={imageDetails.src}
                         alt={`Gambar header untuk ${course.name}`}
                         fill
                         className="object-cover"
-                        data-ai-hint="online course learning"
+                        data-ai-hint={imageDetails.hint}
                         />
                     </div>
                     <CardHeader className="p-4">
@@ -84,7 +108,7 @@ export default function SubjectsPage() {
                     </CardHeader>
                     <CardContent className="p-4 pt-0 flex-grow">
                         <div className="flex justify-between items-center text-sm mb-1">
-                            <span className="font-medium">{progressDisplay}%</span>
+                            <span>{progressDisplay}%</span>
                         </div>
                         <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </CardContent>
