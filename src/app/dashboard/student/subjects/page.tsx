@@ -46,7 +46,7 @@ export default function SubjectsPage() {
         setCourseProgress(progressData);
     }, []);
 
-    const studentCourses = mockCourses;
+    const studentCourses: Course[] = [];
 
   return (
     <div className="container mx-auto p-4 md:p-6">
@@ -55,45 +55,51 @@ export default function SubjectsPage() {
         description=""
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {studentCourses.map((course, index) => {
-          const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
-          const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
-          const progressDisplay = Math.round(progressValue);
+        {studentCourses.length > 0 ? (
+            studentCourses.map((course, index) => {
+            const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
+            const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
+            const progressDisplay = Math.round(progressValue);
 
-          return (
-            <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
-                <div className="relative h-40">
-                    <Image
-                      src={`https://picsum.photos/seed/course-${index + 1}/600/400`}
-                      alt={`Gambar header untuk ${course.name}`}
-                      fill
-                      className="object-cover"
-                      data-ai-hint="online course learning"
-                    />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <div className="absolute bottom-0 p-4">
-                        <h3 className="text-xl font-bold text-white">
-                          {course.name}
-                        </h3>
-                    </div>
-                </div>
-                <div className="p-4 flex-grow flex flex-col">
-                    <div className="flex-grow space-y-2">
-                        <div className="flex justify-between items-center text-sm">
-                            <span className="text-muted-foreground">Progress</span>
-                            <span className="font-medium">{progressDisplay}%</span>
+            return (
+                <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
+                    <div className="relative h-40">
+                        <Image
+                        src={`https://picsum.photos/seed/course-${index + 1}/600/400`}
+                        alt={`Gambar header untuk ${course.name}`}
+                        fill
+                        className="object-cover"
+                        data-ai-hint="online course learning"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                        <div className="absolute bottom-0 p-4">
+                            <h3 className="text-xl font-bold text-white">
+                            {course.name}
+                            </h3>
                         </div>
-                        <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </div>
-                </div>
-                <CardFooter className="bg-muted/50 p-2 flex justify-end items-center">
-                     <Button asChild size="sm">
-                        <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
-                    </Button>
-                </CardFooter>
-            </Card>
-          );
-        })}
+                    <div className="p-4 flex-grow flex flex-col">
+                        <div className="flex-grow space-y-2">
+                            <div className="flex justify-between items-center text-sm">
+                                <span className="text-muted-foreground">Progress</span>
+                                <span className="font-medium">{progressDisplay}%</span>
+                            </div>
+                            <Progress value={progressValue} aria-label={`${course.name} progress`} />
+                        </div>
+                    </div>
+                    <CardFooter className="bg-muted/50 p-2 flex justify-end items-center">
+                        <Button asChild size="sm">
+                            <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
+                        </Button>
+                    </CardFooter>
+                </Card>
+            );
+            })
+        ) : (
+            <div className="col-span-full text-center py-12 text-muted-foreground">
+                <p>Tidak ada mata pelajaran yang tersedia saat ini.</p>
+            </div>
+        )}
       </div>
     </div>
   );
