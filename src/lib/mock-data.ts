@@ -75,7 +75,7 @@ export const mockSchedule: ScheduleItem[] = [
 export const mockNotifications: Notification[] = [
     { id: 'N001', title: 'Pengingat Tugas', description: 'Tugas Jaringan Komputer akan jatuh tempo besok.', timestamp: '2 hari lalu', read: false },
     { id: 'N002', title: 'Jadwal Ujian', description: 'Jadwal UTS telah dipublikasikan. Cek portal Anda.', timestamp: '4 hari lalu', read: false },
-    { id: 'N003', title: 'Pembayaran SPP', description: 'Batas waktu pembayaran SPP bulan ini adalah 3 hari lagi.', timestamp: '1 minggu lalu', read: true },
+    { id: 'N003', title: 'Pengembalian Buku', description: 'Batas waktu pengembalian buku "Dasar Jaringan" adalah besok.', timestamp: '1 minggu lalu', read: true },
 ];
 
 export const mockClassrooms: Classroom[] = [
@@ -202,7 +202,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan', 
                 items: [
-                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1', contentType: 'iframe' as const },
+                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' as const },
                     { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
@@ -226,7 +226,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan Keamanan', 
                 items: [
-                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/yexx/#p=1', contentType: 'iframe' as const },
+                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/yexx/', contentType: 'iframe' as const },
                     { id: 'kj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
@@ -238,7 +238,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan ASJ', 
                 items: [
-                    { id: 'asj-materi-1', title: 'Materi Dasar ASJ', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'asj-materi-1', title: 'Materi Dasar ASJ', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/ngsf/#p=1', contentType: 'iframe' as const },
                     { id: 'asj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
@@ -250,7 +250,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Arsitektur Komputer', 
                 items: [
-                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/zhfq/#p=1', contentType: 'iframe' as const },
+                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/zhfq/', contentType: 'iframe' as const },
                     { id: 'sk-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
