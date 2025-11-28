@@ -84,13 +84,11 @@ export default function SubjectsPage() {
                     </CardHeader>
                     <CardContent className="p-4 pt-0 flex-grow">
                         <div className="flex justify-between items-center text-sm mb-1">
-                            <span className="text-muted-foreground">Progress</span>
                             <span className="font-medium">{progressDisplay}%</span>
                         </div>
                         <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </CardContent>
-                    <CardFooter className="bg-muted/50 p-4 flex justify-between items-center">
-                        <Button variant="ghost" className="text-muted-foreground">Overview</Button>
+                    <CardFooter className="bg-muted/50 p-4 flex justify-end items-center">
                         <Button asChild>
                             <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
                         </Button>
