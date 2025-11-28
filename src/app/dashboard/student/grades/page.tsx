@@ -13,7 +13,7 @@ import { ClipboardCheck } from "lucide-react";
 
 export default function GradesPage() {
   return (
-    <div className="container mx-auto py-4">
+    <div className="container mx-auto p-4 md:p-6">
       <PageHeader
         title="Transkrip Nilai"
         description="Berikut adalah rekap nilai Anda untuk semua mata pelajaran."
