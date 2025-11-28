@@ -34,7 +34,7 @@ export async function authenticate(formData: unknown) {
   }
 
   if (user.role !== role) {
-    throw new Error(`Login failed. You are registered as a ${user.role}, but trying to log in as a ${role}.`);
+    throw new Error(`Login Gagal. Peran yang Anda pilih tidak sesuai dengan data akun Anda`);
   }
 
   // This is a simple simulation. In a real app, use secure session management.
