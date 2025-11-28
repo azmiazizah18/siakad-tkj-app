@@ -228,7 +228,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan Keamanan', 
                 items: [
-                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/yexx/#p=1', contentType: 'iframe' as const },
                     { id: 'kj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
@@ -276,6 +276,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
