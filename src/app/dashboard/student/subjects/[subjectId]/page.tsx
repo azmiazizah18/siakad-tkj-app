@@ -25,16 +25,6 @@ const courseData = {
                 { title: 'Absensi', type: 'Interaktif', completed: false },
             ]
         },
-        { 
-            title: 'Sesi 2: Variabel dan Tipe Data', 
-            completed: 1, 
-            total: 3,
-            items: [
-                { title: 'Video: Mengenal Variabel', type: 'Video - 7 menit', completed: true },
-                { title: 'Latihan: Deklarasi Variabel', type: 'Interaktif', completed: false },
-                { title: 'Bacaan: Tipe Data Primitif', type: 'Teks - 12 menit', completed: false },
-            ]
-        },
     ]
 };
 
@@ -70,8 +60,6 @@ export default function SubjectDetailPage() {
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="sesi-1">Sesi 1</SelectItem>
-                            <SelectItem value="sesi-2">Sesi 2</SelectItem>
-                            <SelectItem value="sesi-3">Sesi 3</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
