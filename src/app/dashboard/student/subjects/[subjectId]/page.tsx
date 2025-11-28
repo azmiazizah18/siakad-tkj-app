@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import React from 'react';
 
@@ -37,12 +37,26 @@ export default function SubjectDetailPage() {
     
     const [courseData, setCourseData] = useState(initialCourseData);
     const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
+    const [searchTerm, setSearchTerm] = useState('');
+
 
     useEffect(() => {
         // Mark the first item as selected on initial load, but not completed
         setSelectedItem(courseData.sessions[0].items[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    const filteredSessions = useMemo(() => {
+        if (!searchTerm) {
+            return courseData.sessions;
+        }
+        return courseData.sessions.map(session => {
+            const filteredItems = session.items.filter(item =>
+                item.title.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            return { ...session, items: filteredItems };
+        }).filter(session => session.items.length > 0);
+    }, [courseData.sessions, searchTerm]);
     
     const allItems = courseData.sessions.flatMap(s => s.items);
     const completedItemsCount = allItems.filter(item => item.completed).length;
@@ -114,19 +128,24 @@ export default function SubjectDetailPage() {
 
                 <div className="p-4 border-b">
                      <div className="relative">
-                        <Input placeholder="Search lessons..." className="pl-8" />
+                        <Input 
+                            placeholder="Cari pelajaran..." 
+                            className="pl-8"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                         />
                         <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto">
                     <Accordion type="single" collapsible defaultValue="session-0" className="w-full">
-                        {courseData.sessions.map((session, sessionIndex) => {
+                        {filteredSessions.map((session, sessionIndex) => {
                              const completedInSession = session.items.filter(i => i.completed).length;
                              const totalInSession = session.items.length;
-                             const isSessionComplete = completedInSession === totalInSession;
+                             const isSessionComplete = completedInSession === totalInSession && totalInSession > 0;
                             return (
-                                <AccordionItem value={`session-${sessionIndex}`} key={sessionIndex}>
+                                <AccordionItem value={`session-${sessionIndex}`} key={session.title}>
                                     <AccordionTrigger className="p-4 hover:no-underline">
                                         <div className="flex items-center gap-3">
                                             <CheckCircle className={cn("h-6 w-6 transition-colors", isSessionComplete ? "text-primary" : "text-muted-foreground/20")} />
@@ -219,7 +238,3 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
-
-    
-
-    
