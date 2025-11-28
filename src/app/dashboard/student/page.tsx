@@ -48,7 +48,7 @@ export default function StudentDashboardPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {mockGrades.slice(0, 3).map((grade) => (
+                  {mockGrades.slice(0, 5).map((grade) => (
                     <TableRow key={grade.courseCode}>
                       <TableCell>
                         <div className="font-medium">{grade.courseName}</div>

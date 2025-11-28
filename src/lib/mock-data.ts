@@ -54,6 +54,8 @@ export const mockGrades: Grade[] = [
     { courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', grade: 'A', semester: 'Ganjil 2023' },
     { courseName: 'Jaringan Komputer', courseCode: 'INF102', grade: 'B+', semester: 'Ganjil 2023' },
     { courseName: 'Keamanan Jaringan', courseCode: 'INF202', grade: 'B', semester: 'Ganjil 2023' },
+    { courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', grade: 'A-', semester: 'Ganjil 2023' },
+    { courseName: 'Sistem Komputer', courseCode: 'INF103', grade: 'B+', semester: 'Ganjil 2023' },
 ];
 
 export const mockAttendance: Attendance[] = [
@@ -192,7 +194,7 @@ export const fallbackCourseData = {
 
 export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
     'dasar-dasar-pemrograman': {
-        title: 'Dasar Dasar Pemrograman',
+        title: 'Jaringan Komputer',
         sessions: [
             { 
                 title: 'Sesi 1: Pengenalan', 
@@ -233,6 +235,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
