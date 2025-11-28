@@ -36,7 +36,6 @@ const loginSchema = z.object({
     .string()
     .min(1, { message: "Password tidak boleh kosong." }),
   role: z.enum(['student', 'lecturer', 'admin'], { required_error: "You must select a role." }),
-  className: z.string().optional(),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -60,7 +59,6 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
       email: "",
       password: "",
       role: defaultRole as 'student' | 'lecturer' | 'admin',
-      className: "",
     },
   });
   
@@ -194,33 +192,6 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
                   </FormItem>
               )}
             />
-            
-            {role === 'student' && (
-              <FormField
-                control={form.control}
-                name="className"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Pilih Kelas</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger disabled={isLoading}>
-                            <SelectValue placeholder="Pilih kelas Anda" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {mockClassrooms.map((classroom) => (
-                            <SelectItem key={classroom.id} value={classroom.className}>
-                              {classroom.className}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                    </FormItem>
-                )}
-              />
-            )}
 
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Masuk'}
