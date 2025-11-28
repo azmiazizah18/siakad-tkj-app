@@ -117,9 +117,9 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
             <div className="p-3 bg-primary/10 rounded-full w-fit mb-2">
                 <BookOpen className="h-6 w-6 text-primary" />
             </div>
-          <DialogTitle className="text-2xl">Selamat Datang Kembali</DialogTitle>
+          <DialogTitle className="text-2xl">Selamat Datang</DialogTitle>
           <DialogDescription>
-            Masuk untuk mengakses dasbor Anda.
+            silahkan Login untuk mengakses SIAKAD TKJ
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
