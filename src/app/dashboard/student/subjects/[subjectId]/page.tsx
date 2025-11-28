@@ -23,7 +23,7 @@ const initialCourseData = {
             title: 'Sesi 1', 
             items: [
                 { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'component', completed: false, href: null, contentType: 'component' },
+                { id: 'absensi-1', title: 'Absensi', type: 'link', completed: false, href: null, contentType: 'component' },
             ]
         },
     ]
