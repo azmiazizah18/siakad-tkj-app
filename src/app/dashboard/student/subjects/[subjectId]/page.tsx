@@ -31,7 +31,7 @@ export default function SubjectDetailPage() {
     const subjectId = params.subjectId as string;
     
     // This state will be properly initialized in useEffect
-    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "Dasar Dasar Pemrograman" });
+    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "" });
     const [isLoading, setIsLoading] = useState(true);
 
     const [selectedItem, setSelectedItem] = useState<CourseItem | null>(null);
@@ -51,8 +51,17 @@ export default function SubjectDetailPage() {
             initialData = { ...importedCourseData, title: courseName };
         }
         
+        if(courseName === 'Jaringan Komputer') {
+            initialData.sessions[0].items[0].href = 'https://online.fliphtml5.com/iognb/wffe/';
+        } else {
+            initialData.sessions[0].items[0].href = 'https://online.fliphtml5.com/iognb/wffe/';
+        }
+
         setCourseData(initialData);
-        setSelectedItem(initialData.sessions[0].items[0]);
+        
+        if (initialData.sessions[0]?.items[0]) {
+            setSelectedItem(initialData.sessions[0].items[0]);
+        }
         setIsLoading(false);
 
     }, [subjectId]);
@@ -265,3 +274,5 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
+
+    
