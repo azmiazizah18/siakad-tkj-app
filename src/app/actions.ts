@@ -1,5 +1,4 @@
 
-
 'use server';
 
 import { users } from '@/lib/users';
@@ -17,6 +16,7 @@ const registerSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
   password: z.string().min(6, { message: "Password must be at least 6 characters." }),
   role: z.enum(['student', 'lecturer', 'admin'], { required_error: "You must select a role." }),
+  className: z.string().optional(),
 });
 
 export async function authenticate(formData: unknown) {
@@ -66,7 +66,7 @@ export async function registerUser(formData: unknown) {
     throw new Error(errorMessages || 'Invalid registration data.');
   }
 
-  const { name, email, password, role } = validatedFields.data;
+  const { name, email, password, role, className } = validatedFields.data;
 
   // In a real application, you would check if the user already exists in a database.
   const existingUser = users.find((u) => u.email === email);
@@ -77,7 +77,7 @@ export async function registerUser(formData: unknown) {
   // This is where you would save the new user to your database.
   // For this prototype, we'll just log it. The new user is NOT persisted.
   // Therefore, you cannot log in with this newly created user.
-  console.log('New user registered (simulation):', { name, email, role });
+  console.log('New user registered (simulation):', { name, email, role, className });
   
   redirect('/login');
 }

@@ -72,7 +72,6 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
         // Construct the data to be sent, excluding className if not a student
         const userData = {
             ...data,
-            className: data.role === 'student' ? data.className : undefined,
         };
       await registerUser(userData);
        toast({
@@ -247,5 +246,3 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
 export default function SignUpPage() {
     return null;
 }
-
-    
