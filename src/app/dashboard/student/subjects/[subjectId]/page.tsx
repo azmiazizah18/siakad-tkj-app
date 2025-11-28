@@ -35,15 +35,6 @@ const courseData = {
                 { title: 'Bacaan: Tipe Data Primitif', type: 'Teks - 12 menit', completed: false },
             ]
         },
-        { 
-            title: 'Sesi 3: Operator', 
-            completed: 0, 
-            total: 2,
-            items: [
-                { title: 'Video: Operator Aritmatika', type: 'Video - 8 menit', completed: false },
-                { title: 'Latihan: Kalkulator Sederhana', type: 'Interaktif', completed: false },
-            ]
-        },
     ]
 };
 
