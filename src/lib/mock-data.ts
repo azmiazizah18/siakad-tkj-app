@@ -14,6 +14,7 @@ export const adminNavItems: NavItem[] = [
 export const studentNavItems: NavItem[] = [
   { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/student/schedule', label: 'Jadwal', icon: Calendar },
+  { href: '/dashboard/student/subjects', label: 'Mata Pelajaran', icon: BookOpen },
   { href: '/dashboard/student/grades', label: 'Nilai', icon: ClipboardCheck },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
