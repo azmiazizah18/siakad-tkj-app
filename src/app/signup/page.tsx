@@ -15,7 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, BookOpen } from "lucide-react";
+import { Loader2, BookOpen, Eye, EyeOff } from "lucide-react";
 import { registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -28,6 +28,16 @@ const registerSchema = z.object({
     .string()
     .min(6, { message: "Password harus memiliki setidaknya 6 karakter." }),
   role: z.enum(["student", "lecturer", "admin"], { required_error: "Anda harus memilih peran." }),
+  className: z.string().optional(),
+}).refine(data => {
+    // Make className required if the role is student
+    if (data.role === 'student') {
+        return !!data.className && data.className.length > 0;
+    }
+    return true;
+}, {
+    message: "Kelas tidak boleh kosong untuk siswa.",
+    path: ["className"], // Specify the path of the error
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -40,6 +50,7 @@ interface RegisterDialogProps {
 
 export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: RegisterDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<RegisterFormValues>({
@@ -49,13 +60,21 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
       email: "",
       password: "",
       role: "student",
+      className: "",
     },
   });
+
+  const role = form.watch("role");
 
   const onSubmit = async (data: RegisterFormValues) => {
     setIsLoading(true);
     try {
-      await registerUser(data);
+        // Construct the data to be sent, excluding className if not a student
+        const userData = {
+            ...data,
+            className: data.role === 'student' ? data.className : undefined,
+        };
+      await registerUser(userData);
        toast({
         title: "Pendaftaran Berhasil (Simulasi)",
         description:
@@ -84,7 +103,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 </div>
                 <DialogTitle className="text-2xl">Buat Akun Baru</DialogTitle>
                 <DialogDescription>
-                    Daftar untuk mulai mengelola kelas Anda.
+                    Daftar untuk mulai mengelola sekolah Anda.
                 </DialogDescription>
             </DialogHeader>
 
@@ -130,14 +149,25 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Password</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="password"
-                            placeholder="Buat password Anda"
-                            {...field}
-                            disabled={isLoading}
-                          />
-                        </FormControl>
+                        <div className="relative">
+                            <FormControl>
+                            <Input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Buat password Anda"
+                                {...field}
+                                disabled={isLoading}
+                                className="pr-10"
+                            />
+                            </FormControl>
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword((prev) => !prev)}
+                                className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground"
+                                disabled={isLoading}
+                            >
+                                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                            </button>
+                        </div>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -164,6 +194,32 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                       </FormItem>
                   )}
                 />
+
+                {role === 'student' && (
+                    <FormField
+                        control={form.control}
+                        name="className"
+                        render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Kelas</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                            <SelectTrigger disabled={isLoading}>
+                                <SelectValue placeholder="Pilih kelas Anda" />
+                            </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                            <SelectItem value="X TKJ">X TKJ</SelectItem>
+                            <SelectItem value="XI TKJ">XI TKJ</SelectItem>
+                            <SelectItem value="XII TKJ">XII TKJ</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                )}
+
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Daftar Sekarang
@@ -171,7 +227,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
               </form>
             </Form>
             
-            <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full">
+            <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full flex-row justify-center items-center">
               <p>
                 Sudah punya akun?{" "}
                 <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>

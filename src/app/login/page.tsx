@@ -15,8 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Loader2, ArrowRight, BookOpen } from "lucide-react";
-import Link from "next/link";
+import { Loader2, BookOpen, Eye, EyeOff } from "lucide-react";
 import { authenticate } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -48,6 +47,7 @@ interface LoginDialogProps {
 
 export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const defaultRole = searchParams.get('role') || 'student';
@@ -80,8 +80,6 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
     }
 
     try {
-      // We need to pass the form data in a way the server action expects.
-      // The current `authenticate` action only takes email and password.
       await authenticate({ email: data.email, password: data.password });
     } catch (error) {
       if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
@@ -140,14 +138,25 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="password"
-                      placeholder="••••••••"
-                      {...field}
+                  <div className="relative">
+                    <FormControl>
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="••••••••"
+                        {...field}
+                        disabled={isLoading}
+                        className="pr-10"
+                      />
+                    </FormControl>
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground"
                       disabled={isLoading}
-                    />
-                  </FormControl>
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -179,7 +188,7 @@ export function LoginDialog({ isOpen, onOpenChange, onSwitchToRegister }: LoginD
             </Button>
           </form>
         </Form>
-        <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full">
+        <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full flex-row justify-center items-center">
           <p>
             Belum punya akun?{" "}
             <Button variant="link" className="p-0 h-auto" onClick={onSwitchToRegister}>
