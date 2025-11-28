@@ -34,55 +34,29 @@ export default function StudentDashboardPage() {
           </CardContent>
         </Card>
 
-        <div className="space-y-6">
-          <Card>
-            <CardHeader  className="flex flex-row items-center justify-between pb-2">
-              <CardTitle>Nilai Terbaru</CardTitle>
-               <ClipboardCheck className="h-5 w-5 text-muted-foreground"/>
-            </CardHeader>
-            <CardContent>
-                <div className="text-sm text-muted-foreground grid grid-cols-2 gap-4 pb-2">
-                    <span>Mata Pelajaran</span>
-                    <span className="text-right">Nilai</span>
-                </div>
-                <div className="space-y-3">
-                  {mockGrades.slice(0, 5).map((grade, index) => (
-                    <div key={index} className="grid grid-cols-2 gap-4 pt-3 border-t">
-                      <div>
-                        <p className="font-medium">{grade.courseName}</p>
-                        <p className="text-sm text-muted-foreground">{grade.courseCode}</p>
-                      </div>
-                      <p className="text-right font-bold text-lg text-primary">{grade.grade}</p>
-                    </div>
-                  ))}
-                </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <div>
-                <CardTitle>Ringkasan Kehadiran</CardTitle>
-                <CardDescription>Semester Ganjil 2023</CardDescription>
-              </div>
-              <Percent className="h-5 w-5 text-muted-foreground"/>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {mockAttendance.map((att) => {
-                const percentage = Math.round((att.attendedClasses / att.totalClasses) * 100);
-                return (
-                  <div key={att.courseName}>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm font-medium">{att.courseName}</span>
-                      <span className="text-sm text-muted-foreground">{percentage}%</span>
-                    </div>
-                    <Progress value={percentage} aria-label={`${att.courseName} attendance`} />
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle>Ringkasan Kehadiran</CardTitle>
+              <CardDescription>Semester Ganjil 2023</CardDescription>
+            </div>
+            <Percent className="h-5 w-5 text-muted-foreground"/>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {mockAttendance.map((att) => {
+              const percentage = Math.round((att.attendedClasses / att.totalClasses) * 100);
+              return (
+                <div key={att.courseName}>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-sm font-medium">{att.courseName}</span>
+                    <span className="text-sm text-muted-foreground">{percentage}%</span>
                   </div>
-                )
-              })}
-            </CardContent>
-          </Card>
-        </div>
+                  <Progress value={percentage} aria-label={`${att.courseName} attendance`} />
+                </div>
+              )
+            })}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
