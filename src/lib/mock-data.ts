@@ -48,6 +48,9 @@ export const mockLecturers: Lecturer[] = [
 export const mockCourses: Course[] = [
     { id: 'C001', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
     { id: 'C002', name: 'Jaringan Komputer', code: 'INF102', credits: 3 },
+    { id: 'C003', name: 'Keamanan Jaringan', code: 'INF202', credits: 3 },
+    { id: 'C004', name: 'Administrasi Sistem Jaringan', code: 'INF301', credits: 4 },
+    { id: 'C005', name: 'Sistem Komputer', code: 'INF103', credits: 3 },
 ];
 
 export const mockGrades: Grade[] = [
@@ -196,7 +199,7 @@ export const fallbackCourseData = {
 
 export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
     'dasar-dasar-pemrograman': {
-        title: 'Jaringan Komputer',
+        title: 'Dasar Dasar Pemrograman',
         sessions: [
             { 
                 title: 'Sesi 1: Pengenalan', 
@@ -218,7 +221,43 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
                 ]
             },
         ]
-    }
+    },
+    'keamanan-jaringan': {
+        title: 'Keamanan Jaringan',
+        sessions: [
+            { 
+                title: 'Sesi 1: Pengenalan Keamanan', 
+                items: [
+                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'kj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
+                ]
+            },
+        ]
+    },
+    'administrasi-sistem-jaringan': {
+        title: 'Administrasi Sistem Jaringan',
+        sessions: [
+            { 
+                title: 'Sesi 1: Pengenalan ASJ', 
+                items: [
+                    { id: 'asj-materi-1', title: 'Materi Dasar ASJ', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'asj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
+                ]
+            },
+        ]
+    },
+    'sistem-komputer': {
+        title: 'Sistem Komputer',
+        sessions: [
+            { 
+                title: 'Sesi 1: Arsitektur Komputer', 
+                items: [
+                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'sk-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
+                ]
+            },
+        ]
+    },
 };
     
 
@@ -237,6 +276,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
