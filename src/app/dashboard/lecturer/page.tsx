@@ -3,13 +3,13 @@
 
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockStudents, mockClassrooms } from "@/lib/mock-data";
+import { mockClassrooms } from "@/lib/mock-data";
 import { Activity, PlusCircle, MoreVertical, Folder, Edit, Copy, Move, Link2, Archive as ArchiveIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
-import type { User, Classroom } from "@/lib/types";
+import type { User, Classroom, Student } from "@/lib/types";
 import { users } from "@/lib/users";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
@@ -17,6 +17,7 @@ import { CreateClassDialog } from "@/components/dashboard/create-class-dialog";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getStudents } from "@/lib/firebase/firestore";
 
 function getCurrentUser(): User | null {
   const loggedInUserEmail = typeof window !== 'undefined' ? localStorage.getItem('loggedInUser') : null;
@@ -29,6 +30,7 @@ export default function LecturerDashboardPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   
+  const [allStudents, setAllStudents] = useState<Student[]>([]);
   const [activeClasses, setActiveClasses] = useState<Classroom[]>([]);
   const [archivedClasses, setArchivedClasses] = useState<Classroom[]>([]);
   
@@ -40,11 +42,13 @@ export default function LecturerDashboardPage() {
     const user = getCurrentUser();
     setCurrentUser(user);
     if (user) {
-      // Simulate fetching data
       setTimeout(() => {
         const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
         setActiveClasses(lecturerClasses);
-        setIsLoading(false);
+        getStudents().then(students => {
+            setAllStudents(students);
+            setIsLoading(false);
+        });
       }, 500);
     }
   }, []);
@@ -91,6 +95,8 @@ export default function LecturerDashboardPage() {
   const showNotImplementedToast = (feature: string) => {
     toast({ title: "Fitur Dalam Pengembangan", description: `Fungsionalitas "${feature}" akan segera hadir.` });
   };
+
+  const recentStudents = allStudents.slice(0, 2);
 
   if (isLoading || !currentUser) {
     return (
@@ -150,7 +156,7 @@ export default function LecturerDashboardPage() {
                         <Image src={course.imageUrl} alt={course.courseName} width={48} height={48} className="rounded-md object-cover h-12 w-12" data-ai-hint={course.imageHint} />
                         <div>
                             <h3 className="font-semibold">{course.courseName} <span className="text-sm text-muted-foreground font-normal">({course.className})</span></h3>
-                            <p className="text-sm text-muted-foreground">{course.studentCount} Siswa</p>
+                            <p className="text-sm text-muted-foreground">{allStudents.filter(s => s.class === course.className).length} Siswa</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-1">
@@ -198,22 +204,22 @@ export default function LecturerDashboardPage() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarImage src={`https://i.pravatar.cc/40?u=${mockStudents[0].email}`} />
-                      <AvatarFallback>{mockStudents[0].name.charAt(0)}</AvatarFallback>
+                      <AvatarImage src={`https://i.pravatar.cc/40?u=${recentStudents[0]?.email}`} />
+                      <AvatarFallback>{recentStudents[0]?.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-sm font-medium">Tugas baru dikumpulkan untuk INF101.</p>
-                    <p className="text-xs text-muted-foreground">oleh {mockStudents[0].name} - 1 jam lalu</p>
+                    <p className="text-xs text-muted-foreground">oleh {recentStudents[0]?.name} - 1 jam lalu</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarImage src={`https://i.pravatar.cc/40?u=${mockStudents[1].email}`} />
-                      <AvatarFallback>{mockStudents[1].name.charAt(0)}</AvatarFallback>
+                      <AvatarImage src={`https://i.pravatar.cc/40?u=${recentStudents[1]?.email}`} />
+                      <AvatarFallback>{recentStudents[1]?.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-sm font-medium">Pertanyaan di forum INF102.</p>
-                    <p className="text-xs text-muted-foreground">oleh {mockStudents[1].name} - 3 jam lalu</p>
+                    <p className="text-xs text-muted-foreground">oleh {recentStudents[1]?.name} - 3 jam lalu</p>
                   </div>
                 </li>
                  <li className="flex items-start gap-3">
@@ -246,7 +252,7 @@ export default function LecturerDashboardPage() {
                       <Badge variant="secondary">Diarsipkan</Badge>
                    </CardHeader>
                    <CardContent>
-                      <p className="text-sm text-muted-foreground">{course.studentCount} Siswa</p>
+                      <p className="text-sm text-muted-foreground">{allStudents.filter(s => s.class === course.className).length} Siswa</p>
                    </CardContent>
                 </Card>
               ))}

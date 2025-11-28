@@ -5,22 +5,27 @@ import { PageHeader } from "@/components/page-header";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { Users, GraduationCap, BookOpen, School, Calendar } from "lucide-react";
 import { ClassroomCard } from "@/components/dashboard/classroom-card";
-import { mockLecturers, mockStudents, mockClassrooms } from "@/lib/mock-data";
+import { mockLecturers, mockClassrooms } from "@/lib/mock-data";
 import { useState, useEffect } from "react";
-import type { Classroom } from "@/lib/types";
+import type { Classroom, Student } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getStudents } from "@/lib/firebase/firestore";
 
 
 export default function AdminDashboardPage() {
     const [classrooms, setClassrooms] = useState<Classroom[]>([]);
+    const [students, setStudents] = useState<Student[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        // Simulate fetching data
-        setTimeout(() => {
+        const fetchData = async () => {
+            setIsLoading(true);
+            const fetchedStudents = await getStudents();
+            setStudents(fetchedStudents);
             setClassrooms(mockClassrooms);
             setIsLoading(false);
-        }, 500);
+        }
+        fetchData();
     }, []);
 
   // In a real app, these handlers would be passed to ClassroomCard
@@ -41,7 +46,7 @@ export default function AdminDashboardPage() {
     <div className="container mx-auto py-4">
       <PageHeader title="Dashboard Admin" description="Ringkasan statistik dan aktivitas sekolah." />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <StatsCard title="Total Siswa" value={mockStudents.length.toString()} icon={Users} description="+5% dari bulan lalu" />
+        <StatsCard title="Total Siswa" value={isLoading ? '...' : students.length.toString()} icon={Users} description="+5% dari bulan lalu" />
         <StatsCard title="Total Guru" value={mockLecturers.length.toString()} icon={GraduationCap} description="+2 dari tahun lalu" />
         <StatsCard title="Mata Pelajaran" value="7" icon={BookOpen} description="Informatika & lainnya" />
         <StatsCard title="Kelas" value={isLoading ? '...' : classrooms.length.toString()} icon={School} description="X, XI, XII TKJ" />

@@ -27,6 +27,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Student, User, Classroom } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { users } from "@/lib/users";
+import { getStudents } from "@/lib/firebase/firestore";
 
 type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
 
@@ -120,6 +121,7 @@ function getCurrentUser(): User | null {
 
 export default function LecturerAttendancePage() {
   const [isMounted, setIsMounted] = useState(false);
+  const [allStudents, setAllStudents] = useState<Student[]>([]);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [lecturerClasses, setLecturerClasses] = useState<Classroom[]>([]);
   const [selectedClass, setSelectedClass] = useState('');
@@ -131,8 +133,13 @@ export default function LecturerAttendancePage() {
     setCurrentUser(user);
     setIsMounted(true);
     
+    const fetchAllStudents = async () => {
+        const studentsFromDb = await getStudents();
+        setAllStudents(studentsFromDb);
+    };
+    fetchAllStudents();
+    
     if (user) {
-        // Filter classes for the current lecturer from mock data
         const userClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
         setLecturerClasses(userClasses);
         if (userClasses.length > 0) {
@@ -141,7 +148,7 @@ export default function LecturerAttendancePage() {
     }
   }, []);
 
-  const students = mockStudents.filter(s => s.class === selectedClass);
+  const students = allStudents.filter(s => s.class === selectedClass);
   
   const handleStatusChange = (studentId: string, status: AttendanceStatus) => {
     setAttendanceStatus(prev => ({

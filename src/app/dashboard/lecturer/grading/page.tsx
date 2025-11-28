@@ -31,9 +31,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { MoreHorizontal, Users, PlusCircle } from "lucide-react";
 import type { Student, Assignment, User, Classroom } from "@/lib/types";
-import { mockStudents, mockAssignments, mockStudentGrades, mockClassrooms } from "@/lib/mock-data";
+import { mockAssignments, mockStudentGrades, mockClassrooms } from "@/lib/mock-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { users } from "@/lib/users";
+import { getStudents } from "@/lib/firebase/firestore";
 
 type GradeData = {
   [studentId: string]: {
@@ -90,6 +91,7 @@ function getCurrentUser(): User | null {
 export default function LecturerGradingPage() {
   const [isMounted, setIsMounted] = useState(false);
   const [grades, setGrades] = useState<GradeData>(mockStudentGrades);
+  const [allStudents, setAllStudents] = useState<Student[]>([]);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [lecturerClasses, setLecturerClasses] = useState<Classroom[]>([]);
   const [selectedClass, setSelectedClass] = useState('');
@@ -99,8 +101,13 @@ export default function LecturerGradingPage() {
     setCurrentUser(user);
     setIsMounted(true);
 
+    const fetchAllStudents = async () => {
+        const studentsFromDb = await getStudents();
+        setAllStudents(studentsFromDb);
+    };
+    fetchAllStudents();
+
     if (user) {
-        // Filter classes for the current lecturer
         const userClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
         setLecturerClasses(userClasses);
         if (userClasses.length > 0) {
@@ -109,7 +116,7 @@ export default function LecturerGradingPage() {
     }
   }, []);
   
-  const students = mockStudents.filter(s => s.class === selectedClass);
+  const students = allStudents.filter(s => s.class === selectedClass);
 
   const handleGradeChange = (studentId: string, assignmentId: string, value: string) => {
     const newGrades = { ...grades };

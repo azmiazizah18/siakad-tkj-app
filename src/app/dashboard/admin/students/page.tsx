@@ -56,7 +56,7 @@ import type { Student } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mockStudents } from "@/lib/mock-data";
+import { getStudents, addStudent, updateStudent, deleteStudent, updateStudentStatus as apiUpdateStudentStatus } from "@/lib/firebase/firestore";
 
 
 const studentFormSchema = z.object({
@@ -139,11 +139,13 @@ export default function StudentRecordsPage() {
   
   useEffect(() => {
     setIsMounted(true);
-    // In a real app, you'd fetch from an API. Here, we use mock data.
-    setTimeout(() => {
-      setStudents(mockStudents);
-      setIsLoading(false);
-    }, 1000);
+    const fetchStudents = async () => {
+        setIsLoading(true);
+        const fetchedStudents = await getStudents();
+        setStudents(fetchedStudents);
+        setIsLoading(false);
+    }
+    fetchStudents();
   }, []);
 
   const handleFormOpen = (mode: "add" | "edit" | "view", student?: Student) => {
@@ -171,35 +173,66 @@ export default function StudentRecordsPage() {
   };
 
   const onSubmit = async (data: StudentFormValues) => {
-    // Simulate API call latency
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    if (formMode === "add") {
-      const newStudent: Student = {
-        ...data,
-        id: data.nis, // Use NIS as ID for this mock setup
-        enrollmentDate: new Date().toISOString().split('T')[0],
-      };
-      setStudents(prev => [newStudent, ...prev]);
-      toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
-    } else if (formMode === "edit" && selectedStudent) {
-      setStudents(prev => 
-        prev.map(s => s.id === selectedStudent.id ? {...s, ...data} : s)
-      );
-      toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
+    try {
+        if (formMode === "add") {
+            const newStudentId = await addStudent({
+                ...data,
+            });
+            const newStudent: Student = {
+                ...data,
+                id: newStudentId, 
+                enrollmentDate: new Date().toISOString().split('T')[0],
+            };
+            setStudents(prev => [newStudent, ...prev]);
+            toast({ title: "Siswa Ditambahkan", description: `${data.name} telah berhasil ditambahkan.` });
+        } else if (formMode === "edit" && selectedStudent) {
+            await updateStudent(selectedStudent.id, data);
+            setStudents(prev => 
+                prev.map(s => s.id === selectedStudent.id ? {...s, ...data} : s)
+            );
+            toast({ title: "Siswa Diperbarui", description: `Data untuk ${data.name} telah diperbarui.` });
+        }
+    } catch (error) {
+        console.error("Form submission error: ", error);
+        toast({
+            variant: "destructive",
+            title: "Terjadi Kesalahan",
+            description: (error as Error).message || "Tidak dapat menyimpan data siswa.",
+        });
+    } finally {
+        handleFormClose();
     }
-    handleFormClose();
   };
   
-  const handleDelete = async (studentId: string) => {
-    setStudents(prev => prev.filter(s => s.id !== studentId));
-    setStudentToDelete(null);
-    toast({ title: "Siswa Dihapus", description: "Data siswa telah berhasil dihapus." });
+  const handleDelete = async () => {
+    if (!studentToDelete) return;
+    try {
+        await deleteStudent(studentToDelete.id);
+        setStudents(prev => prev.filter(s => s.id !== studentToDelete.id));
+        toast({ title: "Siswa Dihapus", description: `Data siswa "${studentToDelete.name}" telah berhasil dihapus.` });
+    } catch (error) {
+         toast({
+            variant: "destructive",
+            title: "Gagal Menghapus",
+            description: (error as Error).message,
+        });
+    } finally {
+        setStudentToDelete(null);
+    }
   };
   
   const handleStatusChange = async (studentId: string, newStatus: Student['status']) => {
-    setStudents(prev => prev.map(s => s.id === studentId ? {...s, status: newStatus} : s));
-    toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
+    try {
+        await apiUpdateStudentStatus(studentId, newStatus);
+        setStudents(prev => prev.map(s => s.id === studentId ? {...s, status: newStatus} : s));
+        toast({ title: "Status Diperbarui", description: `Status siswa telah diubah menjadi ${newStatus}.`});
+    } catch (error) {
+        toast({
+            variant: "destructive",
+            title: "Gagal Memperbarui Status",
+            description: (error as Error).message,
+        });
+    }
   };
 
   const filteredStudents = students.filter(
@@ -424,12 +457,12 @@ export default function StudentRecordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen dari daftar lokal.
+              Tindakan ini tidak dapat dibatalkan. Ini akan menghapus data siswa ({studentToDelete?.name}) secara permanen.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Batal</AlertDialogCancel>
-            <AlertDialogAction onClick={() => studentToDelete && handleDelete(studentToDelete.id)}>
+            <AlertDialogAction onClick={handleDelete}>
               Ya, Hapus
             </AlertDialogAction>
           </AlertDialogFooter>
