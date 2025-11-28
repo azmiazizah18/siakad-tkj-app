@@ -127,7 +127,7 @@ export default function UserManagementPage() {
             <div className="mt-12 text-center">
                 <p className="text-lg text-muted-foreground">Siap untuk mengelola sekolah Anda dengan lebih efisien?</p>
                 <Button size="lg" className="mt-4" onClick={() => setIsRegisterOpen(true)}>
-                    Daftar Sekarang
+                    Daftar
                 </Button>
             </div>
           </div>

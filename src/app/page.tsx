@@ -94,7 +94,7 @@ export default function LandingPage() {
                     Masuk
                 </Button>
                 <Button onClick={() => setIsRegisterOpen(true)}>
-                    Daftar Sekarang
+                    Daftar
                 </Button>
             </div>
              <div className="md:hidden">
