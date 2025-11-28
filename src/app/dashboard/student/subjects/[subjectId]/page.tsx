@@ -22,8 +22,8 @@ const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe', prerequisite: true },
-                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component', prerequisite: true },
+                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component' },
             ]
         },
     ]
@@ -153,7 +153,6 @@ export default function SubjectDetailPage() {
                                                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                                                                 <FileText className="h-3.5 w-3.5" />
                                                                 <span>PDF</span>
-                                                                {item.prerequisite && <><span>&middot;</span><span>PREREQUISITE</span></>}
                                                             </div>
                                                         </div>
                                                     </div>
