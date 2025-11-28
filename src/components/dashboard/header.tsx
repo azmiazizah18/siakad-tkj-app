@@ -41,6 +41,38 @@ function Skeleton({ className }: { className?: string }) {
   return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
 }
 
+function RealTimeClock() {
+  const [currentDateTime, setCurrentDateTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentDateTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formattedDate = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(currentDateTime);
+
+  const formattedTime = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(currentDateTime).replace(/\./g, ':');
+
+  return (
+    <div className="hidden md:flex items-center gap-2 text-sm">
+      <span className="font-medium text-muted-foreground">{formattedDate}</span>
+      <span className="font-semibold text-foreground">{formattedTime}</span>
+    </div>
+  );
+}
+
 export function DashboardHeader() {
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
@@ -95,11 +127,13 @@ export function DashboardHeader() {
       <div className="flex items-center gap-4">
         {isMounted ? (
           <>
+            <RealTimeClock />
             <NotificationBell />
             <UserMenu onLogout={handleLogout} />
           </>
         ) : (
           <>
+            <Skeleton className="h-8 w-48" />
             <Skeleton className="h-8 w-8 rounded-full" />
             <Skeleton className="h-8 w-8 rounded-full" />
           </>
