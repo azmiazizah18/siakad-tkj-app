@@ -100,7 +100,7 @@ export default function LecturerDashboardPage() {
 
   if (isLoading || !currentUser) {
     return (
-      <div className="container mx-auto py-4">
+      <div className="container mx-auto p-4 md:p-6">
         <PageHeader title="Dashboard Guru" description="Memuat data..." />
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-2">
@@ -136,7 +136,7 @@ export default function LecturerDashboardPage() {
         mode={dialogMode}
         initialData={selectedClass}
       />
-      <div className="container mx-auto py-4">
+      <div className="container mx-auto p-4 md:p-6">
         <PageHeader title={`Dashboard ${lecturerName}`} description={`Selamat Datang! Kelola mata pelajaran dan siswa Anda.`} />
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-2">

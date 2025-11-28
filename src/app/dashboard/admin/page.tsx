@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="container mx-auto py-4">
+    <div className="container mx-auto p-4 md:p-6">
       <PageHeader title="Dashboard Admin" description="Ringkasan statistik dan aktivitas sekolah." />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <StatsCard title="Total Siswa" value={isLoading ? '...' : students.length.toString()} icon={Users} description="+5% dari bulan lalu" />
