@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
@@ -21,8 +21,8 @@ const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'component', completed: false, href: null, contentType: 'component' },
+                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component' },
+                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
             ]
         },
     ]
@@ -36,10 +36,10 @@ export default function SubjectDetailPage() {
     
     const [courseData, setCourseData] = useState(initialCourseData);
     const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
-        // Mark the first item as completed on initial load
-        handleCompletion(courseData.sessions[0].items[0].id, true);
+        // Mark the first item as selected on initial load, but not completed
         setSelectedItem(courseData.sessions[0].items[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
@@ -63,25 +63,26 @@ export default function SubjectDetailPage() {
     
     const selectAndComplete = (item: CourseItem) => {
         setSelectedItem(item);
+        // Only mark as complete if it's not already completed.
+        // This prevents un-completing it just by clicking.
         if (!item.completed) {
             handleCompletion(item.id, true);
         }
     };
 
     const handleNext = () => {
-        const currentSession = courseData.sessions[0];
-        const currentIndex = currentSession.items.findIndex(item => item.id === selectedItem.id);
-        if (currentIndex < currentSession.items.length - 1) {
-            const nextItem = currentSession.items[currentIndex + 1];
+        const currentIndex = allItems.findIndex(item => item.id === selectedItem.id);
+        if (currentIndex < allItems.length - 1) {
+            const nextItem = allItems[currentIndex + 1];
             selectAndComplete(nextItem);
         }
     };
     
     const handlePrevious = () => {
-        const currentSession = courseData.sessions[0];
-        const currentIndex = currentSession.items.findIndex(item => item.id === selectedItem.id);
+        const currentIndex = allItems.findIndex(item => item.id === selectedItem.id);
         if (currentIndex > 0) {
-            setSelectedItem(currentSession.items[currentIndex - 1]);
+            const prevItem = allItems[currentIndex - 1];
+            setSelectedItem(prevItem); // Don't auto-complete when going back
         }
     };
 
@@ -92,6 +93,11 @@ export default function SubjectDetailPage() {
     };
 
     const currentItemIndex = allItems.findIndex(item => item.id === selectedItem.id);
+    
+    const filteredItems = allItems.filter(item => 
+        item.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
 
     return (
         <div className="flex h-full bg-background">
@@ -110,58 +116,34 @@ export default function SubjectDetailPage() {
                         <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
                     </div>
                 </div>
-                <div className="p-4">
-                    <Select>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Cari berdasarkan judul..." />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {courseData.sessions.map(session =>
-                                session.items.map(item => (
-                                    <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>
-                                ))
-                             )}
-                        </SelectContent>
-                    </Select>
+                <div className="p-4 border-b">
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                          placeholder="Search by lesson title" 
+                          className="pl-10"
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
                 </div>
                 <div className="flex-1 overflow-y-auto">
-                    <Accordion type="single" collapsible defaultValue="item-0">
-                        {courseData.sessions.map((session, index) => {
-                            const completedCount = session.items.filter(i => i.completed).length;
-                            const totalCount = session.items.length;
-                            const isSessionCompleted = completedCount === totalCount;
-                            
-                            return (
-                                <AccordionItem value={`item-${index}`} key={index}>
-                                    <AccordionTrigger className="px-4">
-                                        <div className="flex items-center justify-between w-full">
-                                            <div className="flex items-center gap-2">
-                                                <CheckCircle className={cn("h-5 w-5", isSessionCompleted ? 'text-green-500' : 'text-muted-foreground')} />
-                                                <span className="font-semibold text-left">{session.title}</span>
-                                            </div>
-                                            <span className="text-sm text-muted-foreground ml-2">{completedCount}/{totalCount}</span>
-                                        </div>
-                                    </AccordionTrigger>
-                                    <AccordionContent>
-                                        <ul className="space-y-2 pl-7">
-                                            {session.items.map((item, itemIndex) => (
-                                                <li key={itemIndex} onClick={() => selectAndComplete(item)} className="cursor-pointer">
-                                                    <div className={cn("flex items-center gap-2 hover:bg-muted/50 p-2 rounded-md w-full", selectedItem.id === item.id && "bg-muted/50")}>
-                                                        <CheckCircle className={cn("h-4 w-4 flex-shrink-0", item.completed ? 'text-green-500' : 'text-muted-foreground')} />
-                                                        <FileText className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
-                                                        <div>
-                                                            <p className="text-sm">{item.title}</p>
-                                                            <p className="text-xs text-muted-foreground">{item.type}</p>
-                                                        </div>
-                                                    </div>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </AccordionContent>
-                                </AccordionItem>
-                            )
-                        })}
-                    </Accordion>
+                    <ul className="space-y-1 p-4">
+                        {courseData.sessions.map((session, sessionIndex) => (
+                           <React.Fragment key={sessionIndex}>
+                             <li className="px-2 py-2 text-sm font-semibold text-muted-foreground">{session.title.toUpperCase()}</li>
+                             {session.items
+                                .filter(item => item.title.toLowerCase().includes(searchTerm.toLowerCase()))
+                                .map((item, itemIndex) => (
+                                <li key={itemIndex} onClick={() => selectAndComplete(item)} className="cursor-pointer">
+                                    <div className={cn("flex items-center gap-3 p-2 rounded-md", selectedItem.id === item.id ? "bg-muted/80 font-semibold" : "hover:bg-muted/50")}>
+                                        <p className="text-sm">{item.title}</p>
+                                    </div>
+                                </li>
+                             ))}
+                           </React.Fragment>
+                        ))}
+                    </ul>
                 </div>
             </aside>
 
@@ -176,9 +158,9 @@ export default function SubjectDetailPage() {
                                 <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
                                 <Button variant="ghost" size="icon"><Download className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
-                                <Button variant="ghost" size="icon" onClick={handlePrevious} disabled={currentItemIndex === 0}><ArrowLeft className="h-5 w-5" /></Button>
+                                <Button variant="ghost" size="icon" onClick={handlePrevious} disabled={currentItemIndex <= 0}><ArrowLeft className="h-5 w-5" /></Button>
                                 <span>{currentItemIndex + 1} dari {totalItemsCount}</span>
-                                <Button variant="ghost" size="icon" onClick={handleNext} disabled={currentItemIndex === totalItemsCount - 1}><ArrowRight className="h-5 w-5" /></Button>
+                                <Button variant="ghost" size="icon" onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}><ArrowRight className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
                                 <Button variant="ghost" size="icon"><Expand className="h-5 w-5" /></Button>
                             </div>
@@ -195,7 +177,7 @@ export default function SubjectDetailPage() {
                                     <div className="text-center">
                                         <h3 className="text-2xl font-bold">Catat Kehadiran Anda</h3>
                                         <p className="text-muted-foreground mb-4">Klik tombol di bawah untuk mencatat kehadiran Anda di sesi ini.</p>
-                                        <Button size="lg">Hadir</Button>
+                                        <Button size="lg" onClick={() => selectAndComplete(selectedItem)}>Hadir</Button>
                                     </div>
                                 </div>
                            ) : (
@@ -208,9 +190,9 @@ export default function SubjectDetailPage() {
                 </div>
                  <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
                     <Button variant="outline" onClick={toggleCurrentItemCompletion} disabled={!selectedItem}>
-                        {selectedItem?.completed ? "TANDAI BELUM SELESAI" : "TANDAI SEBAGAI SELESAI"}
+                        {selectedItem?.completed ? "TANDAI SEBAGAI INCOMPLETE" : "TANDAI SEBAGAI SELESAI"}
                     </Button>
-                    <Button onClick={handleNext} disabled={currentItemIndex === totalItemsCount - 1}>
+                    <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
                         LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                 </div>
