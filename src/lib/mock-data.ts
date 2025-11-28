@@ -17,7 +17,6 @@ export const studentNavItems: NavItem[] = [
   { href: '/dashboard/student/schedule', label: 'Jadwal', icon: Calendar },
   { href: '/dashboard/student/subjects', label: 'Mata Pelajaran', icon: BookOpen },
   { href: '/dashboard/student/grades', label: 'Nilai', icon: ClipboardCheck },
-  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export const lecturerNavItems: NavItem[] = [
@@ -288,3 +287,6 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
 
+
+
+    
