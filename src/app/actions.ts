@@ -9,8 +9,7 @@ import { z } from 'zod';
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string(),
-  // role is now part of the form data but not strictly needed by the core auth logic
-  role: z.enum(['student', 'lecturer', 'admin']).optional(),
+  role: z.enum(['student', 'lecturer', 'admin']),
 });
 
 const registerSchema = z.object({
@@ -27,11 +26,15 @@ export async function authenticate(formData: unknown) {
     throw new Error('Invalid email or password format.');
   }
 
-  const { email, password } = validatedFields.data;
+  const { email, password, role } = validatedFields.data;
   const user = users.find((u) => u.email === email);
 
   if (!user || user.password !== password) {
     throw new Error('Invalid credentials. Please try again.');
+  }
+
+  if (user.role !== role) {
+    throw new Error(`Login failed. You are registered as a ${user.role}, but trying to log in as a ${role}.`);
   }
 
   // This is a simple simulation. In a real app, use secure session management.
