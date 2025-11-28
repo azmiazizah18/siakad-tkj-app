@@ -129,7 +129,7 @@ export default function SubjectDetailPage() {
                 <div className="p-4 border-b">
                      <div className="relative">
                         <Input 
-                            placeholder="Cari pelajaran..." 
+                            placeholder="Cari..." 
                             className="pl-8"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
