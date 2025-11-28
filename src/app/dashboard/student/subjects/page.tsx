@@ -66,7 +66,7 @@ export default function SubjectsPage() {
             }
         });
         
-        setCourseProgress(courseProgress);
+        setCourseProgress(progressData);
     }, []);
 
     const studentCourses: Course[] = mockCourses;
@@ -99,7 +99,7 @@ export default function SubjectsPage() {
                         />
                     </div>
                     <CardHeader className="p-4">
-                        <CardTitle className="text-base font-bold leading-snug">
+                        <CardTitle className="text-lg font-bold leading-snug">
                             <Link href={`/dashboard/student/subjects/${courseIdSlug}`} className="hover:text-primary transition-colors">
                                 {course.name}
                             </Link>
@@ -108,7 +108,7 @@ export default function SubjectsPage() {
                     </CardHeader>
                     <CardContent className="p-4 pt-0 flex-grow">
                         <div className="flex justify-between items-center text-sm mb-1">
-                            <span>{progressDisplay}%</span>
+                            <span className="text-muted-foreground">{progressDisplay}% selesai</span>
                         </div>
                         <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </CardContent>
