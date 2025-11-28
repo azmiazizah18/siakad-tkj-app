@@ -9,14 +9,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockSchedule } from "@/lib/mock-data";
 import { Calendar } from "lucide-react";
 
 export default function SchedulePage() {
   const allWeekSchedule = [
-    ...mockSchedule,
-    { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
-    { time: '14:30 - 16:00', courseName: 'Praktikum Jaringan', courseCode: 'INF102P', location: 'Lab TKJ 2' },
+    { day: 'Senin', time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 1' },
+    { day: 'Selasa', time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 2' },
+    { day: 'Rabu', time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 1' },
+    { day: 'Kamis', time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 2' },
+    { day: 'Jumat', time: '08:30 - 10:00', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 1' },
   ]
 
   return (
@@ -34,7 +35,8 @@ export default function SchedulePage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-1/4">Waktu</TableHead>
+                <TableHead className="w-1/5">Hari</TableHead>
+                <TableHead className="w-1/5">Waktu</TableHead>
                 <TableHead>Mata Pelajaran</TableHead>
                 <TableHead className="text-right">Lokasi</TableHead>
               </TableRow>
@@ -42,7 +44,8 @@ export default function SchedulePage() {
             <TableBody>
               {allWeekSchedule.map((item, index) => (
                 <TableRow key={index}>
-                  <TableCell className="font-medium">{item.time}</TableCell>
+                  <TableCell className="font-medium">{item.day}</TableCell>
+                  <TableCell>{item.time}</TableCell>
                   <TableCell>
                     <div>{item.courseName}</div>
                     <div className="text-sm text-muted-foreground">
