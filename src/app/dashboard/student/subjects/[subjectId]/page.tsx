@@ -17,12 +17,12 @@ const courseData = {
     progress: 43,
     sessions: [
         { 
-            title: 'Sesi 1: Pengenalan Pemrograman', 
-            completed: 2, 
+            title: 'Sesi 1', 
+            completed: 0, 
             total: 2,
             items: [
-                { title: 'Video: Apa itu Kode?', type: 'Video - 5 menit', completed: true },
-                { title: 'Bacaan: Sejarah Bahasa Pemrograman', type: 'Teks - 10 menit', completed: true },
+                { title: 'Materi', type: 'Teks', completed: false },
+                { title: 'Absensi', type: 'Interaktif', completed: false },
             ]
         },
         { 
