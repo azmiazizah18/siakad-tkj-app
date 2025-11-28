@@ -1,3 +1,4 @@
+
 import { PageHeader } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -35,30 +36,26 @@ export default function StudentDashboardPage() {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader  className="flex flex-row items-center justify-between">
+            <CardHeader  className="flex flex-row items-center justify-between pb-2">
               <CardTitle>Nilai Terbaru</CardTitle>
                <ClipboardCheck className="h-5 w-5 text-muted-foreground"/>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Mata Pelajaran</TableHead>
-                    <TableHead className="text-right">Nilai</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {mockGrades.slice(0, 5).map((grade) => (
-                    <TableRow key={grade.courseCode}>
-                      <TableCell>
-                        <div className="font-medium">{grade.courseName}</div>
-                        <div className="text-sm text-muted-foreground">{grade.courseCode}</div>
-                      </TableCell>
-                      <TableCell className="text-right font-bold text-lg text-primary">{grade.grade}</TableCell>
-                    </TableRow>
+                <div className="text-sm text-muted-foreground grid grid-cols-2 gap-4 pb-2">
+                    <span>Mata Pelajaran</span>
+                    <span className="text-right">Nilai</span>
+                </div>
+                <div className="space-y-3">
+                  {mockGrades.slice(0, 5).map((grade, index) => (
+                    <div key={index} className="grid grid-cols-2 gap-4 pt-3 border-t">
+                      <div>
+                        <p className="font-medium">{grade.courseName}</p>
+                        <p className="text-sm text-muted-foreground">{grade.courseCode}</p>
+                      </div>
+                      <p className="text-right font-bold text-lg text-primary">{grade.grade}</p>
+                    </div>
                   ))}
-                </TableBody>
-              </Table>
+                </div>
             </CardContent>
           </Card>
 
