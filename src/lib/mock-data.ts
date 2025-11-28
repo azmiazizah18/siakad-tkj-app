@@ -112,188 +112,133 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Administrasi Sistem Jaringan",
         lecturerName: "Bimuka Jati Andromeda, S.Pd.",
         studentCount: 32,
-        imageUrl: "https://picsum.photos/seed/class-4/600/400",
-        imageHint: "system administration",
+        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
+        imageHint: "data center",
     },
-    {
+     {
         id: "CLASS-005",
         className: "X TKJ 1",
         courseName: "Sistem Komputer",
         lecturerName: "Amo Sisdianto, S.Kom.",
-        studentCount: 36,
-        imageUrl: "https://picsum.photos/seed/class-5/600/400",
+        studentCount: 38,
+        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
         imageHint: "computer hardware",
     },
-    {
-        id: "CLASS-006",
-        className: "X TKJ 2",
-        courseName: "Produk Kreatif dan Kewirausahaan",
-        lecturerName: "Cecep Rifai, S.Kom., M.M.",
-        studentCount: 36,
-        imageUrl: "https://picsum.photos/seed/class-6/600/400",
-        imageHint: "entrepreneurship startup",
-    }
 ];
+
 
 export const mockAssignments: Assignment[] = [
-    { id: 'TUGAS-01', title: 'Tugas 1', dueDate: '2024-08-10', maxPoints: 100 },
-    { id: 'KUIS-01', title: 'Kuis 1', dueDate: '2024-09-01', maxPoints: 100 },
-    { id: 'UTS-01', title: 'Ujian Tengah Semester', dueDate: '2024-09-15', maxPoints: 100 },
-    { id: 'UAS-01', title: 'Ujian Akhir Semester', dueDate: '2024-10-20', maxPoints: 100 },
+    { id: 'A001', title: 'Tugas 1: Algoritma Dasar', dueDate: '2023-09-15', maxPoints: 100 },
+    { id: 'A002', title: 'Tugas 2: Topologi Jaringan', dueDate: '2023-09-20', maxPoints: 100 },
+    { id: 'A003', title: 'UTS', dueDate: '2023-10-05', maxPoints: 100 },
+    { id: 'A004', title: 'UAS', dueDate: '2023-11-25', maxPoints: 100 },
 ];
 
-// Using a nested object structure for easier lookup: { studentId: { assignmentId: score } }
 export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]: number | null } } = {
-    '0095254675': { 'TUGAS-01': 90, 'KUIS-01': 85, 'UTS-01': 88, 'UAS-01': 92 },
-    '0082580080': { 'TUGAS-01': 82, 'KUIS-01': 80, 'UTS-01': 78, 'UAS-01': 85 },
-    '0093544527': { 'TUGAS-01': 95, 'KUIS-01': 90, 'UTS-01': 91, 'UAS-01': 88 },
-    '0081436967': { 'TUGAS-01': 78, 'KUIS-01': 82, 'UTS-01': 80, 'UAS-01': 84 },
-    '0099899531': { 'TUGAS-01': 88, 'KUIS-01': 85, 'UTS-01': 90, 'UAS-01': 86 },
-    '0083327883': { 'TUGAS-01': 92, 'KUIS-01': 88, 'UTS-01': 85, 'UAS-01': 90 },
-    '0088772695': { 'TUGAS-01': 85, 'KUIS-01': 87, 'UTS-01': 82, 'UAS-01': 88 },
-    '0095239991': { 'TUGAS-01': 91, 'KUIS-01': 89, 'UTS-01': 92, 'UAS-01': 90 },
-    '0085198524': { 'TUGAS-01': 83, 'KUIS-01': 85, 'UTS-01': 80, 'UAS-01': 86 },
-    '0098871751': { 'TUGAS-01': 89, 'KUIS-01': 92, 'UTS-01': 88, 'UAS-01': 91 },
-    '0097936620': { 'TUGAS-01': 79, 'KUIS-01': 81, 'UTS-01': 78, 'UAS-01': 82 },
-    '0096473133': { 'TUGAS-01': 94, 'KUIS-01': 90, 'UTS-01': 92, 'UAS-01': 95 },
-    '0097660240': { 'TUGAS-01': 86, 'KUIS-01': 84, 'UTS-01': 88, 'UAS-01': 87 },
-    '0094395875': { 'TUGAS-01': 90, 'KUIS-01': 91, 'UTS-01': 89, 'UAS-01': 92 },
-    '3089800473': { 'TUGAS-01': 81, 'KUIS-01': 79, 'UTS-01': 82, 'UAS-01': 84 },
-    '3086852412': { 'TUGAS-01': 92, 'KUIS-01': 93, 'UTS-01': 90, 'UAS-01': 94 },
-    '3082628646': { 'TUGAS-01': 87, 'KUIS-01': 88, 'UTS-01': 85, 'UAS-01': 89 },
-    '0099809248': { 'TUGAS-01': 93, 'KUIS-01': 91, 'UTS-01': 94, 'UAS-01': 92 },
-    '3087178767': { 'TUGAS-01': 84, 'KUIS-01': 86, 'UTS-01': 82, 'UAS-01': 88 },
-    '0084884102': { 'TUGAS-01': 88, 'KUIS-01': 85, 'UTS-01': 89, 'UAS-01': 87 },
-    '0099443015': { 'TUGAS-01': 91, 'KUIS-01': 90, 'UTS-01': 92, 'UAS-01': 93 },
-    '0083706155': { 'TUGAS-01': 80, 'KUIS-01': 82, 'UTS-01': 79, 'UAS-01': 84 },
-    '0088061746': { 'TUGAS-01': 95, 'KUIS-01': 94, 'UTS-01': 96, 'UAS-01': 95 },
-    '0094853770': { 'TUGAS-01': 87, 'KUIS-01': 89, 'UTS-01': 86, 'UAS-01': 90 },
-    '0096503514': { 'TUGAS-01': 89, 'KUIS-01': 88, 'UTS-01': 90, 'UAS-01': 91 },
-    '0088895897': { 'TUGAS-01': 82, 'KUIS-01': 84, 'UTS-01': 81, 'UAS-01': 85 },
-    '0093818716': { 'TUGAS-01': 90, 'KUIS-01': 92, 'UTS-01': 88, 'UAS-01': 93 },
-    '0094453402': { 'TUGAS-01': 86, 'KUIS-01': 85, 'UTS-01': 87, 'UAS-01': 88 },
-    '0093023417': { 'TUGAS-01': 92, 'KUIS-01': 90, 'UTS-01': 93, 'UAS-01': 91 },
-    '0083492664': { 'TUGAS-01': 88, 'KUIS-01': 89, 'UTS-01': 85, 'UAS-01': 90 },
-    '0088050433': { 'TUGAS-01': 91, 'KUIS-01': 92, 'UTS-01': 90, 'UAS-01': 94 },
-    '0088395428': { 'TUGAS-01': 85, 'KUIS-01': 86, 'UTS-01': 84, 'UAS-01': 88 },
-    '0086023492': { 'TUGAS-01': 90, 'KUIS-01': 88, 'UTS-01': 91, 'UAS-01': 92 },
-    '0095446152': { 'TUGAS-01': 89, 'KUIS-01': 91, 'UTS-01': 88, 'UAS-01': 90 },
-    '0089767559': { 'TUGAS-01': 93, 'KUIS-01': 92, 'UTS-01': 94, 'UAS-01': 95 },
-    '0093412060': { 'TUGAS-01': 87, 'KUIS-01': 85, 'UTS-01': 89, 'UAS-01': 88 }
+  'S001': { 'A001': 85, 'A002': 90, 'A003': 88, 'A004': 92 },
+  'S002': { 'A001': 78, 'A002': 82, 'A003': 80, 'A004': 85 },
 };
 
-export const fallbackCourseData = {
-    title: 'Mata Pelajaran',
+const commonCourseContent = {
     sessions: [
-        { 
-            title: 'Sesi 1', 
+        {
+            title: "Pertemuan 1: Pengenalan",
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
-                { id: 'absensi-1', title: 'Absensi', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
+                { id: `intro-1`, title: "Materi Konsep Dasar", type: "Materi", href: "https://www.google.com", contentType: "iframe", completed: false },
+                { id: `intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+        {
+            title: "Pertemuan 2: Konsep Lanjutan",
+            items: [
+                { id: `adv-1`, title: "Materi Lanjutan", type: "Materi", href: "https://www.google.com", contentType: "iframe", completed: false },
+                { id: `adv-2`, title: "Kuis Singkat", type: "Kuis", href: "https://www.google.com", contentType: "iframe", completed: false },
+                { id: `adv-3`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
 };
 
-export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
-    'dasar-dasar-pemrograman': {
-        title: 'Dasar Dasar Pemrograman',
-        sessions: [
-            { 
-                title: 'Sesi 1: Pengenalan', 
-                items: [
-                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' as const },
-                    { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
-                ]
-            },
-        ]
-    },
-    'jaringan-komputer': {
-        title: 'Jaringan Komputer',
-        sessions: [
-            { 
-                title: 'Sesi 1: Jarkom', 
-                items: [
-                    { id: 'jarkom-materi-1', title: 'Materi Jaringan Dasar', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' as const },
-                    { id: 'jarkom-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
-                ]
-            },
-        ]
-    },
-    'keamanan-jaringan': {
-        title: 'Keamanan Jaringan',
-        sessions: [
-            { 
-                title: 'Sesi 1: Pengenalan Keamanan', 
-                items: [
-                    { id: 'kj-materi-1', title: 'Materi Konsep Dasar Keamanan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/yexx/', contentType: 'iframe' as const },
-                    { id: 'kj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
-                ]
-            },
-        ]
-    },
-    'administrasi-sistem-jaringan': {
-        title: 'Administrasi Sistem Jaringan',
-        sessions: [
-            { 
-                title: 'Sesi 1: Pengenalan ASJ', 
-                items: [
-                    { id: 'asj-materi-1', title: 'Materi Dasar ASJ', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/ngsf/#p=1', contentType: 'iframe' as const },
-                    { id: 'asj-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
-                ]
-            },
-        ]
-    },
-    'sistem-komputer': {
-        title: 'Sistem Komputer',
-        sessions: [
-            { 
-                title: 'Sesi 1: Arsitektur Komputer', 
-                items: [
-                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/zhfq/', contentType: 'iframe' as const },
-                    { id: 'sk-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
-                ]
-            },
-        ]
-    },
+export const fallbackCourseData = {
+    title: "Mata Pelajaran Tidak Ditemukan",
+    sessions: [
+        {
+            title: "Error",
+            items: [
+                { id: "error-1", title: "Konten tidak dapat dimuat.", type: "Error", href: "", contentType: "component", completed: false },
+            ]
+        }
+    ]
 };
-    
-
-    
-
-    
 
 
-
-
-    
-
-    
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-    
-
-
-
-
-
+export const courseDataMap: { [key: string]: typeof commonCourseContent & { title: string } } = {
+  'dasar-dasar-pemrograman': {
+    title: "Dasar Dasar Pemrograman",
+    sessions: [
+        {
+            title: "Pertemuan 1: Pengenalan Algoritma",
+            items: [
+                { id: `ddp-intro-1`, title: "Materi Konsep Dasar Algoritma", type: "Materi", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
+                { id: `ddp-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+        {
+            title: "Pertemuan 2: Tipe Data dan Variabel",
+            items: [
+                { id: `ddp-adv-1`, title: "Materi Tipe Data", type: "Materi", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
+                { id: `ddp-adv-2`, title: "Kuis Singkat Tipe Data", type: "Kuis", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
+                { id: `ddp-adv-3`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+    ]
+  },
+  'jaringan-komputer': {
+    title: "Jaringan Komputer",
+    sessions: [
+        {
+            title: "Pertemuan 1: Pengenalan Jaringan",
+            items: [
+                { id: `jk-intro-1`, title: "Materi Konsep Dasar Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/wffe/", contentType: "iframe", completed: false },
+                { id: `jk-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+    ]
+  },
+  'keamanan-jaringan': {
+    title: "Keamanan Jaringan",
+    sessions: [
+        {
+            title: "Pertemuan 1: Konsep Dasar Keamanan",
+            items: [
+                { id: `kj-intro-1`, title: "Materi Konsep Dasar Keamanan", type: "Materi", href: "https://online.fliphtml5.com/iognb/yexx/", contentType: "iframe", completed: false },
+                { id: `kj-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+    ]
+  },
+  'administrasi-sistem-jaringan': {
+    title: "Administrasi Sistem Jaringan",
+    sessions: [
+        {
+            title: "Pertemuan 1: Pengenalan Sistem Operasi Jaringan",
+            items: [
+                { id: `asj-intro-1`, title: "Materi Pengenalan OS Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/ngsf/#p=1", contentType: "iframe", completed: false },
+                { id: `asj-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+    ]
+  },
+  'sistem-komputer': {
+    title: "Sistem Komputer",
+     sessions: [
+        {
+            title: "Pertemuan 1: Pengenalan Arsitektur Komputer",
+            items: [
+                { id: `sk-intro-1`, title: "Materi Arsitektur Komputer", type: "Materi", href: "https://online.fliphtml5.com/iognb/zhfq/", contentType: "iframe", completed: false },
+                { id: `sk-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+            ]
+        },
+    ]
+  }
+};
