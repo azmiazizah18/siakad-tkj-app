@@ -200,7 +200,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                         name="className"
                         render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Kelas</FormLabel>
+                        <FormLabel>Pilih Kelas</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                             <SelectTrigger disabled={isLoading}>
