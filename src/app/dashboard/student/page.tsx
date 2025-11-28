@@ -9,7 +9,7 @@ import { Calendar, ClipboardCheck, Percent } from "lucide-react";
 export default function StudentDashboardPage() {
   return (
     <div className="container mx-auto p-4 md:p-6">
-      <PageHeader title="Dashboard Siswa" description="Selamat datang, Budi! Berikut adalah ringkasan akademis Anda." />
+      <PageHeader title="Dashboard" description="Selamat Datang di sistem Aplikasi SIAKAD TKJ" />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
