@@ -118,7 +118,7 @@ export default function TermsOfServicePage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="space-y-4 md:col-span-1">
                 <Link href="/">
-                  <Logo />
+                  <Logo className="text-white" />
                 </Link>
                 <p className="text-sm text-gray-400">
                   Dirancang untuk menyederhanakan dan memaksimalkan waktu belajar mengajar.
@@ -158,5 +158,7 @@ export default function TermsOfServicePage() {
     </div>
   );
 }
+
+    
 
     
