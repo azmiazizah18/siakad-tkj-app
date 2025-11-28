@@ -177,28 +177,28 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
     '0093412060': { 'TUGAS-01': 87, 'KUIS-01': 85, 'UTS-01': 89, 'UAS-01': 88 }
 };
 
-export const initialCourseData = {
+export const fallbackCourseData = {
     title: 'Mata Pelajaran',
     sessions: [
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: '', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'LINK', completed: false, href: null, contentType: 'component' },
+                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                { id: 'absensi-1', title: 'Absensi', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
             ]
         },
     ]
 };
 
-export const courseDataMap: { [key: string]: typeof initialCourseData } = {
+export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
     'dasar-dasar-pemrograman': {
         title: 'Dasar Dasar Pemrograman',
         sessions: [
             { 
                 title: 'Sesi 1: Pengenalan', 
                 items: [
-                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1', contentType: 'iframe' },
-                    { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
+                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1', contentType: 'iframe' as const },
+                    { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
         ]
@@ -209,8 +209,8 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
             { 
                 title: 'Sesi 1: Jarkom', 
                 items: [
-                    { id: 'jarkom-materi-1', title: 'Materi Jaringan Dasar', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
-                    { id: 'jarkom-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
+                    { id: 'jarkom-materi-1', title: 'Materi Jaringan Dasar', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' as const },
+                    { id: 'jarkom-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
         ]
@@ -233,6 +233,7 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
 
 
     
+
 
 
 

@@ -14,7 +14,7 @@ import { Separator } from '@/components/ui/separator';
 import { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import React from 'react';
-import { courseDataMap, mockCourses, initialCourseData as fallbackCourseData } from '@/lib/mock-data';
+import { courseDataMap, mockCourses, fallbackCourseData } from '@/lib/mock-data';
 
 
 type CourseItem = typeof fallbackCourseData.sessions[0]['items'][0];
