@@ -247,3 +247,5 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
 export default function SignUpPage() {
     return null;
 }
+
+    
