@@ -138,64 +138,59 @@ export default function LecturerDashboardPage() {
       />
       <div className="container mx-auto p-4 md:p-6">
         <PageHeader title={`Dashboard ${lecturerName}`} description={`Selamat Datang! Kelola mata pelajaran dan siswa Anda.`} />
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Mata Pelajaran (Kelas)</CardTitle>
-               <Button variant="outline" size="sm" onClick={() => handleOpenDialog('create')}>
-                  <PlusCircle className="mr-2 h-4 w-4" />
-                  Buat Kelas
-                </Button>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {activeClasses.length > 0 ? (
-                  activeClasses.map((course) => (
-                    <div key={course.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                       <div className="flex items-center gap-3">
-                        <Image src={course.imageUrl} alt={course.courseName} width={48} height={48} className="rounded-md object-cover h-12 w-12" data-ai-hint={course.imageHint} />
-                        <div>
-                            <h3 className="font-semibold">{course.courseName} <span className="text-sm text-muted-foreground font-normal">({course.className})</span></h3>
-                            <p className="text-sm text-muted-foreground">{allStudents.filter(s => s.class === course.className).length} Siswa</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                              <MoreVertical className="h-5 w-5" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem onSelect={() => showNotImplementedToast('Move')}>
-                              <Move className="mr-2 h-4 w-4"/> Move
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy invite link')}>
-                              <Link2 className="mr-2 h-4 w-4"/> Copy invite link
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => handleOpenDialog('edit', course)}>
-                              <Edit className="mr-2 h-4 w-4"/> Edit
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy')}>
-                              <Copy className="mr-2 h-4 w-4"/> Copy
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem className="text-destructive" onSelect={() => handleArchiveAction(course.id)}>
-                              <ArchiveIcon className="mr-2 h-4 w-4"/> Archive
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-muted-foreground text-sm text-center py-8">Tidak ada kelas aktif. Coba buat kelas baru.</p>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+        
+        <div className="flex flex-row items-center justify-between mt-8 mb-4">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Mata Pelajaran (Kelas)
+          </h2>
+          <Button variant="outline" size="sm" onClick={() => handleOpenDialog('create')}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Buat Kelas
+          </Button>
+        </div>
 
-          <Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {activeClasses.length > 0 ? (
+                activeClasses.map((course, index) => (
+                    <Card key={course.id} className="overflow-visible">
+                        <CardHeader className="p-0 relative">
+                            <div className="h-28 rounded-t-lg bg-purple-600 flex justify-end p-2">
+                                 <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 h-8 w-8">
+                                            <MoreVertical className="h-5 w-5" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem onSelect={() => showNotImplementedToast('Move')}><Move className="mr-2 h-4 w-4"/> Move</DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy invite link')}><Link2 className="mr-2 h-4 w-4"/> Copy invite link</DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => handleOpenDialog('edit', course)}><Edit className="mr-2 h-4 w-4"/> Edit</DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy')}><Copy className="mr-2 h-4 w-4"/> Copy</DropdownMenuItem>
+                                        <DropdownMenuSeparator />
+                                        <DropdownMenuItem className="text-destructive" onSelect={() => handleArchiveAction(course.id)}><ArchiveIcon className="mr-2 h-4 w-4"/> Archive</DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+                            <Avatar className="h-20 w-20 absolute -bottom-10 left-4 border-4 border-card">
+                                <AvatarImage src={`https://i.pravatar.cc/150?u=${course.lecturerName}`} />
+                                <AvatarFallback>{course.lecturerName.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                        </CardHeader>
+                        <CardContent className="pt-14 px-4 pb-4">
+                            <Link href="#" className="hover:underline">
+                                <h3 className="font-bold text-lg">{course.courseName}</h3>
+                            </Link>
+                            <p className="text-sm text-muted-foreground">{course.lecturerName}</p>
+                            <p className="text-xs text-muted-foreground mt-2">{allStudents.filter(s => s.class === course.className).length} Siswa</p>
+                        </CardContent>
+                    </Card>
+                ))
+            ) : (
+                <p className="text-muted-foreground text-sm text-center py-8 col-span-full">Tidak ada kelas aktif. Coba buat kelas baru.</p>
+            )}
+        </div>
+        
+        <Card className="mt-8">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Aktivitas Terkini</CardTitle>
               <Activity className="h-5 w-5 text-muted-foreground" />
@@ -232,7 +227,6 @@ export default function LecturerDashboardPage() {
               </ul>
             </CardContent>
           </Card>
-        </div>
         
         {archivedClasses.length > 0 && (
           <div className="mt-8">
@@ -261,3 +255,5 @@ export default function LecturerDashboardPage() {
     </>
   );
 }
+
+    
