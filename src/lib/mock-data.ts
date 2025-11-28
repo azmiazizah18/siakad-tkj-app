@@ -1,4 +1,5 @@
 
+
 import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade } from './types';
 import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School, Archive } from 'lucide-react';
 
@@ -179,9 +180,22 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
     '0093412060': { 'TUGAS-01': 87, 'KUIS-01': 85, 'UTS-01': 89, 'UAS-01': 88 }
 };
 
+export const initialCourseData = {
+    title: 'Dasar Dasar Pemrograman',
+    sessions: [
+        { 
+            title: 'Sesi 1', 
+            items: [
+                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'absensi-1', title: 'Absensi', type: 'link', completed: false, href: null, contentType: 'component' },
+            ]
+        },
+    ]
+};
     
 
     
 
     
+
 

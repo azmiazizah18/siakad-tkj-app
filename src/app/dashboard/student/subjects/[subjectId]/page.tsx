@@ -14,37 +14,35 @@ import { Separator } from '@/components/ui/separator';
 import { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { initialCourseData as importedCourseData } from '@/lib/mock-data';
 
 
-const initialCourseData = {
-    title: 'Dasar Dasar Pemrograman',
-    sessions: [
-        { 
-            title: 'Sesi 1', 
-            items: [
-                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'link', completed: false, href: null, contentType: 'component' },
-            ]
-        },
-    ]
-};
-
-type CourseItem = typeof initialCourseData.sessions[0]['items'][0];
+type CourseItem = typeof importedCourseData.sessions[0]['items'][0];
 
 export default function SubjectDetailPage() {
     const params = useParams();
     const subjectId = params.subjectId as string;
     
-    const [courseData, setCourseData] = useState(initialCourseData);
+    // Use a state that can be managed by the component
+    const [courseData, setCourseData] = useState(() => {
+        if (typeof window !== 'undefined') {
+            const savedProgress = localStorage.getItem(`course-progress-${subjectId}`);
+            return savedProgress ? JSON.parse(savedProgress) : importedCourseData;
+        }
+        return importedCourseData;
+    });
+
     const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
     const [searchTerm, setSearchTerm] = useState('');
 
 
     useEffect(() => {
-        // Mark the first item as selected on initial load, but not completed
-        setSelectedItem(courseData.sessions[0].items[0]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+        // Save progress to localStorage whenever it changes
+        if (typeof window !== 'undefined') {
+            localStorage.setItem(`course-progress-${subjectId}`, JSON.stringify(courseData));
+        }
+    }, [courseData, subjectId]);
+
 
     const filteredSessions = useMemo(() => {
         if (!searchTerm) {
