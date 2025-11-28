@@ -114,7 +114,7 @@ export default function SubjectDetailPage() {
                 <div className="border-b bg-card">
                     <div className="container mx-auto px-4">
                         <div className="flex items-center justify-between h-16">
-                            <h2 className="text-lg font-semibold">Self Learning Material - Sesi 3</h2>
+                            <h2 className="text-lg font-semibold">Self Learning Material - Sesi 1</h2>
                             <div className="flex items-center gap-2">
                                 <Button variant="ghost" size="icon"><ZoomIn className="h-5 w-5" /></Button>
                                 <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
@@ -134,20 +134,32 @@ export default function SubjectDetailPage() {
                         <CardContent className="p-8 prose max-w-none">
                             <div className="flex justify-between items-start mb-6">
                                 <div>
-                                    <p className="text-sm text-primary font-semibold">Building a Website using AI</p>
-                                    <h2 className="text-3xl font-bold mt-1">Self Learning</h2>
+                                    <p className="text-sm text-primary font-semibold">AI Productivity and AI API Integration for Developers</p>
+                                    <h2 className="text-3xl font-bold mt-1">Sesi 1</h2>
                                 </div>
                                 <span className="font-bold text-lg">HACKTIV8</span>
                             </div>
 
-                            <p>To reinforce the concepts and tools explored in <strong>Session 3: Building a Website using AI</strong>, we recommend reviewing the following official resources. These links will help you better understand how to use Gemini Canvas and v0.dev effectively, craft precise prompts, and generate clean, production-ready UI components. Exploring these tools independently will give you greater confidence in building modern web interfaces with the help of AI.</p>
+                            <h3 className="font-semibold text-xl">Pendahuluan</h3>
+                            <p>Selamat datang di Sesi 1 program pelatihan “AI Productivity and AI API Integration for Developers”. Sesi ini akan memperkenalkan Anda pada konsep kecerdasan buatan (AI) dan bagaimana AI dapat digunakan untuk meningkatkan produktivitas dalam pengembangan perangkat lunak.</p>
                             
-                            <ul className="list-none p-0 space-y-2">
-                                <li><a href="https://v0.dev/chat/travel-agency-website-dTvCQLV1yD1" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">https://v0.dev/chat/travel-agency-website-dTvCQLV1yD1</a></li>
-                                <li><a href="https://www.androidcentral.com/apps-software/ai/google-made-a-web-app-with-gemini-and-canvas-and-you-can-try-it" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">https://www.androidcentral.com/apps-software/ai/google-made-a-web-app-with-gemini-and-canvas-and-you-can-try-it</a></li>
-                                <li><a href="https://www.linkedin.com/pulse/gemini-canvas-transforming-designs-react-code-rz5lf/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">https://www.linkedin.com/pulse/gemini-canvas-transforming-designs-react-code-rz5lf/</a></li>
-                                <li><a href="https://huggingface.co/blog/proflead/gemini-canvas" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">https://huggingface.co/blog/proflead/gemini-canvas</a></li>
+                            <h3 className="font-semibold text-xl mt-4">Tujuan Pembelajaran</h3>
+                            <p>Setelah menyelesaikan sesi ini, Anda diharapkan dapat:</p>
+                            <ul className="list-disc pl-5 space-y-1">
+                                <li>Menjelaskan konsep dasar kecerdasan buatan dan machine learning.</li>
+                                <li>Mengidentifikasi berbagai alat AI yang dapat meningkatkan produktivitas developer.</li>
+                                <li>Memahami dasar-dasar prompt engineering untuk berinteraksi dengan model AI.</li>
+                                <li>Menjelaskan kasus penggunaan integrasi API untuk AI dalam aplikasi.</li>
                             </ul>
+
+                             <h3 className="font-semibold text-xl mt-4">Agenda Sesi</h3>
+                            <ol className="list-decimal pl-5 space-y-1">
+                                <li>Perkenalan AI dan Dampaknya pada Pengembangan Perangkat Lunak</li>
+                                <li>Pengenalan Alat Bantu AI untuk Developer (misalnya, GitHub Copilot, Tabnine)</li>
+                                <li>Dasar-dasar Prompt Engineering</li>
+                                <li>Studi Kasus: Pemanfaatan AI dalam Proyek Nyata</li>
+                                <li>Pengantar Integrasi API dengan Model AI</li>
+                            </ol>
                         </CardContent>
                     </Card>
                 </div>
@@ -160,3 +172,5 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
+
+    
