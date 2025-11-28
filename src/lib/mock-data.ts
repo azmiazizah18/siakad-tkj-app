@@ -252,7 +252,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
             { 
                 title: 'Sesi 1: Arsitektur Komputer', 
                 items: [
-                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: '', contentType: 'iframe' as const },
+                    { id: 'sk-materi-1', title: 'Materi Arsitektur & Organisasi Komputer', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/zhfq/#p=1', contentType: 'iframe' as const },
                     { id: 'sk-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' as const },
                 ]
             },
@@ -276,6 +276,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
