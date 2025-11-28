@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 
 const initialCourseData = {
@@ -21,8 +22,8 @@ const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component' },
-                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'absensi-1', title: 'Absensi', type: 'component', completed: false, href: null, contentType: 'component' },
             ]
         },
     ]
@@ -36,7 +37,6 @@ export default function SubjectDetailPage() {
     
     const [courseData, setCourseData] = useState(initialCourseData);
     const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
-    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         // Mark the first item as selected on initial load, but not completed
@@ -93,11 +93,6 @@ export default function SubjectDetailPage() {
     };
 
     const currentItemIndex = allItems.findIndex(item => item.id === selectedItem.id);
-    
-    const filteredItems = allItems.filter(item => 
-        item.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
 
     return (
         <div className="flex h-full bg-background">
@@ -116,34 +111,27 @@ export default function SubjectDetailPage() {
                         <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
                     </div>
                 </div>
-                <div className="p-4 border-b">
-                    <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input 
-                          placeholder="Search by lesson title" 
-                          className="pl-10"
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                        />
-                    </div>
-                </div>
                 <div className="flex-1 overflow-y-auto">
-                    <ul className="space-y-1 p-4">
+                    <Accordion type="single" collapsible defaultValue="session-0" className="w-full">
                         {courseData.sessions.map((session, sessionIndex) => (
-                           <React.Fragment key={sessionIndex}>
-                             <li className="px-2 py-2 text-sm font-semibold text-muted-foreground">{session.title.toUpperCase()}</li>
-                             {session.items
-                                .filter(item => item.title.toLowerCase().includes(searchTerm.toLowerCase()))
-                                .map((item, itemIndex) => (
-                                <li key={itemIndex} onClick={() => selectAndComplete(item)} className="cursor-pointer">
-                                    <div className={cn("flex items-center gap-3 p-2 rounded-md", selectedItem.id === item.id ? "bg-muted/80 font-semibold" : "hover:bg-muted/50")}>
-                                        <p className="text-sm">{item.title}</p>
-                                    </div>
-                                </li>
-                             ))}
-                           </React.Fragment>
+                            <AccordionItem value={`session-${sessionIndex}`} key={sessionIndex}>
+                                <AccordionTrigger>{session.title}</AccordionTrigger>
+                                <AccordionContent>
+                                    <ul className="space-y-1">
+                                        {session.items.map((item, itemIndex) => (
+                                            <li key={itemIndex} onClick={() => selectAndComplete(item)} className="cursor-pointer">
+                                                <div className={cn("flex items-center gap-3 p-2 rounded-md", selectedItem.id === item.id ? "bg-muted font-semibold" : "hover:bg-muted/50")}>
+                                                    <CheckCircle className={cn("h-5 w-5", item.completed ? "text-green-500" : "text-muted-foreground/30")} />
+                                                    <FileText className="h-5 w-5 text-muted-foreground" />
+                                                    <span className="text-sm">{item.title}</span>
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </AccordionContent>
+                            </AccordionItem>
                         ))}
-                    </ul>
+                    </Accordion>
                 </div>
             </aside>
 
