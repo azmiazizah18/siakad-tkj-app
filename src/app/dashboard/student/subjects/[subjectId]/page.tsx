@@ -22,8 +22,8 @@ const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'component', completed: false, href: null, contentType: 'component' },
+                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe', prerequisite: true },
+                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component', prerequisite: true },
             ]
         },
     ]
@@ -97,40 +97,73 @@ export default function SubjectDetailPage() {
     return (
         <div className="flex h-full bg-background">
             {/* Left Sidebar */}
-            <aside className="w-80 flex-shrink-0 border-r flex flex-col">
+            <aside className="w-96 flex-shrink-0 border-r flex flex-col">
                 <div className="p-4 border-b">
-                    <Button variant="ghost" asChild className="mb-4">
+                    <Button variant="ghost" asChild className="mb-4 text-primary hover:text-primary">
                         <Link href="/dashboard/student/subjects">
                             <ChevronLeft className="mr-2 h-4 w-4" />
                             Kembali ke Mata Pelajaran
                         </Link>
                     </Button>
                     <h1 className="text-xl font-bold">{courseData.title}</h1>
-                    <div className="flex items-center gap-2 mt-2">
-                        <Progress value={overallProgress} className="w-full" />
-                        <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
+                    <div className="mt-2">
+                        <Progress value={overallProgress} />
+                        <span className="text-sm text-muted-foreground mt-1 block">{Math.round(overallProgress)}% complete</span>
                     </div>
                 </div>
+
+                <div className="p-4 border-b">
+                     <div className="relative">
+                        <Input placeholder="Search by lesson title" className="pl-8" />
+                        <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    </div>
+                </div>
+
                 <div className="flex-1 overflow-y-auto">
                     <Accordion type="single" collapsible defaultValue="session-0" className="w-full">
-                        {courseData.sessions.map((session, sessionIndex) => (
-                            <AccordionItem value={`session-${sessionIndex}`} key={sessionIndex}>
-                                <AccordionTrigger>{session.title}</AccordionTrigger>
-                                <AccordionContent>
-                                    <ul className="space-y-1">
-                                        {session.items.map((item, itemIndex) => (
-                                            <li key={itemIndex} onClick={() => selectAndComplete(item)} className="cursor-pointer">
-                                                <div className={cn("flex items-center gap-3 p-2 rounded-md", selectedItem.id === item.id ? "bg-muted font-semibold" : "hover:bg-muted/50")}>
-                                                    <CheckCircle className={cn("h-5 w-5", item.completed ? "text-green-500" : "text-muted-foreground/30")} />
-                                                    <FileText className="h-5 w-5 text-muted-foreground" />
-                                                    <span className="text-sm">{item.title}</span>
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </AccordionContent>
-                            </AccordionItem>
-                        ))}
+                        {courseData.sessions.map((session, sessionIndex) => {
+                             const completedInSession = session.items.filter(i => i.completed).length;
+                             const totalInSession = session.items.length;
+                             const isSessionComplete = completedInSession === totalInSession;
+                            return (
+                                <AccordionItem value={`session-${sessionIndex}`} key={sessionIndex}>
+                                    <AccordionTrigger className="p-4 hover:no-underline">
+                                        <div className="flex items-center gap-3">
+                                            <CheckCircle className={cn("h-6 w-6 transition-colors", isSessionComplete ? "text-primary" : "text-muted-foreground/20")} />
+                                            <span className="font-bold text-base">{session.title}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-sm text-muted-foreground">{completedInSession}/{totalInSession}</span>
+                                            <ChevronDown className="h-5 w-5 shrink-0 transition-transform duration-200" />
+                                        </div>
+                                    </AccordionTrigger>
+                                    <AccordionContent className="pl-6">
+                                        <ul className="relative space-y-1">
+                                             {/* Vertical line */}
+                                            <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-border" />
+                                            {session.items.map((item) => (
+                                                <li key={item.id} onClick={() => selectAndComplete(item)} className="cursor-pointer">
+                                                    <div className={cn("flex items-start gap-3 p-2 rounded-md relative", selectedItem.id === item.id ? "bg-muted font-semibold" : "hover:bg-muted/50")}>
+                                                        <div className="z-10 bg-background">
+                                                            <CheckCircle className={cn("h-6 w-6 transition-colors", item.completed ? "text-primary" : "text-muted-foreground/20")} />
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm leading-tight">{item.title}</p>
+                                                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
+                                                                <FileText className="h-3.5 w-3.5" />
+                                                                <span>PDF</span>
+                                                                {item.prerequisite && <><span>&middot;</span><span>PREREQUISITE</span></>}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </AccordionContent>
+                                </AccordionItem>
+                            )
+                        })}
                     </Accordion>
                 </div>
             </aside>
@@ -188,3 +221,5 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
+
+    
