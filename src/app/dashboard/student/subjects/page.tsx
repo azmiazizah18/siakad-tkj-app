@@ -3,10 +3,10 @@
 
 import { useState, useEffect } from "react";
 import { PageHeader } from "@/components/page-header";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { mockCourses, courseDataMap } from "@/lib/mock-data";
+import { mockCourses, courseDataMap, mockClassrooms } from "@/lib/mock-data";
 import Image from 'next/image';
 import Link from "next/link";
 import type { Course } from "@/lib/types";
@@ -60,6 +60,8 @@ export default function SubjectsPage() {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
             const progressDisplay = Math.round(progressValue);
+            const classroom = mockClassrooms.find(c => c.courseName === course.name);
+            const lecturerName = classroom ? classroom.lecturerName : "N/A";
 
             return (
                 <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
@@ -73,11 +75,12 @@ export default function SubjectsPage() {
                         />
                     </div>
                     <CardHeader className="p-4">
-                        <CardTitle className="h-12 text-base font-bold leading-snug">
+                        <CardTitle className="text-base font-bold leading-snug">
                             <Link href={`/dashboard/student/subjects/${courseIdSlug}`} className="hover:text-primary transition-colors">
                                 {course.name}
                             </Link>
                         </CardTitle>
+                        <CardDescription>{lecturerName}</CardDescription>
                     </CardHeader>
                     <CardContent className="p-4 pt-0 flex-grow">
                         <div className="flex justify-between items-center text-sm mb-1">
