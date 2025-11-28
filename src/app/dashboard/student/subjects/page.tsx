@@ -44,7 +44,7 @@ export default function SubjectsPage() {
             }
         });
         
-        setCourseProgress(progressData);
+        setCourseProgress(courseProgress);
     }, []);
 
     const studentCourses: Course[] = mockCourses;
@@ -52,8 +52,8 @@ export default function SubjectsPage() {
   return (
     <div className="container mx-auto p-4 md:p-6">
       <PageHeader
-        title="My Subjects"
-        description="See more subjects"
+        title="Mata Pelajaran Saya"
+        description="Lihat lebih banyak mata pelajaran"
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studentCourses.length > 0 ? (
