@@ -29,15 +29,6 @@ const registerSchema = z.object({
     .min(6, { message: "Password harus memiliki setidaknya 6 karakter." }),
   role: z.enum(["student", "lecturer", "admin"], { required_error: "Anda harus memilih peran." }),
   className: z.string().optional(),
-}).refine(data => {
-    // Make className required if the role is student
-    if (data.role === 'student') {
-        return !!data.className && data.className.length > 0;
-    }
-    return true;
-}, {
-    message: "Kelas tidak boleh kosong untuk siswa.",
-    path: ["className"], // Specify the path of the error
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -193,35 +184,6 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                       </FormItem>
                   )}
                 />
-
-                {role === 'student' && (
-                    <FormField
-                        control={form.control}
-                        name="className"
-                        render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Pilih Kelas</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                            <SelectTrigger disabled={isLoading}>
-                                <SelectValue placeholder="Pilih kelas Anda" />
-                            </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                            <SelectItem value="X TKJ 1">X TKJ 1</SelectItem>
-                            <SelectItem value="X TKJ 2">X TKJ 2</SelectItem>
-                            <SelectItem value="XI TKJ 1">XI TKJ 1</SelectItem>
-                            <SelectItem value="XI TKJ 2">XI TKJ 2</SelectItem>
-                            <SelectItem value="XII TKJ 1">XII TKJ 1</SelectItem>
-                            <SelectItem value="XII TKJ 2">XII TKJ 2</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                )}
-
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Daftar
