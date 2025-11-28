@@ -51,7 +51,6 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
       email: "",
       password: "",
       role: "student",
-      className: "",
     },
   });
 
@@ -91,9 +90,9 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 <div className="p-3 bg-primary/10 rounded-full w-fit mb-2">
                     <BookOpen className="h-6 w-6 text-primary" />
                 </div>
-                <DialogTitle className="text-2xl">Buat Akun Baru</DialogTitle>
+                <DialogTitle className="text-2xl">Daftar</DialogTitle>
                 <DialogDescription>
-                    silahkan Daftar untuk mengakses SIAKAD TKJ
+                    Buat Akun baru untuk Login SIAKAD TKJ
                 </DialogDescription>
             </DialogHeader>
 
