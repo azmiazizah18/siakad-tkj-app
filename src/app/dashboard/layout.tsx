@@ -12,14 +12,16 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const isSubjectDetailPage = pathname.includes('/dashboard/student/subjects/');
 
   return (
-    <div className="flex min-h-screen w-full font-body">
-      <DashboardSidebar />
+    <div className="flex h-screen w-full font-body overflow-hidden">
+      {!isSubjectDetailPage && <DashboardSidebar />}
       <div className="flex flex-1 flex-col">
-        <DashboardHeader />
-        <main className="flex-1 overflow-y-auto bg-background">
-          <div className="h-full">
+        {!isSubjectDetailPage && <DashboardHeader />}
+        <main className={cn("flex-1 overflow-y-auto bg-background", isSubjectDetailPage && "h-full")}>
+          <div className={cn(!isSubjectDetailPage && "h-full")}>
             {children}
           </div>
         </main>
