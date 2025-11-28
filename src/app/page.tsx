@@ -107,14 +107,6 @@ export default function LandingPage() {
           <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
             Teknik Komputer dan Jaringan
           </h1>
-          <p className="max-w-[700px] text-lg text-gray-200 md:text-xl">
-            Platform Manajemen Sekolah yang dirancang untuk memaksimalkan waktu belajar mengajar.
-          </p>
-          <div className="mt-6">
-            <Button size="lg" onClick={() => setIsRegisterOpen(true)}>
-              Mulai Sekarang
-            </Button>
-          </div>
         </div>
       </header>
       
@@ -222,5 +214,3 @@ function FeatureCard({ icon: Icon, title, description, href }: { icon: React.Ele
       </Link>
     );
 }
-
-    
