@@ -14,10 +14,10 @@ import { Separator } from '@/components/ui/separator';
 import { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import React from 'react';
-import { initialCourseData as importedCourseData, mockCourses } from '@/lib/mock-data';
+import { courseDataMap, mockCourses, initialCourseData as fallbackCourseData } from '@/lib/mock-data';
 
 
-type CourseItem = typeof importedCourseData.sessions[0]['items'][0];
+type CourseItem = typeof fallbackCourseData.sessions[0]['items'][0];
 
 // Helper to get course name from slug
 const getCourseNameFromSlug = (slug: string) => {
@@ -31,7 +31,7 @@ export default function SubjectDetailPage() {
     const subjectId = params.subjectId as string;
     
     // This state will be properly initialized in useEffect
-    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "" });
+    const [courseData, setCourseData] = useState({ ...fallbackCourseData, title: "" });
     const [isLoading, setIsLoading] = useState(true);
 
     const [selectedItem, setSelectedItem] = useState<CourseItem | null>(null);
@@ -40,21 +40,15 @@ export default function SubjectDetailPage() {
 
     useEffect(() => {
         // This code runs only on the client, after the initial render
-        const courseName = getCourseNameFromSlug(subjectId);
         const savedProgress = localStorage.getItem(`course-progress-${subjectId}`);
+        const baseCourseData = courseDataMap[subjectId] || { ...fallbackCourseData, title: getCourseNameFromSlug(subjectId) };
         
         let initialData;
         if (savedProgress) {
             initialData = JSON.parse(savedProgress);
         } else {
             // If no saved data, create a fresh copy with the correct title
-            initialData = { ...importedCourseData, title: courseName };
-        }
-        
-        if(courseName === 'Jaringan Komputer') {
-            initialData.sessions[0].items[0].href = 'https://online.fliphtml5.com/iognb/wffe/';
-        } else {
-            initialData.sessions[0].items[0].href = 'https://online.fliphtml5.com/iognb/wffe/';
+            initialData = baseCourseData;
         }
 
         setCourseData(initialData);

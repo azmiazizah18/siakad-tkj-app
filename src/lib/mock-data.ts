@@ -189,6 +189,33 @@ export const initialCourseData = {
         },
     ]
 };
+
+export const courseDataMap: { [key: string]: typeof initialCourseData } = {
+    'dasar-dasar-pemrograman': {
+        title: 'Dasar Dasar Pemrograman',
+        sessions: [
+            { 
+                title: 'Sesi 1: Pengenalan', 
+                items: [
+                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
+                    { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
+                ]
+            },
+        ]
+    },
+    'jaringan-komputer': {
+        title: 'Jaringan Komputer',
+        sessions: [
+            { 
+                title: 'Sesi 1: Jarkom', 
+                items: [
+                    { id: 'jarkom-materi-1', title: 'Materi Jaringan Dasar', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
+                    { id: 'jarkom-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
+                ]
+            },
+        ]
+    }
+};
     
 
     
@@ -206,4 +233,5 @@ export const initialCourseData = {
 
 
     
+
 

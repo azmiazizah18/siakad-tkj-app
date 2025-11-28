@@ -7,13 +7,14 @@ import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { mockCourses, initialCourseData } from "@/lib/mock-data";
+import { mockCourses, courseDataMap } from "@/lib/mock-data";
 import Image from 'next/image';
 import Link from "next/link";
 import type { Course } from "@/lib/types";
 
 // Helper function to calculate progress from course data
-const calculateProgress = (courseData: typeof initialCourseData): number => {
+const calculateProgress = (courseData: typeof courseDataMap[string]): number => {
+    if (!courseData || !courseData.sessions) return 0;
     const allItems = courseData.sessions.flatMap(s => s.items);
     const completedItemsCount = allItems.filter(item => item.completed).length;
     const totalItemsCount = allItems.length;
@@ -22,7 +23,7 @@ const calculateProgress = (courseData: typeof initialCourseData): number => {
 
 // Represents a map from courseId to its detailed data including progress
 type CourseProgressData = {
-    [courseId: string]: typeof initialCourseData;
+    [courseId: string]: typeof courseDataMap[string];
 };
 
 export default function SubjectsPage() {
@@ -36,9 +37,9 @@ export default function SubjectsPage() {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             if (typeof window !== 'undefined') {
                 const savedProgress = localStorage.getItem(`course-progress-${courseIdSlug}`);
-                progressData[course.id] = savedProgress ? JSON.parse(savedProgress) : { ...initialCourseData, title: course.name };
+                progressData[course.id] = savedProgress ? JSON.parse(savedProgress) : courseDataMap[courseIdSlug];
             } else {
-                 progressData[course.id] = { ...initialCourseData, title: course.name };
+                 progressData[course.id] = courseDataMap[courseIdSlug];
             }
         });
         
