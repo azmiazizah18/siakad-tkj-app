@@ -58,9 +58,7 @@ export function DashboardHeader() {
   };
   
   const isSubjectDetailPage = pathname.includes('/dashboard/student/subjects/');
-  if (isSubjectDetailPage) {
-    return null; // Hide header on subject detail page
-  }
+
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">

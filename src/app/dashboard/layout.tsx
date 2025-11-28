@@ -1,3 +1,6 @@
+
+"use client";
+
 import { DashboardHeader } from "@/components/dashboard/header";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
 import { usePathname } from "next/navigation";

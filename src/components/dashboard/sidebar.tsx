@@ -34,9 +34,7 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   const isSubjectDetailPage = pathname.includes('/dashboard/student/subjects/');
   
-  if (isSubjectDetailPage) {
-    return null; // Hide sidebar on subject detail page
-  }
+
 
   return (
     <aside className="hidden lg:block w-64 flex-shrink-0 border-r bg-card">
