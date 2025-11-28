@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 type PageHeaderProps = {
   title: string;
@@ -16,9 +15,9 @@ export function PageHeader({ title, description, children, className }: PageHead
           {title}
         </h1>
         {description && (
-          <Link href="#" className="mt-2 text-primary hover:underline">
+          <p className="mt-2 text-muted-foreground">
             {description}
-          </Link>
+          </p>
         )}
       </div>
       {children && <div className="flex-shrink-0">{children}</div>}
