@@ -178,12 +178,12 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
 };
 
 export const initialCourseData = {
-    title: 'Dasar Dasar Pemrograman',
+    title: 'Mata Pelajaran',
     sessions: [
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
+                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: '', contentType: 'iframe' },
                 { id: 'absensi-1', title: 'Absensi', type: 'LINK', completed: false, href: null, contentType: 'component' },
             ]
         },
@@ -197,7 +197,7 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
             { 
                 title: 'Sesi 1: Pengenalan', 
                 items: [
-                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
+                    { id: 'ddp-materi-1', title: 'Materi Pengenalan', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
                     { id: 'ddp-absensi-1', title: 'Absensi Sesi 1', type: 'LINK', completed: false, href: null, contentType: 'component' },
                 ]
             },
@@ -233,5 +233,6 @@ export const courseDataMap: { [key: string]: typeof initialCourseData } = {
 
 
     
+
 
 
