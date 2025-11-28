@@ -183,14 +183,6 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
                 { id: `ddp-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
-        {
-            title: "Pertemuan 2: Tipe Data dan Variabel",
-            items: [
-                { id: `ddp-adv-1`, title: "Materi Tipe Data", type: "Materi", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
-                { id: `ddp-adv-2`, title: "Kuis Singkat Tipe Data", type: "Kuis", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
-                { id: `ddp-adv-3`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
-            ]
-        },
     ]
   },
   'jaringan-komputer': {
