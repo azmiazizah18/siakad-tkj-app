@@ -31,7 +31,7 @@ export default function SubjectDetailPage() {
     const subjectId = params.subjectId as string;
     
     // This state will be properly initialized in useEffect
-    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "" });
+    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "Dasar Dasar Pemrograman" });
     const [isLoading, setIsLoading] = useState(true);
 
     const [selectedItem, setSelectedItem] = useState<CourseItem | null>(null);
@@ -197,7 +197,7 @@ export default function SubjectDetailPage() {
                                                             <p className="text-sm leading-tight">{item.title}</p>
                                                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                                                                 <FileText className="h-3.5 w-3.5" />
-                                                                <span>{item.type.toUpperCase()}</span>
+                                                                <span>{item.type}</span>
                                                             </div>
                                                         </div>
                                                     </div>
