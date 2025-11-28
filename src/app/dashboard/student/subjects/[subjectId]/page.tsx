@@ -39,6 +39,14 @@ export default function SubjectDetailPage() {
     // For now, we use mock data.
     const courseName = subjectId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
+    const handleNext = () => {
+        const currentSession = courseData.sessions[0];
+        const currentIndex = currentSession.items.findIndex(item => item.id === selectedItem.id);
+        if (currentIndex < currentSession.items.length - 1) {
+            setSelectedItem(currentSession.items[currentIndex + 1]);
+        }
+    };
+
     return (
         <div className="flex h-full bg-background">
             {/* Left Sidebar */}
@@ -142,7 +150,7 @@ export default function SubjectDetailPage() {
                     <Button variant="outline">
                         TANDAI SEBAGAI INCOMPLETE
                     </Button>
-                    <Button>
+                    <Button onClick={handleNext}>
                         LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                 </div>
