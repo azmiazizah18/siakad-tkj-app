@@ -181,7 +181,7 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
 };
 
 export const initialCourseData = {
-    title: 'Dasar Dasar Pemrograman',
+    title: 'Jaringan Komputer',
     sessions: [
         { 
             title: 'Sesi 1', 
@@ -199,3 +199,6 @@ export const initialCourseData = {
     
 
 
+
+
+    
