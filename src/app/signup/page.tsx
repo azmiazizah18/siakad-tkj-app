@@ -93,7 +93,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 </div>
                 <DialogTitle className="text-2xl">Buat Akun Baru</DialogTitle>
                 <DialogDescription>
-                    Daftar untuk mulai mengelola sekolah Anda.
+                    silahkan Daftar untuk mengakses SIAKAD TKJ
                 </DialogDescription>
             </DialogHeader>
 
