@@ -115,7 +115,6 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Fitur Unggulan Kami</h2>
-                <p className="mt-4 text-lg text-muted-foreground">Dirancang untuk memaksimalkan waktu belajar mengajar.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <FeatureCard 
