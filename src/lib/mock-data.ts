@@ -46,8 +46,8 @@ export const mockLecturers: Lecturer[] = [
 ];
 
 export const mockCourses: Course[] = [
-    { id: 'C001', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
-    { id: 'C002', name: 'Jaringan Komputer', code: 'INF102', credits: 4 },
+    { id: 'C001', name: 'Jaringan Komputer', code: 'INF102', credits: 4 },
+    { id: 'C002', name: 'Dasar Dasar Pemrograman', code: 'INF101', credits: 3 },
     { id: 'C003', name: 'Sistem Komputer', code: 'INF103', credits: 3 },
     { id: 'C004', name: 'Keamanan Jaringan', code: 'INF202', credits: 3 },
     { id: 'C005', name: 'Administrasi Sistem Jaringan', code: 'INF301', credits: 4 },
@@ -186,7 +186,7 @@ export const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'materi-1', title: 'Materi', type: 'PDF', completed: false, href: 'https://online.fliphtml5.com/iognb/wffe/', contentType: 'iframe' },
                 { id: 'absensi-1', title: 'Absensi', type: 'LINK', completed: false, href: null, contentType: 'component' },
             ]
         },
@@ -206,3 +206,6 @@ export const initialCourseData = {
     
 
 
+
+
+    
