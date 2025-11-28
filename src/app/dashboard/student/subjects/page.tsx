@@ -85,10 +85,7 @@ export default function SubjectsPage() {
                         <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </div>
                 </div>
-                <CardFooter className="bg-muted/50 p-2 flex justify-between items-center">
-                    <Button asChild variant="ghost" size="sm">
-                        <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Overview</Link>
-                    </Button>
+                <CardFooter className="bg-muted/50 p-2 flex justify-end items-center">
                      <Button asChild size="sm">
                         <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
                     </Button>
