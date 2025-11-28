@@ -25,7 +25,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../u
 import { Logo } from '../logo';
 import { SidebarNav } from './sidebar';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { users } from '@/lib/users';
 import type { User } from '@/lib/types';
 
@@ -44,6 +44,7 @@ function Skeleton({ className }: { className?: string }) {
 export function DashboardHeader() {
   const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsMounted(true);
@@ -55,6 +56,11 @@ export function DashboardHeader() {
     }
     router.push('/'); // Redirect to homepage after logout
   };
+  
+  const isSubjectDetailPage = pathname.includes('/dashboard/student/subjects/');
+  if (isSubjectDetailPage) {
+    return null; // Hide header on subject detail page
+  }
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">

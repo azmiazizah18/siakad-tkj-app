@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { mockCourses, mockLecturers, mockClassrooms } from "@/lib/mock-data";
+import { mockCourses } from "@/lib/mock-data";
 import Image from 'next/image';
 import Link from "next/link";
 
@@ -30,6 +30,7 @@ export default function SubjectsPage() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {studentCourses.map((course, index) => {
           const progressData = mockProgress.find(p => p.courseId === course.id);
+          const courseId = course.name.toLowerCase().replace(/\s+/g, '-');
           return (
             <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
                 <CardHeader className="p-0 relative h-40">
@@ -59,10 +60,10 @@ export default function SubjectsPage() {
                 <CardFooter className="border-t p-2 bg-muted/50">
                     <div className="flex w-full justify-end items-center gap-2">
                         <Button asChild variant="ghost" size="sm">
-                            <Link href="#">Overview</Link>
+                            <Link href={`/dashboard/student/subjects/${courseId}`}>Overview</Link>
                         </Button>
                          <Button asChild size="sm">
-                            <Link href="#">Lanjut Belajar</Link>
+                            <Link href={`/dashboard/student/subjects/${courseId}`}>Lanjut Belajar</Link>
                         </Button>
                     </div>
                 </CardFooter>

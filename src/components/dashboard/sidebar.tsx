@@ -31,6 +31,13 @@ function getRoleFromSimulation(): User['role'] | 'unknown' {
 
 
 export function DashboardSidebar() {
+  const pathname = usePathname();
+  const isSubjectDetailPage = pathname.includes('/dashboard/student/subjects/');
+  
+  if (isSubjectDetailPage) {
+    return null; // Hide sidebar on subject detail page
+  }
+
   return (
     <aside className="hidden lg:block w-64 flex-shrink-0 border-r bg-card">
       <div className="flex h-full flex-col">
@@ -75,8 +82,9 @@ export function SidebarNav() {
             href={item.href}
             className={cn(
               "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              pathname === item.href
+              pathname.startsWith(item.href) && item.href !== '/dashboard/student'
                 ? "bg-primary/10 text-primary"
+                : pathname === item.href ? "bg-primary/10 text-primary"
                 : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
             )}
           >
