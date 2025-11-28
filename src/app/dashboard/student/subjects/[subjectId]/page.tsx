@@ -23,25 +23,32 @@ export default function SubjectDetailPage() {
     const params = useParams();
     const subjectId = params.subjectId as string;
     
-    // Use a state that can be managed by the component
-    const [courseData, setCourseData] = useState(() => {
-        if (typeof window !== 'undefined') {
-            const savedProgress = localStorage.getItem(`course-progress-${subjectId}`);
-            return savedProgress ? JSON.parse(savedProgress) : importedCourseData;
-        }
-        return importedCourseData;
-    });
+    // Initialize with a base state, then update from localStorage in useEffect
+    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "Jaringan Komputer" });
+    const [isLoading, setIsLoading] = useState(true);
 
     const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
     const [searchTerm, setSearchTerm] = useState('');
 
 
     useEffect(() => {
-        // Save progress to localStorage whenever it changes
-        if (typeof window !== 'undefined') {
+        // This code runs only on the client, after the initial render
+        const savedProgress = localStorage.getItem(`course-progress-${subjectId}`);
+        const initialData = savedProgress ? JSON.parse(savedProgress) : { ...importedCourseData, title: "Jaringan Komputer" };
+        
+        setCourseData(initialData);
+        setSelectedItem(initialData.sessions[0].items[0]);
+        setIsLoading(false);
+
+    }, [subjectId]);
+
+
+    useEffect(() => {
+        // Save progress to localStorage whenever it changes, but only after initial load
+        if (!isLoading) {
             localStorage.setItem(`course-progress-${subjectId}`, JSON.stringify(courseData));
         }
-    }, [courseData, subjectId]);
+    }, [courseData, subjectId, isLoading]);
 
 
     const filteredSessions = useMemo(() => {
@@ -106,6 +113,12 @@ export default function SubjectDetailPage() {
 
     const currentItemIndex = allItems.findIndex(item => item.id === selectedItem.id);
 
+    if (isLoading) {
+        // You can return a loading skeleton here to avoid hydration issues
+        return <div className="flex h-full bg-background"><div className="w-96 flex-shrink-0 border-r flex flex-col"/><div className="flex-1 flex flex-col"/></div>;
+    }
+
+
     return (
         <div className="flex h-full bg-background">
             {/* Left Sidebar */}
@@ -151,7 +164,6 @@ export default function SubjectDetailPage() {
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <span className="text-sm text-muted-foreground">{completedInSession}/{totalInSession}</span>
-                                            <ChevronDown className="h-5 w-5 shrink-0 transition-transform duration-200" />
                                         </div>
                                     </AccordionTrigger>
                                     <AccordionContent className="pl-6">
@@ -236,3 +248,4 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
+
