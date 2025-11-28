@@ -22,8 +22,8 @@ const initialCourseData = {
         { 
             title: 'Sesi 1', 
             items: [
-                { id: 'materi-1', title: 'Materi Sesi 1', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi Sesi 1', type: 'component', completed: false, href: null, contentType: 'component' },
+                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'absensi-1', title: 'Absensi', type: 'component', completed: false, href: null, contentType: 'component' },
             ]
         },
     ]
@@ -112,16 +112,19 @@ export default function SubjectDetailPage() {
                     </div>
                 </div>
 
-                <div className="p-4 border-b">
-                     <div className="relative">
-                        <Input placeholder="Search by lesson title" className="pl-8" />
-                        <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    </div>
-                </div>
-
                 <div className="flex-1 overflow-y-auto">
-                    <Accordion type="single" collapsible defaultValue="session-0" className="w-full">
+                    <Accordion type="single" collapsible defaultValue="search-accordion" className="w-full">
+                         <AccordionItem value="search-accordion">
+                            <AccordionTrigger className="p-4 border-b hover:no-underline text-base">
+                                Search by lesson title
+                            </AccordionTrigger>
+                            <AccordionContent className="p-4 border-b">
+                                <div className="relative">
+                                    <Input placeholder="Search..." className="pl-8" />
+                                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
                         {courseData.sessions.map((session, sessionIndex) => {
                              const completedInSession = session.items.filter(i => i.completed).length;
                              const totalInSession = session.items.length;
@@ -152,7 +155,7 @@ export default function SubjectDetailPage() {
                                                             <p className="text-sm leading-tight">{item.title}</p>
                                                             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                                                                 <FileText className="h-3.5 w-3.5" />
-                                                                <span>PDF</span>
+                                                                <span>{item.type.toUpperCase()}</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -220,5 +223,7 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
+
+    
 
     
