@@ -60,40 +60,38 @@ export default function SubjectsPage() {
           const progressDisplay = Math.round(progressValue);
 
           return (
-            <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                <CardHeader className="p-0 relative h-40">
+            <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
+                <div className="relative h-40">
                     <Image
                       src={`https://picsum.photos/seed/course-${index + 1}/600/400`}
                       alt={`Gambar header untuk ${course.name}`}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      className="object-cover"
                       data-ai-hint="online course learning"
                     />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                       <div className="absolute bottom-0 p-4">
-                        <h3 className="text-xl font-bold text-white truncate">
+                        <h3 className="text-xl font-bold text-white">
                           {course.name}
                         </h3>
                     </div>
-                </CardHeader>
-                <CardContent className="flex-grow p-4 space-y-3">
-                    <div className="space-y-1">
-                        <div className="flex justify-between items-center text-sm text-muted-foreground">
-                            <span>Progress</span>
-                            <span>{progressDisplay}%</span>
+                </div>
+                <div className="p-4 flex-grow flex flex-col">
+                    <div className="flex-grow space-y-2">
+                        <div className="flex justify-between items-center text-sm">
+                            <span className="text-muted-foreground">Progress</span>
+                            <span className="font-medium">{progressDisplay}%</span>
                         </div>
                         <Progress value={progressValue} aria-label={`${course.name} progress`} />
                     </div>
-                </CardContent>
-                <CardFooter className="border-t p-2 bg-muted/50">
-                    <div className="flex w-full justify-end items-center gap-2">
-                        <Button asChild variant="ghost" size="sm">
-                            <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Overview</Link>
-                        </Button>
-                         <Button asChild size="sm">
-                            <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
-                        </Button>
-                    </div>
+                </div>
+                <CardFooter className="bg-muted/50 p-2 flex justify-between items-center">
+                    <Button asChild variant="ghost" size="sm">
+                        <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Overview</Link>
+                    </Button>
+                     <Button asChild size="sm">
+                        <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
+                    </Button>
                 </CardFooter>
             </Card>
           );
