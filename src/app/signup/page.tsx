@@ -184,6 +184,30 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                       </FormItem>
                   )}
                 />
+                {role === 'student' && (
+                  <FormField
+                    control={form.control}
+                    name="className"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Pilih Kelas</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger disabled={isLoading}>
+                              <SelectValue placeholder="Pilih kelas Anda" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="X TKJ">X TKJ</SelectItem>
+                            <SelectItem value="XI TKJ">XI TKJ</SelectItem>
+                            <SelectItem value="XII TKJ">XII TKJ</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Daftar
