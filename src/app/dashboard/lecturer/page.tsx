@@ -204,7 +204,6 @@ export default function LecturerDashboardPage() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarImage src={`https://i.pravatar.cc/40?u=${recentStudents[0]?.email}`} />
                       <AvatarFallback>{recentStudents[0]?.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div>
@@ -214,7 +213,6 @@ export default function LecturerDashboardPage() {
                 </li>
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarImage src={`https://i.pravatar.cc/40?u=${recentStudents[1]?.email}`} />
                       <AvatarFallback>{recentStudents[1]?.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div>

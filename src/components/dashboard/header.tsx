@@ -158,7 +158,6 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full">
                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={`https://i.pravatar.cc/40?u=${currentUser?.email}`} alt="User avatar" data-ai-hint="user avatar" />
                     <AvatarFallback>
                         {userInitial}
                     </AvatarFallback>

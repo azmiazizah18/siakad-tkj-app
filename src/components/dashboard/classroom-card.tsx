@@ -92,7 +92,6 @@ export function ClassroomCard({ classroom, onEdit, onArchive }: ClassroomCardPro
          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
                 <Avatar className="h-8 w-8">
-                    <AvatarImage src={`https://i.pravatar.cc/40?u=${classroom.lecturerName}`} alt={classroom.lecturerName} data-ai-hint="lecturer avatar"/>
                     <AvatarFallback>{classroom.lecturerName.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span className="text-sm font-medium text-foreground">{classroom.lecturerName}</span>

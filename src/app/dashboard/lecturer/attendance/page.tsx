@@ -244,8 +244,7 @@ export default function LecturerAttendancePage() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar className="h-9 w-9">
-                           <AvatarImage src={`https://i.pravatar.cc/40?u=${student.email}`} alt={student.name} data-ai-hint="student avatar" />
-                          <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
+                           <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <div className="font-medium">{student.name}</div>
                       </div>
