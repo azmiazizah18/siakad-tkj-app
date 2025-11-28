@@ -14,27 +14,42 @@ import { Separator } from '@/components/ui/separator';
 import { useState, useEffect, useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import React from 'react';
-import { initialCourseData as importedCourseData } from '@/lib/mock-data';
+import { initialCourseData as importedCourseData, mockCourses } from '@/lib/mock-data';
 
 
 type CourseItem = typeof importedCourseData.sessions[0]['items'][0];
+
+// Helper to get course name from slug
+const getCourseNameFromSlug = (slug: string) => {
+    const course = mockCourses.find(c => c.name.toLowerCase().replace(/\s+/g, '-') === slug);
+    return course ? course.name : "Mata Pelajaran Tidak Ditemukan";
+};
+
 
 export default function SubjectDetailPage() {
     const params = useParams();
     const subjectId = params.subjectId as string;
     
-    // Initialize with a base state, then update from localStorage in useEffect
-    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "Jaringan Komputer" });
+    // This state will be properly initialized in useEffect
+    const [courseData, setCourseData] = useState({ ...importedCourseData, title: "" });
     const [isLoading, setIsLoading] = useState(true);
 
-    const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
+    const [selectedItem, setSelectedItem] = useState<CourseItem | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
 
 
     useEffect(() => {
         // This code runs only on the client, after the initial render
+        const courseName = getCourseNameFromSlug(subjectId);
         const savedProgress = localStorage.getItem(`course-progress-${subjectId}`);
-        const initialData = savedProgress ? JSON.parse(savedProgress) : { ...importedCourseData, title: "Jaringan Komputer" };
+        
+        let initialData;
+        if (savedProgress) {
+            initialData = JSON.parse(savedProgress);
+        } else {
+            // If no saved data, create a fresh copy with the correct title
+            initialData = { ...importedCourseData, title: courseName };
+        }
         
         setCourseData(initialData);
         setSelectedItem(initialData.sessions[0].items[0]);
@@ -90,6 +105,7 @@ export default function SubjectDetailPage() {
     };
 
     const handleNext = () => {
+        if (!selectedItem) return;
         const currentIndex = allItems.findIndex(item => item.id === selectedItem.id);
         if (currentIndex < allItems.length - 1) {
             const nextItem = allItems[currentIndex + 1];
@@ -98,6 +114,7 @@ export default function SubjectDetailPage() {
     };
     
     const handlePrevious = () => {
+        if (!selectedItem) return;
         const currentIndex = allItems.findIndex(item => item.id === selectedItem.id);
         if (currentIndex > 0) {
             const prevItem = allItems[currentIndex - 1];
@@ -111,9 +128,9 @@ export default function SubjectDetailPage() {
         }
     };
 
-    const currentItemIndex = allItems.findIndex(item => item.id === selectedItem.id);
+    const currentItemIndex = selectedItem ? allItems.findIndex(item => item.id === selectedItem.id) : -1;
 
-    if (isLoading) {
+    if (isLoading || !selectedItem) {
         // You can return a loading skeleton here to avoid hydration issues
         return <div className="flex h-full bg-background"><div className="w-96 flex-shrink-0 border-r flex flex-col"/><div className="flex-1 flex flex-col"/></div>;
     }
@@ -248,4 +265,3 @@ export default function SubjectDetailPage() {
         </div>
     );
 }
-
