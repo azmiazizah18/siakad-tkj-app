@@ -74,8 +74,8 @@ export const mockSchedule: ScheduleItem[] = [
 
 export const mockNotifications: Notification[] = [
     { id: 'N001', title: 'Pengingat Tugas', description: 'Tugas Jaringan Komputer akan jatuh tempo besok.', timestamp: '2 hari lalu', read: false },
-    { id: 'N002', title: 'Jadwal Ujian Tengah Semester', description: 'Jadwal UTS telah dipublikasikan. Cek portal Anda.', timestamp: '4 hari lalu', read: false },
-    { id: 'N003', title: 'Buku Perpustakaan', description: 'Anda memiliki 1 buku yang harus dikembalikan besok.', timestamp: '1 minggu lalu', read: true },
+    { id: 'N002', title: 'Jadwal Ujian', description: 'Jadwal UTS telah dipublikasikan. Cek portal Anda.', timestamp: '4 hari lalu', read: false },
+    { id: 'N003', title: 'Pembayaran SPP', description: 'Batas waktu pembayaran SPP bulan ini adalah 3 hari lagi.', timestamp: '1 minggu lalu', read: true },
 ];
 
 export const mockClassrooms: Classroom[] = [
@@ -286,6 +286,9 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
 
+
+
+    
 
 
     
