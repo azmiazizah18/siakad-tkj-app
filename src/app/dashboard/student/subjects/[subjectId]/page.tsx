@@ -19,11 +19,10 @@ const courseData = {
     sessions: [
         { 
             title: 'Sesi 1', 
-            completed: 0, 
-            total: 2,
+            completed: 1, 
+            total: 1,
             items: [
-                { id: 'materi-1', title: 'Materi', type: 'Teks', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
-                { id: 'absensi-1', title: 'Absensi', type: 'Interaktif', completed: false, contentType: 'component' },
+                { id: 'materi-1', title: 'PDF - PREREQUISITE', type: 'PDF', completed: true, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
             ]
         },
     ]
@@ -113,7 +112,7 @@ export default function SubjectDetailPage() {
                                 <Button variant="ghost" size="icon"><Download className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
                                 <Button variant="ghost" size="icon"><ArrowLeft className="h-5 w-5" /></Button>
-                                <span>1 dari 2</span>
+                                <span>1 dari 1</span>
                                 <Button variant="ghost" size="icon"><ArrowRight className="h-5 w-5" /></Button>
                                 <Separator orientation="vertical" className="h-6 mx-2" />
                                 <Button variant="ghost" size="icon"><Expand className="h-5 w-5" /></Button>
@@ -138,9 +137,12 @@ export default function SubjectDetailPage() {
                         </CardContent>
                     </Card>
                 </div>
-                 <div className="p-4 border-t bg-card flex justify-end">
+                 <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
+                    <Button variant="outline">
+                        TANDAI SEBAGAI INCOMPLETE
+                    </Button>
                     <Button>
-                        Pelajaran Selanjutnya <ArrowRight className="ml-2 h-4 w-4" />
+                        LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                 </div>
             </main>
