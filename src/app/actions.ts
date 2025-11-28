@@ -9,6 +9,7 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string(),
   role: z.enum(['student', 'lecturer', 'admin']),
+  className: z.string().optional(),
 });
 
 const registerSchema = z.object({
