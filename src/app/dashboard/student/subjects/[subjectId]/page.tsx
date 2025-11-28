@@ -22,7 +22,7 @@ const courseData = {
             completed: 1, 
             total: 1,
             items: [
-                { id: 'materi-1', title: 'PDF - PREREQUISITE', type: 'PDF', completed: true, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'materi-1', title: 'Materi', type: 'pdf', completed: true, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
             ]
         },
     ]
