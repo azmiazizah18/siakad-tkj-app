@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
+import { useState } from 'react';
 
 const courseData = {
     title: 'Dasar Dasar Pemrograman',
@@ -21,8 +22,8 @@ const courseData = {
             completed: 0, 
             total: 2,
             items: [
-                { title: 'Materi', type: 'Teks', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/#p=1' },
-                { title: 'Absensi', type: 'Interaktif', completed: false },
+                { id: 'materi-1', title: 'Materi', type: 'Teks', completed: false, href: 'https://online.fliphtml5.com/iognb/erwv/', contentType: 'iframe' },
+                { id: 'absensi-1', title: 'Absensi', type: 'Interaktif', completed: false, contentType: 'component' },
             ]
         },
     ]
@@ -31,6 +32,8 @@ const courseData = {
 export default function SubjectDetailPage() {
     const params = useParams();
     const subjectId = params.subjectId as string;
+    const [selectedItem, setSelectedItem] = useState(courseData.sessions[0].items[0]);
+
 
     // In a real app, you would fetch course data based on subjectId
     // For now, we use mock data.
@@ -78,9 +81,9 @@ export default function SubjectDetailPage() {
                                 </AccordionTrigger>
                                 <AccordionContent>
                                     <ul className="space-y-2 pl-7">
-                                        {session.items.map((item, itemIndex) => {
-                                            const content = (
-                                                <div className="flex items-center gap-2 cursor-pointer hover:bg-muted/50 p-2 rounded-md w-full">
+                                        {session.items.map((item, itemIndex) => (
+                                            <li key={itemIndex} onClick={() => setSelectedItem(item)} className="cursor-pointer">
+                                                <div className="flex items-center gap-2 hover:bg-muted/50 p-2 rounded-md w-full">
                                                     <CheckCircle className={`h-4 w-4 flex-shrink-0 ${item.completed ? 'text-green-500' : 'text-muted-foreground'}`} />
                                                     <FileText className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
                                                     <div>
@@ -88,20 +91,8 @@ export default function SubjectDetailPage() {
                                                         <p className="text-xs text-muted-foreground">{item.type}</p>
                                                     </div>
                                                 </div>
-                                            );
-                                            
-                                            if (item.href) {
-                                                return (
-                                                    <li key={itemIndex}>
-                                                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-foreground no-underline">
-                                                            {content}
-                                                        </a>
-                                                    </li>
-                                                );
-                                            }
-
-                                            return <li key={itemIndex}>{content}</li>;
-                                        })}
+                                            </li>
+                                        ))}
                                     </ul>
                                 </AccordionContent>
                             </AccordionItem>
@@ -115,7 +106,7 @@ export default function SubjectDetailPage() {
                 <div className="border-b bg-card">
                     <div className="container mx-auto px-4">
                         <div className="flex items-center justify-between h-16">
-                            <h2 className="text-lg font-semibold">Video: Apa itu Kode?</h2>
+                            <h2 className="text-lg font-semibold">{selectedItem.title}</h2>
                             <div className="flex items-center gap-2">
                                 <Button variant="ghost" size="icon"><ZoomIn className="h-5 w-5" /></Button>
                                 <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
@@ -132,10 +123,18 @@ export default function SubjectDetailPage() {
                 </div>
                 <div className="flex-1 overflow-y-auto p-6 bg-muted/20">
                     <Card>
-                        <CardContent className="p-8 aspect-video">
-                            <div className="w-full h-full bg-black rounded-lg flex items-center justify-center">
-                                <p className="text-white">Placeholder Video</p>
-                            </div>
+                        <CardContent className="p-0 aspect-video overflow-hidden rounded-lg">
+                           {selectedItem.contentType === 'iframe' && selectedItem.href ? (
+                                <iframe src={selectedItem.href} className="w-full h-full border-0" allowFullScreen></iframe>
+                            ) : selectedItem.contentType === 'component' ? (
+                                <div className="w-full h-full bg-background rounded-lg flex items-center justify-center">
+                                    <p className="text-foreground">Komponen Absensi akan ditampilkan di sini.</p>
+                                </div>
+                           ) : (
+                                <div className="w-full h-full bg-black rounded-lg flex items-center justify-center">
+                                    <p className="text-white">Pilih item dari sidebar</p>
+                                </div>
+                           )}
                         </CardContent>
                     </Card>
                 </div>
