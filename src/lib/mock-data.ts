@@ -1,10 +1,10 @@
 
 
 import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade } from './types';
-import { LayoutDashboard, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School, Archive } from 'lucide-react';
+import { PieChart, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School, Archive } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
-  { href: '/dashboard/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/admin', label: 'Dashboard', icon: PieChart },
   { href: '/dashboard/admin/students', label: 'Siswa', icon: Users },
   { href: '/dashboard/admin/lecturers', label: 'Guru', icon: GraduationCap },
   { href: '/dashboard/admin/classes', label: 'Kelas', icon: School },
@@ -13,7 +13,7 @@ export const adminNavItems: NavItem[] = [
 ];
 
 export const studentNavItems: NavItem[] = [
-  { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/student', label: 'Dashboard', icon: PieChart },
   { href: '/dashboard/student/schedule', label: 'Jadwal', icon: Calendar },
   { href: '/dashboard/student/subjects', label: 'Mata Pelajaran', icon: BookOpen },
   { href: '/dashboard/student/grades', label: 'Nilai', icon: ClipboardCheck },
@@ -21,7 +21,7 @@ export const studentNavItems: NavItem[] = [
 ];
 
 export const lecturerNavItems: NavItem[] = [
-  { href: '/dashboard/lecturer', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/lecturer', label: 'Dashboard', icon: PieChart },
   { href: '/dashboard/lecturer/schedule', label: 'Jadwal', icon: Calendar },
   { href: '/dashboard/lecturer/attendance', label: 'Absensi', icon: UserCheck },
   { href: '/dashboard/lecturer/grading', label: 'Penilaian', icon: Award },
@@ -235,6 +235,7 @@ export const courseDataMap: { [key: string]: typeof fallbackCourseData } = {
 
 
     
+
 
 
 
