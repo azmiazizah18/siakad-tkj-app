@@ -16,11 +16,13 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Loader2, BookOpen, Eye, EyeOff } from "lucide-react";
-import { registerUser, signInWithGoogle } from "@/app/actions";
+import { registerUser, handleGoogleSignInSuccess } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { initializeFirebase } from "@/firebase";
 
 const registerSchema = z.object({
   name: z.string().min(3, { message: "Nama harus memiliki setidaknya 3 karakter." }),
@@ -96,17 +98,37 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
     const roleValue = form.getValues('role');
     const classNameValue = form.getValues('className');
     setIsGoogleLoading(true);
+
     try {
-        await signInWithGoogle(roleValue, classNameValue);
-        // Redirect is handled inside the server action
+      // This logic now correctly runs on the client
+      const { auth } = initializeFirebase();
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      // Pass the necessary user info to the server action
+      await handleGoogleSignInSuccess(
+        roleValue,
+        {
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName
+        },
+        classNameValue
+      );
+      // The server action will handle the redirect.
     } catch (error: any) {
-         if (error.message !== 'NEXT_REDIRECT') {
-            toast({
-                variant: "destructive",
-                title: "Login Google Gagal",
-                description: error.message || "Terjadi kesalahan saat mencoba login dengan Google.",
-            });
-         }
+        if (error.message !== 'NEXT_REDIRECT') {
+          let errorMessage = "Terjadi kesalahan saat mencoba login dengan Google.";
+          if (error.code === 'auth/popup-closed-by-user') {
+              errorMessage = 'Proses login dibatalkan oleh pengguna.';
+          }
+          toast({
+              variant: "destructive",
+              title: "Login Google Gagal",
+              description: errorMessage,
+          });
+        }
     } finally {
         setIsGoogleLoading(false);
     }
