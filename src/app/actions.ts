@@ -4,6 +4,10 @@
 import { users } from '@/lib/users';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { GoogleAuthProvider, signInWithPopup, getAuth } from 'firebase/auth';
+import { initializeFirebase } from '@/firebase';
+import { doc, getDoc, setDoc, serverTimestamp, getFirestore } from 'firebase/firestore';
+
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -81,3 +85,64 @@ export async function registerUser(formData: unknown) {
   
   redirect('/login');
 }
+
+export async function signInWithGoogle(role: 'student' | 'lecturer' | 'admin', className?: string) {
+    const { auth, firestore } = initializeFirebase();
+    const provider = new GoogleAuthProvider();
+
+    try {
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+
+        // Check if user exists in the corresponding collection
+        const userRef = doc(firestore, `${role}s`, user.uid);
+        const userDoc = await getDoc(userRef);
+
+        if (!userDoc.exists()) {
+            // New user, create a profile document
+            const newUserProfile: any = {
+                id: user.uid,
+                email: user.email,
+                fullName: user.displayName,
+                createdAt: serverTimestamp(),
+                lastLogin: serverTimestamp(),
+            };
+
+            if (role === 'student') {
+                newUserProfile.dateOfBirth = '2000-01-01'; // Placeholder
+                newUserProfile.enrollmentDate = new Date().toISOString().split('T')[0];
+                newUserProfile.class = className || 'Not Assigned';
+            } else if (role === 'lecturer') {
+                newUserProfile.hireDate = new Date().toISOString().split('T')[0];
+            }
+            
+            await setDoc(userRef, newUserProfile);
+        }
+
+        // Redirect based on role
+        const params = new URLSearchParams({ user: user.email! });
+        let redirectUrl = '/';
+        switch (role) {
+            case 'admin':
+                redirectUrl = `/dashboard/admin?${params.toString()}`;
+                break;
+            case 'lecturer':
+                redirectUrl = `/dashboard/lecturer?${params.toString()}`;
+                break;
+            case 'student':
+                redirectUrl = `/dashboard/student?${params.toString()}`;
+                break;
+        }
+        
+        redirect(redirectUrl);
+
+    } catch (error: any) {
+        console.error("Google Sign-In Error:", error);
+        if (error.code === 'auth/popup-closed-by-user') {
+            return { error: 'Proses login dibatalkan oleh pengguna.' };
+        }
+        return { error: error.message || 'Gagal untuk login dengan Google.' };
+    }
+}
+
+    
