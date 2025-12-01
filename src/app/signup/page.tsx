@@ -259,7 +259,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
               </div>
               <div className="relative flex justify-center text-xs uppercase">
                 <span className="bg-background px-2 text-muted-foreground">
-                  atau
+                  Atau lanjutkan dengan
                 </span>
               </div>
             </div>
@@ -267,7 +267,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
             <div className="px-4 pb-4">
               <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading || isLoading}>
                 {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
-                Lanjutkan dengan Google
+                Daftar dengan Google
               </Button>
             </div>
         </DialogContent>
@@ -279,4 +279,5 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
 export default function SignUpPage() {
     return null;
 }
+    
     
