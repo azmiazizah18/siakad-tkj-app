@@ -120,9 +120,9 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 <div className="p-3 bg-primary/10 rounded-full w-fit mb-2">
                     <BookOpen className="h-6 w-6 text-primary" />
                 </div>
-                <DialogTitle className="text-2xl">Daftar</DialogTitle>
+                <DialogTitle className="text-2xl">Buat Akun baru</DialogTitle>
                 <DialogDescription>
-                    Buat Akun baru untuk Login SIAKAD TKJ
+                    
                 </DialogDescription>
             </DialogHeader>
 
@@ -278,5 +278,4 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
 export default function SignUpPage() {
     return null;
 }
-
     
