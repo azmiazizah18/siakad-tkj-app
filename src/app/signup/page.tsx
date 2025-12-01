@@ -124,7 +124,7 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
             </DialogHeader>
 
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-4 pb-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-4">
                   <FormField
                     control={form.control}
                     name="name"
@@ -240,6 +240,31 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 </Button>
               </form>
             </Form>
+            <div className="px-4">
+                <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-background px-2 text-muted-foreground">
+                        atau
+                        </span>
+                    </div>
+                </div>
+
+                <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
+                    {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                    Lanjutkan dengan Google
+                </Button>
+            </div>
+            <DialogFooter className="text-sm text-muted-foreground pt-4 w-full flex-row justify-center items-center">
+                <p>
+                    Sudah punya akun?{" "}
+                    <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
+                    Masuk di sini
+                    </Button>
+                </p>
+            </DialogFooter>
         </DialogContent>
     </Dialog>
   );
