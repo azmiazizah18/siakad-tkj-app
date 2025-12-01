@@ -16,11 +16,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Loader2, BookOpen, Eye, EyeOff } from "lucide-react";
-import { registerUser, handleGoogleSignInSuccess } from "@/app/actions";
+import { handleGoogleSignInSuccess } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { initializeFirebase } from "@/firebase";
 
@@ -75,7 +74,10 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
     setIsLoading(true);
     try {
         const userData = { ...data };
-        await registerUser(userData);
+        // This is a simulation. In a real app with a real database,
+        // you would call a server action here to create the user.
+        // await registerUser(userData);
+        console.log("Simulating user registration:", userData);
         toast({
           title: "Pendaftaran Berhasil (Simulasi)",
           description: "Akun telah disimulasikan. Silakan login dengan akun demo yang telah disediakan.",
@@ -118,17 +120,19 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
       );
       // The server action will handle the redirect.
     } catch (error: any) {
-        if (error.message !== 'NEXT_REDIRECT') {
-          let errorMessage = "Terjadi kesalahan saat mencoba login dengan Google.";
-          if (error.code === 'auth/popup-closed-by-user') {
-              errorMessage = 'Proses login dibatalkan oleh pengguna.';
-          }
-          toast({
-              variant: "destructive",
-              title: "Login Google Gagal",
-              description: errorMessage,
-          });
+        if (error.message.includes('NEXT_REDIRECT')) {
+            // This is expected, do not show a toast for redirects
+            throw error;
         }
+        let errorMessage = "Terjadi kesalahan saat mencoba login dengan Google.";
+        if (error.code === 'auth/popup-closed-by-user') {
+            errorMessage = 'Proses login dibatalkan oleh pengguna.';
+        }
+        toast({
+            variant: "destructive",
+            title: "Login Google Gagal",
+            description: errorMessage,
+        });
     } finally {
         setIsGoogleLoading(false);
     }
@@ -145,124 +149,117 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 <DialogTitle className="text-2xl">Buat Akun baru</DialogTitle>
             </DialogHeader>
 
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 px-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Nama Lengkap</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Masukkan nama lengkap Anda"
-                            {...field}
-                            disabled={isLoading || isGoogleLoading}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Masukkan email Anda"
-                            {...field}
-                            disabled={isLoading || isGoogleLoading}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Password</FormLabel>
-                        <div className="relative">
-                            <FormControl>
-                            <Input
-                                type={showPassword ? "text" : "password"}
-                                placeholder="Buat password Anda"
-                                {...field}
-                                disabled={isLoading || isGoogleLoading}
-                                className="pr-10"
-                            />
-                            </FormControl>
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword((prev) => !prev)}
-                                className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground"
-                                disabled={isLoading || isGoogleLoading}
-                            >
-                                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                            </button>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="role"
-                    render={({ field }) => (
-                      <FormItem>
-                      <FormLabel>Daftar sebagai</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <div className="px-4 pb-4">
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Nama Lengkap</FormLabel>
                           <FormControl>
-                          <SelectTrigger disabled={isLoading || isGoogleLoading}>
-                              <SelectValue placeholder="Pilih peran Anda" />
-                          </SelectTrigger>
+                            <Input
+                              placeholder="Masukkan nama lengkap Anda"
+                              {...field}
+                              disabled={isLoading || isGoogleLoading}
+                            />
                           </FormControl>
-                          <SelectContent>
-                          <SelectItem value="student">Siswa</SelectItem>
-                          <SelectItem value="lecturer">Guru</SelectItem>
-                          <SelectItem value="admin">Admin</SelectItem>
-                          </SelectContent>
-                      </Select>
-                      <FormMessage />
-                      </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
-                  {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Daftar
-                </Button>
-              </form>
-            </Form>
-            <div className="px-4">
-                <div className="relative my-4">
-                    <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t" />
-                    </div>
-                    <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-background px-2 text-muted-foreground">
-                        atau
-                        </span>
-                    </div>
-                </div>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Masukkan email Anda"
+                              {...field}
+                              disabled={isLoading || isGoogleLoading}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="password"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Password</FormLabel>
+                          <div className="relative">
+                              <FormControl>
+                              <Input
+                                  type={showPassword ? "text" : "password"}
+                                  placeholder="Buat password Anda"
+                                  {...field}
+                                  disabled={isLoading || isGoogleLoading}
+                                  className="pr-10"
+                              />
+                              </FormControl>
+                              <button
+                                  type="button"
+                                  onClick={() => setShowPassword((prev) => !prev)}
+                                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground"
+                                  disabled={isLoading || isGoogleLoading}
+                              >
+                                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                              </button>
+                          </div>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="role"
+                      render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Daftar sebagai</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                            <SelectTrigger disabled={isLoading || isGoogleLoading}>
+                                <SelectValue placeholder="Pilih peran Anda" />
+                            </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                            <SelectItem value="student">Siswa</SelectItem>
+                            <SelectItem value="lecturer">Guru</SelectItem>
+                            <SelectItem value="admin">Admin</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Daftar
+                  </Button>
+                </form>
+              </Form>
+              
+              <div className="relative my-4">
+                  <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-background px-2 text-muted-foreground">
+                      atau
+                      </span>
+                  </div>
+              </div>
 
-                <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
-                    {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
-                    Lanjutkan dengan Google
-                </Button>
+              <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
+                  {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                  Lanjutkan dengan Google
+              </Button>
             </div>
-            <DialogFooter className="text-sm text-muted-foreground pt-4 w-full flex-row justify-center items-center">
-                <p>
-                    Sudah punya akun?{" "}
-                    <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
-                    Masuk di sini
-                    </Button>
-                </p>
-            </DialogFooter>
         </DialogContent>
     </Dialog>
   );
@@ -273,6 +270,8 @@ export default function SignUpPage() {
     return null;
 }
     
+    
+
     
 
     
