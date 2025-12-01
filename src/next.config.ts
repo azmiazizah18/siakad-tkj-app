@@ -1,4 +1,5 @@
 
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -39,7 +40,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     allowedDevOrigins: [
-        'https://6000-firebase-tkj-1758129580228.cluster-ejd22kqny5htuv5dfowoyipt52.cloudworkstations.dev'
+        'https://9000-firebase-siakad-tkjfix-1764311125517.cluster-ejd22kqny5htuv5dfowoyipt52.cloudworkstations.dev'
     ]
   }
 };
