@@ -243,26 +243,8 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 </Button>
               </form>
             </Form>
-
-            <div className="relative px-4 my-4">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">
-                  Atau lanjutkan dengan
-                </span>
-              </div>
-            </div>
-
-            <div className="px-4">
-              <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading || isLoading}>
-                {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
-                Daftar dengan Google
-              </Button>
-            </div>
             
-            <DialogFooter className="text-sm text-muted-foreground pt-4 mt-4 border-t w-full flex-row justify-center items-center">
+            <DialogFooter className="text-sm text-muted-foreground pt-4 w-full flex-row justify-center items-center">
               <p>
                 Sudah punya akun?{" "}
                 <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
@@ -270,6 +252,24 @@ export function RegisterDialog({ isOpen, onOpenChange, onSwitchToLogin }: Regist
                 </Button>
               </p>
             </DialogFooter>
+
+            <div className="relative my-4 px-4">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  atau
+                </span>
+              </div>
+            </div>
+
+            <div className="px-4 pb-4">
+              <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading || isLoading}>
+                {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                Lanjutkan dengan Google
+              </Button>
+            </div>
         </DialogContent>
     </Dialog>
   );
