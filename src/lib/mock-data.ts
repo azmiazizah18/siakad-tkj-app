@@ -9,7 +9,6 @@ export const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin/lecturers', label: 'Guru', icon: GraduationCap },
   { href: '/dashboard/admin/classes', label: 'Kelas', icon: School },
   { href: '/dashboard/admin/schedule', label: 'Jadwal & Kalender', icon: Calendar },
-  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export const studentNavItems: NavItem[] = [
