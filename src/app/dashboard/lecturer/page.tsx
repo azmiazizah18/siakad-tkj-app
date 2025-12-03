@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { PageHeader } from "@/components/page-header";
@@ -41,17 +42,25 @@ export default function LecturerDashboardPage() {
   useEffect(() => {
     const user = getCurrentUser();
     setCurrentUser(user);
-    if (user) {
-      setIsLoading(true);
-      const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
-      setActiveClasses(lecturerClasses);
-      getStudents().then(students => {
+    setIsLoading(true);
+    
+    // Using a single async function to fetch data
+    async function fetchData() {
+      if (user) {
+        const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+        setActiveClasses(lecturerClasses);
+        try {
+          const students = await getStudents();
           setAllStudents(students);
-          setIsLoading(false);
-      });
-    } else {
-        setIsLoading(false);
+        } catch (e) {
+          console.error("Failed to fetch students", e);
+        }
+      }
+      setIsLoading(false);
     }
+    
+    fetchData();
+
   }, []);
 
   const lecturerName = currentUser?.name?.split(',')[0] || "Guru";
@@ -200,20 +209,20 @@ export default function LecturerDashboardPage() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarFallback>{recentStudents[0]?.name.charAt(0)}</AvatarFallback>
+                      <AvatarFallback>{recentStudents[0]?.name.charAt(0) || 'S'}</AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-sm font-medium">Tugas baru dikumpulkan untuk INF101.</p>
-                    <p className="text-xs text-muted-foreground">oleh {recentStudents[0]?.name} - 1 jam lalu</p>
+                    <p className="text-xs text-muted-foreground">oleh {recentStudents[0]?.name || 'Siswa'} - 1 jam lalu</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                    <Avatar className="h-8 w-8 border">
-                      <AvatarFallback>{recentStudents[1]?.name.charAt(0)}</AvatarFallback>
+                      <AvatarFallback>{recentStudents[1]?.name.charAt(0) || 'S'}</AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-sm font-medium">Pertanyaan di forum INF102.</p>
-                    <p className="text-xs text-muted-foreground">oleh {recentStudents[1]?.name} - 3 jam lalu</p>
+                    <p className="text-xs text-muted-foreground">oleh {recentStudents[1]?.name || 'Siswa'} - 3 jam lalu</p>
                   </div>
                 </li>
                  <li className="flex items-start gap-3">

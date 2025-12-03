@@ -21,12 +21,9 @@ export const studentNavItems: NavItem[] = [
 
 export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer', label: 'Dashboard', icon: PieChart },
-  { href: '/dashboard/lecturer/schedule', label: 'Jadwal', icon: Calendar },
-  { href: '/dashboard/lecturer/attendance', label: 'Absensi', icon: UserCheck },
-  { href: '/dashboard/lecturer/grading', label: 'Penilaian', icon: Award },
-  { href: '/dashboard/lecturer/ai-suggestions', label: 'Saran AI', icon: BrainCircuit },
-  { href: '/dashboard/settings', label: 'Settings', icon: Settings },
-  { href: '#', label: 'Archive', icon: Archive },
+  { href: '/dashboard/student/subjects', label: 'Manajemen Mata Pelajaran', icon: BookOpen },
+  { href: '/dashboard/lecturer/grading', label: 'Penugasan & Penilaian', icon: Award },
+  { href: '/dashboard/lecturer/schedule', label: 'Jadwal Mengajar', icon: Calendar },
 ];
 
 // This is now just for initial setup reference or fallback, 
