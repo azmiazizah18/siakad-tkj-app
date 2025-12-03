@@ -3,14 +3,13 @@
 
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockClassrooms } from "@/lib/mock-data";
+import { mockClassrooms, users } from "@/lib/mock-data";
 import { Activity, PlusCircle, MoreVertical, Folder, Edit, Copy, Move, Link2, Archive as ArchiveIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import type { User, Classroom, Student } from "@/lib/types";
-import { users } from "@/lib/users";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { CreateClassDialog } from "@/components/dashboard/create-class-dialog";
@@ -21,8 +20,8 @@ import { getStudents } from "@/lib/firebase/firestore";
 
 function getCurrentUser(): User | null {
   const loggedInUserEmail = typeof window !== 'undefined' ? localStorage.getItem('loggedInUser') : null;
-  const lecturer = users.find(u => u.role === 'lecturer' && u.email === loggedInUserEmail);
-  return lecturer || users.find(u => u.role === 'lecturer') || null;
+  if (!loggedInUserEmail) return users.find(u => u.role === 'lecturer') || null;
+  return users.find(u => u.email === loggedInUserEmail) || null;
 }
 
 export default function LecturerDashboardPage() {
@@ -50,6 +49,8 @@ export default function LecturerDashboardPage() {
             setIsLoading(false);
         });
       }, 500);
+    } else {
+        setIsLoading(false);
     }
   }, []);
 
@@ -255,5 +256,6 @@ export default function LecturerDashboardPage() {
     </>
   );
 }
+    
 
     

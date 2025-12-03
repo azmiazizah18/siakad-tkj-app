@@ -1,6 +1,6 @@
 
 
-import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade } from './types';
+import type { Student, Course, NavItem, Grade, Attendance, ScheduleItem, Notification, Lecturer, Classroom, Assignment, StudentGrade, User } from './types';
 import { PieChart, Users, BookOpen, ClipboardCheck, GraduationCap, BrainCircuit, Calendar, Award, UserCheck, Settings, School, Archive } from 'lucide-react';
 
 export const adminNavItems: NavItem[] = [
@@ -32,6 +32,57 @@ export const lecturerNavItems: NavItem[] = [
 // This is now just for initial setup reference or fallback, 
 // as the main data will be fetched from Firestore.
 export const mockStudents: Student[] = [
+];
+
+export const users: User[] = [
+  {
+    email: 'admin@gmail.com',
+    password: 'password123',
+    role: 'admin',
+    name: 'Admin User',
+  },
+  {
+    email: 'dedisuandisetiawan@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.',
+  },
+  {
+    email: 'ahmadbustomisahrul@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Ahmad Bustomi Sahrul, S.Pd.',
+  },
+  {
+    email: 'ahmadsanusi@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Ahmad Sanusi, S.Kom., M.Sos.',
+  },
+   {
+    email: 'bimukajatiandromeda@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Bimuka Jati Andromeda, S.Pd.',
+  },
+   {
+    email: 'amosisdianto@gmail.com',
+    password: 'password123',
+    role: 'lecturer',
+    name: 'Amo Sisdianto, S.Kom.',
+  },
+  {
+    email: 'student@gmail.com',
+    password: 'password123',
+    role: 'student',
+    name: 'Student User',
+  },
+  {
+    email: 'nurazmidhimasazizah@gmail.com',
+    password: 'password123',
+    role: 'student',
+    name: 'Nurazmi Dhimas Azizah',
+  },
 ];
 
 
@@ -233,3 +284,5 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
     ]
   }
 };
+
+    

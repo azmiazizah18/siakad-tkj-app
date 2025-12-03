@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { mockCourses, courseDataMap, mockClassrooms } from "@/lib/mock-data";
+import { mockCourses, courseDataMap, mockClassrooms, mockLecturers } from "@/lib/mock-data";
 import Link from "next/link";
 import type { Course } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -42,7 +42,7 @@ export default function SubjectsPage() {
             }
         });
         
-        setCourseProgress(progressData);
+        setCourseProgress(courseProgress);
     }, []);
 
     const studentCourses: Course[] = mockCourses;
@@ -59,8 +59,8 @@ export default function SubjectsPage() {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
             const progressDisplay = Math.round(progressValue);
-            const classroom = mockClassrooms.find(c => c.courseName === course.name);
-            const lecturerName = classroom ? classroom.lecturerName : "N/A";
+            const lecturer = mockLecturers.find(l => l.subject === course.name);
+            const lecturerName = lecturer ? lecturer.name : "N/A";
 
             return (
                 <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
@@ -95,3 +95,5 @@ export default function SubjectsPage() {
     </div>
   );
 }
+
+    
