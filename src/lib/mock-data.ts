@@ -194,26 +194,6 @@ export const mockStudentGrades: { [studentId: string]: { [assignmentId: string]:
   'S002': { 'A001': 78, 'A002': 82, 'A003': 80, 'A004': 85 },
 };
 
-const commonCourseContent = {
-    sessions: [
-        {
-            title: "Pertemuan 1: Pengenalan",
-            items: [
-                { id: `intro-1`, title: "Materi Konsep Dasar", type: "Materi", href: "https://www.google.com", contentType: "iframe", completed: false },
-                { id: `intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
-            ]
-        },
-        {
-            title: "Pertemuan 2: Konsep Lanjutan",
-            items: [
-                { id: `adv-1`, title: "Materi Lanjutan", type: "Materi", href: "https://www.google.com", contentType: "iframe", completed: false },
-                { id: `adv-2`, title: "Kuis Singkat", type: "Kuis", href: "https://www.google.com", contentType: "iframe", completed: false },
-                { id: `adv-3`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
-            ]
-        },
-    ]
-};
-
 export const fallbackCourseData = {
     title: "Mata Pelajaran Tidak Ditemukan",
     sessions: [
@@ -226,16 +206,15 @@ export const fallbackCourseData = {
     ]
 };
 
-
-export const courseDataMap: { [key: string]: typeof commonCourseContent & { title: string } } = {
+export const courseDataMap: { [key: string]: { title: string; sessions: { title: string; items: { id: string; title: string; type: string; href: string; contentType: string; completed: boolean; }[] }[] } } = {
   'dasar-dasar-pemrograman': {
     title: "Dasar Dasar Pemrograman",
     sessions: [
         {
             title: "Pertemuan 1: Pengenalan Algoritma",
             items: [
-                { id: `ddp-intro-1`, title: "Materi Konsep Dasar Algoritma", type: "Materi", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
-                { id: `ddp-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+                { id: 'ddp-intro-1', title: "Materi Konsep Dasar Algoritma", type: "Materi", href: "https://online.fliphtml5.com/iognb/erwv/", contentType: "iframe", completed: false },
+                { id: 'ddp-intro-2', title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
@@ -246,8 +225,8 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
         {
             title: "Pertemuan 1: Pengenalan Jaringan",
             items: [
-                { id: `jk-intro-1`, title: "Materi Konsep Dasar Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/wffe/", contentType: "iframe", completed: false },
-                { id: `jk-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+                { id: 'jk-intro-1', title: "Materi Konsep Dasar Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/wffe/", contentType: "iframe", completed: false },
+                { id: 'jk-intro-2', title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
@@ -258,8 +237,8 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
         {
             title: "Pertemuan 1: Konsep Dasar Keamanan",
             items: [
-                { id: `kj-intro-1`, title: "Materi Konsep Dasar Keamanan", type: "Materi", href: "https://online.fliphtml5.com/iognb/yexx/", contentType: "iframe", completed: false },
-                { id: `kj-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+                { id: 'kj-intro-1', title: "Materi Konsep Dasar Keamanan", type: "Materi", href: "https://online.fliphtml5.com/iognb/yexx/", contentType: "iframe", completed: false },
+                { id: 'kj-intro-2', title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
@@ -270,8 +249,8 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
         {
             title: "Pertemuan 1: Pengenalan Sistem Operasi Jaringan",
             items: [
-                { id: `asj-intro-1`, title: "Materi Pengenalan OS Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/ngsf/#p=1", contentType: "iframe", completed: false },
-                { id: `asj-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+                { id: 'asj-intro-1', title: "Materi Pengenalan OS Jaringan", type: "Materi", href: "https://online.fliphtml5.com/iognb/ngsf/#p=1", contentType: "iframe", completed: false },
+                { id: 'asj-intro-2', title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
@@ -282,14 +261,10 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
         {
             title: "Pertemuan 1: Pengenalan Arsitektur Komputer",
             items: [
-                { id: `sk-intro-1`, title: "Materi Arsitektur Komputer", type: "Materi", href: "https://online.fliphtml5.com/iognb/zhfq/", contentType: "iframe", completed: false },
-                { id: `sk-intro-2`, title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
+                { id: 'sk-intro-1', title: "Materi Arsitektur Komputer", type: "Materi", href: "https://online.fliphtml5.com/iognb/zhfq/", contentType: "iframe", completed: false },
+                { id: 'sk-intro-2', title: "Catat Kehadiran Anda", type: "Absensi", href: "", contentType: "component", completed: false },
             ]
         },
     ]
   }
 };
-
-    
-
-    
