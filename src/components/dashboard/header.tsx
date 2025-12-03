@@ -182,13 +182,15 @@ function NotificationBell() {
 
 function UserMenu({ onLogout }: { onLogout: () => void }) {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
+        setIsClient(true);
         setCurrentUser(getUserFromSimulation());
     }, []);
 
-    const accountLabel = currentUser ? currentUser.name : "Loading...";
-    const userInitial = currentUser ? currentUser.name.charAt(0).toUpperCase() : <UserCircle className="h-6 w-6"/>;
+    const accountLabel = isClient && currentUser ? currentUser.name : "Loading...";
+    const userInitial = isClient && currentUser ? currentUser.name.charAt(0).toUpperCase() : <UserCircle className="h-6 w-6"/>;
 
     return (
         <DropdownMenu>
