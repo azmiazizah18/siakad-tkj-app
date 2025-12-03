@@ -20,7 +20,7 @@ export const studentNavItems: NavItem[] = [
 
 export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer', label: 'Dashboard', icon: PieChart },
-  { href: '/dashboard/student/subjects', label: 'Manajemen Mata Pelajaran', icon: BookOpen },
+  { href: '/dashboard/student/subjects', label: 'Mata Pelajaran', icon: BookOpen },
   { href: '/dashboard/lecturer/grading', label: 'Penugasan & Penilaian', icon: Award },
   { href: '/dashboard/lecturer/schedule', label: 'Jadwal Mengajar', icon: Calendar },
 ];
