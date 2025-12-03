@@ -133,7 +133,7 @@ export default function SubjectDetailPage() {
 
     const currentItemIndex = selectedItem ? allItems.findIndex(item => item.id === selectedItem.id) : -1;
 
-    if (isLoading || !selectedItem) {
+    if (isLoading) {
         // You can return a loading skeleton here to avoid hydration issues
         return <div className="flex h-full bg-background"><div className="w-96 flex-shrink-0 border-r flex flex-col"/><div className="flex-1 flex flex-col"/></div>;
     }
@@ -192,7 +192,7 @@ export default function SubjectDetailPage() {
                                             <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-border" />
                                             {session.items.map((item) => (
                                                 <li key={item.id} onClick={() => selectAndComplete(item)} className="cursor-pointer">
-                                                    <div className={cn("flex items-start gap-3 p-2 rounded-md relative", selectedItem.id === item.id ? "bg-muted font-semibold" : "hover:bg-muted/50")}>
+                                                    <div className={cn("flex items-start gap-3 p-2 rounded-md relative", selectedItem?.id === item.id ? "bg-muted font-semibold" : "hover:bg-muted/50")}>
                                                         <div className="z-10 bg-background">
                                                             <CheckCircle className={cn("h-6 w-6 transition-colors", item.completed ? "text-primary" : "text-muted-foreground/20")} />
                                                         </div>
@@ -217,56 +217,66 @@ export default function SubjectDetailPage() {
 
             {/* Main Content */}
             <main className="flex-1 flex flex-col">
-                <div className="border-b bg-card">
-                    <div className="container mx-auto px-4">
-                        <div className="flex items-center justify-between h-16">
-                            <h2 className="text-lg font-semibold">{selectedItem.title}</h2>
-                            <div className="flex items-center gap-2">
-                                <Button variant="ghost" size="icon"><ZoomIn className="h-5 w-5" /></Button>
-                                <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
-                                <Button variant="ghost" size="icon"><Download className="h-5 w-5" /></Button>
-                                <Separator orientation="vertical" className="h-6 mx-2" />
-                                <Button variant="ghost" size="icon" onClick={handlePrevious} disabled={currentItemIndex <= 0}><ArrowLeft className="h-5 w-5" /></Button>
-                                <span>{currentItemIndex + 1} dari {totalItemsCount}</span>
-                                <Button variant="ghost" size="icon" onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}><ArrowRight className="h-5 w-5" /></Button>
-                                <Separator orientation="vertical" className="h-6 mx-2" />
-                                <Button variant="ghost" size="icon"><Expand className="h-5 w-5" /></Button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex-1 overflow-y-auto p-6 bg-muted/20">
-                    <Card>
-                        <CardContent className="p-0 aspect-video overflow-hidden rounded-lg">
-                           {selectedItem.contentType === 'iframe' && selectedItem.href ? (
-                                <iframe src={selectedItem.href} className="w-full h-full border-0" allowFullScreen></iframe>
-                            ) : selectedItem.contentType === 'component' ? (
-                                <div className="w-full h-full bg-background rounded-lg flex items-center justify-center">
-                                    <div className="text-center">
-                                        <h3 className="text-2xl font-bold">Catat Kehadiran Anda</h3>
-                                        <p className="text-muted-foreground mb-4">Klik tombol di bawah untuk mencatat kehadiran Anda di sesi ini.</p>
-                                        <Button size="lg" onClick={() => selectAndComplete(selectedItem)}>Hadir</Button>
+                 {selectedItem && (
+                    <>
+                        <div className="border-b bg-card">
+                            <div className="container mx-auto px-4">
+                                <div className="flex items-center justify-between h-16">
+                                    <h2 className="text-lg font-semibold">{selectedItem.title}</h2>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="ghost" size="icon"><ZoomIn className="h-5 w-5" /></Button>
+                                        <Button variant="ghost" size="icon"><ZoomOut className="h-5 w-5" /></Button>
+                                        <Button variant="ghost" size="icon"><Download className="h-5 w-5" /></Button>
+                                        <Separator orientation="vertical" className="h-6 mx-2" />
+                                        <Button variant="ghost" size="icon" onClick={handlePrevious} disabled={currentItemIndex <= 0}><ArrowLeft className="h-5 w-5" /></Button>
+                                        <span>{currentItemIndex + 1} dari {totalItemsCount}</span>
+                                        <Button variant="ghost" size="icon" onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}><ArrowRight className="h-5 w-5" /></Button>
+                                        <Separator orientation="vertical" className="h-6 mx-2" />
+                                        <Button variant="ghost" size="icon"><Expand className="h-5 w-5" /></Button>
                                     </div>
                                 </div>
-                           ) : (
-                                <div className="w-full h-full bg-black rounded-lg flex items-center justify-center">
-                                    <p className="text-white">Pilih item dari sidebar</p>
-                                </div>
-                           )}
-                        </CardContent>
-                    </Card>
-                </div>
-                 <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
-                    <Button variant="outline" onClick={toggleCurrentItemCompletion} disabled={!selectedItem}>
-                        {selectedItem?.completed ? "TANDAI BELUM SELESAI" : "TANDAI SEBAGAI SELESAI"}
-                    </Button>
-                    <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
-                        LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                </div>
+                            </div>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 bg-muted/20">
+                            <Card>
+                                <CardContent className="p-0 aspect-video overflow-hidden rounded-lg">
+                                   {selectedItem.contentType === 'iframe' && selectedItem.href ? (
+                                        <iframe src={selectedItem.href} className="w-full h-full border-0" allowFullScreen></iframe>
+                                    ) : selectedItem.contentType === 'component' ? (
+                                        <div className="w-full h-full bg-background rounded-lg flex items-center justify-center">
+                                            <div className="text-center">
+                                                <h3 className="text-2xl font-bold">Catat Kehadiran Anda</h3>
+                                                <p className="text-muted-foreground mb-4">Klik tombol di bawah untuk mencatat kehadiran Anda di sesi ini.</p>
+                                                <Button size="lg" onClick={() => selectAndComplete(selectedItem)}>Hadir</Button>
+                                            </div>
+                                        </div>
+                                   ) : (
+                                        <div className="w-full h-full bg-black rounded-lg flex items-center justify-center">
+                                            <p className="text-white">Tipe konten tidak didukung.</p>
+                                        </div>
+                                   )}
+                                </CardContent>
+                            </Card>
+                        </div>
+                         <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
+                            <Button variant="outline" onClick={toggleCurrentItemCompletion}>
+                                {selectedItem.completed ? "TANDAI BELUM SELESAI" : "TANDAI SEBAGAI SELESAI"}
+                            </Button>
+                            <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
+                                LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
+                            </Button>
+                        </div>
+                    </>
+                )}
+
+                {!selectedItem && (
+                    <div className="flex-1 flex items-center justify-center bg-muted/20">
+                        <div className="text-center">
+                            <p className="text-muted-foreground">Pilih item dari sidebar untuk memulai.</p>
+                        </div>
+                    </div>
+                )}
             </main>
         </div>
     );
 }
-
-    
