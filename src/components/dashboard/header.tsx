@@ -189,7 +189,7 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
         setCurrentUser(getUserFromSimulation());
     }, []);
 
-    const accountLabel = isClient && currentUser ? currentUser.name : "Loading...";
+    const accountLabel = isClient && currentUser ? currentUser.name : "My Account";
     const userInitial = isClient && currentUser ? currentUser.name.charAt(0).toUpperCase() : <UserCircle className="h-6 w-6"/>;
 
     return (
