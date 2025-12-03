@@ -3,7 +3,7 @@
 
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockClassrooms, users } from "@/lib/mock-data";
+import { mockClassrooms, users as mockUsers } from "@/lib/mock-data";
 import { Activity, PlusCircle, MoreVertical, Folder, Edit, Copy, Move, Link2, Archive as ArchiveIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
@@ -19,9 +19,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getStudents } from "@/lib/firebase/firestore";
 
 function getCurrentUser(): User | null {
-  const loggedInUserEmail = typeof window !== 'undefined' ? localStorage.getItem('loggedInUser') : null;
-  if (!loggedInUserEmail) return users.find(u => u.role === 'lecturer') || null;
-  return users.find(u => u.email === loggedInUserEmail) || null;
+  if (typeof window === 'undefined') return null;
+  const userEmail = localStorage.getItem('loggedInUser');
+  if (!userEmail) return null;
+  return mockUsers.find(u => u.email === userEmail) || null;
 }
 
 export default function LecturerDashboardPage() {
@@ -41,14 +42,13 @@ export default function LecturerDashboardPage() {
     const user = getCurrentUser();
     setCurrentUser(user);
     if (user) {
-      setTimeout(() => {
-        const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
-        setActiveClasses(lecturerClasses);
-        getStudents().then(students => {
-            setAllStudents(students);
-            setIsLoading(false);
-        });
-      }, 500);
+      setIsLoading(true);
+      const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+      setActiveClasses(lecturerClasses);
+      getStudents().then(students => {
+          setAllStudents(students);
+          setIsLoading(false);
+      });
     } else {
         setIsLoading(false);
     }
@@ -181,13 +181,13 @@ export default function LecturerDashboardPage() {
                             <Link href="#" className="hover:underline">
                                 <h3 className="font-bold text-lg">{course.courseName}</h3>
                             </Link>
-                            <p className="text-sm text-muted-foreground">{course.lecturerName}</p>
+                            <p className="text-sm text-muted-foreground">{course.className}</p>
                             <p className="text-xs text-muted-foreground mt-2">{allStudents.filter(s => s.class === course.className).length} Siswa</p>
                         </CardContent>
                     </Card>
                 ))
             ) : (
-                <p className="text-muted-foreground text-sm text-center py-8 col-span-full">Tidak ada kelas aktif. Coba buat kelas baru.</p>
+                <p className="text-muted-foreground text-sm text-center py-8 col-span-full">Tidak ada kelas aktif untuk guru ini. Coba buat kelas baru.</p>
             )}
         </div>
         
@@ -256,6 +256,8 @@ export default function LecturerDashboardPage() {
     </>
   );
 }
+    
+
     
 
     

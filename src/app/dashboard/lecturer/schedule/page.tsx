@@ -37,12 +37,11 @@ export default function LecturerSchedulePage() {
 
     if(user) {
       const allSchedules = [
-          { time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 1' },
-          { time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 2' },
-          { time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 1' },
-          { time: '10:00 - 11:30', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 2' },
-          { time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 3' },
-          { time: '08:30 - 10:00', courseName: 'Produk Kreatif dan Kewirausahaan', courseCode: 'PKK', location: 'Ruang Teori 1' },
+          { day: 'Senin', time: '07:00 - 08:30', courseName: 'Sistem Komputer', courseCode: 'INF103', location: 'Lab TKJ 3' },
+          { day: 'Selasa', time: '08:30 - 10:00', courseName: 'Dasar Dasar Pemrograman', courseCode: 'INF101', location: 'Lab TKJ 2' },
+          { day: 'Rabu', time: '07:00 - 08:30', courseName: 'Jaringan Komputer', courseCode: 'INF102', location: 'Lab TKJ 1' },
+          { day: 'Kamis', time: '13:00 - 14:30', courseName: 'Keamanan Jaringan', courseCode: 'INF202', location: 'Lab TKJ 2' },
+          { day: 'Jumat', time: '08:30 - 10:00', courseName: 'Administrasi Sistem Jaringan', courseCode: 'INF301', location: 'Lab TKJ 1' },
       ];
       
       const userSchedule = allSchedules.filter(schedule => {
@@ -62,11 +61,11 @@ export default function LecturerSchedulePage() {
     <div className="container mx-auto py-4">
       <PageHeader
         title="Jadwal Mengajar"
-        description="Berikut adalah jadwal mengajar Anda untuk hari ini."
+        description="Berikut adalah jadwal mengajar Anda untuk minggu ini."
       />
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Jadwal Hari Ini</CardTitle>
+          <CardTitle>Jadwal Minggu Ini</CardTitle>
           <Button asChild variant="ghost" size="icon">
             <Link href="/dashboard/lecturer/calendar">
                 <Calendar className="h-5 w-5 text-muted-foreground" />
@@ -79,7 +78,8 @@ export default function LecturerSchedulePage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/4">Waktu</TableHead>
+                  <TableHead>Hari</TableHead>
+                  <TableHead>Waktu</TableHead>
                   <TableHead>Mata Pelajaran</TableHead>
                   <TableHead>Kelas</TableHead>
                   <TableHead className="text-right">Lokasi</TableHead>
@@ -88,6 +88,7 @@ export default function LecturerSchedulePage() {
               <TableBody>
                 {lecturerSchedule.length > 0 ? lecturerSchedule.map((item, index) => (
                   <TableRow key={index}>
+                     <TableCell className="font-medium">{item.day}</TableCell>
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
                         <Clock className="h-4 w-4 text-muted-foreground" />
@@ -110,8 +111,8 @@ export default function LecturerSchedulePage() {
                   </TableRow>
                 )) : (
                   <TableRow>
-                    <TableCell colSpan={4} className="h-24 text-center">
-                      Tidak ada jadwal mengajar untuk hari ini.
+                    <TableCell colSpan={5} className="h-24 text-center">
+                      Tidak ada jadwal mengajar untuk minggu ini.
                     </TableCell>
                   </TableRow>
                 )}
@@ -123,3 +124,6 @@ export default function LecturerSchedulePage() {
     </div>
   );
 }
+
+
+    
