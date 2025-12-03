@@ -20,7 +20,7 @@ export const studentNavItems: NavItem[] = [
 
 export const lecturerNavItems: NavItem[] = [
   { href: '/dashboard/lecturer', label: 'Dashboard', icon: PieChart },
-  { href: '/dashboard/student/subjects', label: 'Mata Pelajaran', icon: BookOpen },
+  { href: '/dashboard/student/subjects', label: 'Manajemen Mata Pelajaran', icon: BookOpen },
   { href: '/dashboard/lecturer/grading', label: 'Penugasan & Penilaian', icon: Award },
   { href: '/dashboard/lecturer/schedule', label: 'Jadwal Mengajar', icon: Calendar },
 ];
@@ -131,8 +131,8 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Dasar Dasar Pemrograman",
         lecturerName: "Dedi Suandi Setiawan, S.Pd., M.Pd.",
         studentCount: 36,
-        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
-        imageHint: "coding classroom",
+        imageUrl: "",
+        imageHint: "",
     },
     {
         id: "CLASS-002",
@@ -140,8 +140,8 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Jaringan Komputer",
         lecturerName: "Ahmad Bustomi Sahrul, S.Pd.",
         studentCount: 34,
-        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
-        imageHint: "network server",
+        imageUrl: "",
+        imageHint: "",
     },
     {
         id: "CLASS-003",
@@ -149,8 +149,8 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Keamanan Jaringan",
         lecturerName: "Ahmad Sanusi, S.Kom., M.Sos.",
         studentCount: 35,
-        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
-        imageHint: "cyber security",
+        imageUrl: "",
+        imageHint: "",
     },
     {
         id: "CLASS-004",
@@ -158,8 +158,8 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Administrasi Sistem Jaringan",
         lecturerName: "Bimuka Jati Andromeda, S.Pd.",
         studentCount: 32,
-        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
-        imageHint: "data center",
+        imageUrl: "",
+        imageHint: "",
     },
      {
         id: "CLASS-005",
@@ -167,9 +167,18 @@ export const mockClassrooms: Classroom[] = [
         courseName: "Sistem Komputer",
         lecturerName: "Amo Sisdianto, S.Kom.",
         studentCount: 38,
-        imageUrl: "https://images.unsplash.com/photo-1580894732444-8ec16b5a5135?q=80&w=2940&auto=format&fit=crop",
-        imageHint: "computer hardware",
+        imageUrl: "",
+        imageHint: "",
     },
+        {
+          id: "CLASS-006",
+          className: "X TKJ 2",
+          courseName: "Produk Kreatif dan Kewirausahaan",
+          lecturerName: "Guru PKK",
+          studentCount: 35,
+          imageUrl: "",
+          imageHint: "",
+        }
 ];
 
 
@@ -280,5 +289,7 @@ export const courseDataMap: { [key: string]: typeof commonCourseContent & { titl
     ]
   }
 };
+
+    
 
     
