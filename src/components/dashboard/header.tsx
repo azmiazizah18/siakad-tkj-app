@@ -184,7 +184,6 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
 
     useEffect(() => {
-        // This effect runs on the client after mount, ensuring localStorage is available.
         setCurrentUser(getUserFromSimulation());
     }, []);
 
