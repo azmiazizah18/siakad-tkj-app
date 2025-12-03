@@ -46,23 +46,23 @@ export default function SubjectsPage() {
         setIsLoading(false); // Stop loading initially
 
         if (!user) {
-            return; // Exit if no user
+            setUserCourses(mockCourses); // Default to all courses if no user
+        } else {
+            // Determine courses based on role
+            let relevantCourses: Course[];
+            if (user.role === 'lecturer') {
+                const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+                const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
+                relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
+            } else { // 'student' or other roles default to all courses
+                relevantCourses = mockCourses;
+            }
+            setUserCourses(relevantCourses);
         }
 
-        // Determine courses based on role
-        let relevantCourses: Course[];
-        if (user.role === 'lecturer') {
-            const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
-            const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
-            relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
-        } else { // 'student' or other roles default to all courses
-            relevantCourses = mockCourses;
-        }
-        setUserCourses(relevantCourses);
-
-        // Calculate progress for the relevant courses
+        // Always calculate progress for all mock courses for simplicity on client
         const progressData: CourseProgressData = {};
-        relevantCourses.forEach(course => {
+        mockCourses.forEach(course => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             if (typeof window !== 'undefined') {
                 const savedProgress = localStorage.getItem(`course-progress-${courseIdSlug}`);
@@ -97,18 +97,20 @@ export default function SubjectsPage() {
     }
 
     if (!currentUser) {
+         // This case handles when the user is not logged in, but we still want to show content for students by default
         return (
-            <div className="container mx-auto p-4 md:p-6">
-                <PageHeader title="Akses Ditolak" description="Anda harus login untuk melihat halaman ini." />
-                <Button asChild>
-                    <Link href="/">Kembali ke Beranda</Link>
-                </Button>
+             <div className="container mx-auto p-4 md:p-6">
+                <PageHeader
+                    title="Mata Pelajaran"
+                    description="Semangat Belajar!"
+                />
+                <CourseList courses={mockCourses} courseProgress={courseProgress} role="student" />
             </div>
         );
     }
     
-    const pageTitle = currentUser?.role === 'lecturer' ? "Manajemen Mata Pelajaran" : "Mata Pelajaran";
-    const pageDescription = currentUser?.role === 'lecturer' ? "Kelola kelas dan materi yang Anda ajar." : "Semangat Belajar!";
+    const pageTitle = currentUser.role === 'lecturer' ? "Manajemen Mata Pelajaran" : "Mata Pelajaran";
+    const pageDescription = currentUser.role === 'lecturer' ? "Kelola kelas dan materi yang Anda ajar." : "Semangat Belajar!";
 
   return (
     <div className="container mx-auto p-4 md:p-6">
@@ -116,9 +118,30 @@ export default function SubjectsPage() {
         title={pageTitle}
         description={pageDescription}
       />
+      <CourseList courses={userCourses} courseProgress={courseProgress} role={currentUser.role} />
+    </div>
+  );
+}
+
+
+interface CourseListProps {
+    courses: Course[];
+    courseProgress: CourseProgressData;
+    role: 'student' | 'lecturer' | 'admin';
+}
+
+function CourseList({ courses, courseProgress, role }: CourseListProps) {
+    if (courses.length === 0) {
+        return (
+            <div className="col-span-full text-center py-12 text-muted-foreground">
+                <p>Tidak ada mata pelajaran yang ditugaskan untuk Anda saat ini.</p>
+            </div>
+        );
+    }
+
+    return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {userCourses.length > 0 ? (
-            userCourses.map((course) => {
+        {courses.map((course) => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
             const progressDisplay = Math.round(progressValue);
@@ -144,19 +167,15 @@ export default function SubjectsPage() {
                     <CardFooter className="bg-muted/50 p-4 flex justify-end items-center">
                         <Button asChild>
                             <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>
-                                {currentUser?.role === 'lecturer' ? 'Kelola Materi' : 'Lanjut Belajar'}
+                                {role === 'lecturer' ? 'Kelola Materi' : 'Lanjut Belajar'}
                             </Link>
                         </Button>
                     </CardFooter>
                 </Card>
             );
             })
-        ) : (
-            <div className="col-span-full text-center py-12 text-muted-foreground">
-                <p>Tidak ada mata pelajaran yang ditugaskan untuk Anda saat ini.</p>
-            </div>
-        )}
+        }
       </div>
-    </div>
-  );
+    );
 }
+
