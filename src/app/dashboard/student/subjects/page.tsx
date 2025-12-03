@@ -45,6 +45,8 @@ export default function SubjectsPage() {
         setCurrentUser(user);
 
         if (!user) {
+            // If no user, default to showing all courses (for student view)
+            setUserCourses(mockCourses);
             setIsLoading(false);
             return;
         }
@@ -58,7 +60,7 @@ export default function SubjectsPage() {
             // Filter the main course list to only include those courses
             relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
         } else {
-            // For students or other roles, show all available courses
+            // For students or any other role, show all available courses
             relevantCourses = mockCourses;
         }
         setUserCourses(relevantCourses);
