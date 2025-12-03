@@ -1,13 +1,14 @@
 
 "use client";
 
-import Image from "next/image";
 import type { Classroom } from "@/lib/types";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
+  CardDescription
 } from "@/components/ui/card";
 import {
   DropdownMenu,
@@ -19,7 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { MoreVertical, Users, Folder, TrendingUp, Edit, Copy, Move, Link2, Archive } from "lucide-react";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 
@@ -27,7 +28,6 @@ interface ClassroomCardProps {
   classroom: Classroom;
   onEdit?: () => void;
   onArchive?: () => void;
-  // Add other handlers as needed
 }
 
 export function ClassroomCard({ classroom, onEdit, onArchive }: ClassroomCardProps) {
@@ -37,58 +37,45 @@ export function ClassroomCard({ classroom, onEdit, onArchive }: ClassroomCardPro
     toast({ title: "Fitur Dalam Pengembangan", description: `Fungsionalitas "${feature}" akan segera hadir.` });
   };
   
-  // Use passed handlers if they exist, otherwise use the toast.
   const handleEdit = onEdit ?? (() => showNotImplementedToast('Edit'));
   const handleArchive = onArchive ?? (() => showNotImplementedToast('Archive'));
 
   return (
-    <Card className="flex flex-col overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-      <CardHeader className="p-0 relative h-32">
-        <Image
-          src={classroom.imageUrl}
-          alt={`Gambar header untuk kelas ${classroom.className}`}
-          fill
-          style={{ objectFit: 'cover' }}
-          data-ai-hint={classroom.imageHint}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute bottom-0 p-4">
+    <Card className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+      <CardHeader className="flex flex-row items-start justify-between p-4">
+        <div>
           <Link href="#" className="hover:underline">
-            <h3 className="text-xl font-bold text-white truncate">
-              {classroom.className}
-            </h3>
-            <p className="text-sm text-gray-200">{classroom.courseName}</p>
+            <CardTitle className="text-lg font-bold">{classroom.className}</CardTitle>
           </Link>
+          <CardDescription className="text-sm">{classroom.courseName}</CardDescription>
         </div>
-         <div className="absolute top-2 right-2">
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="text-white hover:bg-black/20 hover:text-white h-8 w-8">
-                        <MoreVertical className="h-5 w-5" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuItem onSelect={() => showNotImplementedToast('Move')}>
-                      <Move className="mr-2 h-4 w-4"/> Move
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy invite link')}>
-                      <Link2 className="mr-2 h-4 w-4"/> Copy invite link
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onSelect={handleEdit}>
-                      <Edit className="mr-2 h-4 w-4"/> Edit
-                    </DropdownMenuItem>
-                     <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy')}>
-                      <Copy className="mr-2 h-4 w-4"/> Copy
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem className="text-destructive" onSelect={handleArchive}>
-                      <Archive className="mr-2 h-4 w-4"/> Archive
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-muted h-8 w-8 -mt-2 -mr-2">
+                    <MoreVertical className="h-5 w-5" />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => showNotImplementedToast('Move')}>
+                  <Move className="mr-2 h-4 w-4"/> Move
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy invite link')}>
+                  <Link2 className="mr-2 h-4 w-4"/> Copy invite link
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={handleEdit}>
+                  <Edit className="mr-2 h-4 w-4"/> Edit
+                </DropdownMenuItem>
+                 <DropdownMenuItem onSelect={() => showNotImplementedToast('Copy')}>
+                  <Copy className="mr-2 h-4 w-4"/> Copy
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-destructive" onSelect={handleArchive}>
+                  <Archive className="mr-2 h-4 w-4"/> Archive
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
       </CardHeader>
-      <CardContent className="flex-grow p-4">
+      <CardContent className="flex-grow p-4 pt-0">
          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
                 <Avatar className="h-8 w-8">
