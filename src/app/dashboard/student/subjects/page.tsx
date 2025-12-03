@@ -8,8 +8,9 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { mockCourses, courseDataMap, mockClassrooms, mockLecturers } from "@/lib/mock-data";
 import Link from "next/link";
-import type { Course } from "@/lib/types";
+import type { Course, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { users } from "@/lib/users";
 
 // Helper function to calculate progress from course data
 const calculateProgress = (courseData: typeof courseDataMap[string]): number => {
@@ -25,14 +26,35 @@ type CourseProgressData = {
     [courseId: string]: typeof courseDataMap[string];
 };
 
+function getCurrentUser(): User | null {
+  if (typeof window === 'undefined') return null;
+  const userEmail = localStorage.getItem('loggedInUser');
+  if (!userEmail) return null;
+  return users.find(u => u.email === userEmail) || null;
+}
+
 export default function SubjectsPage() {
+    const [currentUser, setCurrentUser] = useState<User | null>(null);
+    const [userCourses, setUserCourses] = useState<Course[]>([]);
     const [courseProgress, setCourseProgress] = useState<CourseProgressData>({});
 
     useEffect(() => {
-        const studentCourses = mockCourses;
+        const user = getCurrentUser();
+        setCurrentUser(user);
+
+        let relevantCourses: Course[];
+        if (user?.role === 'lecturer') {
+            const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+            const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
+            relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
+        } else {
+            // Default to all courses for students or other roles
+            relevantCourses = mockCourses;
+        }
+        setUserCourses(relevantCourses);
+
         const progressData: CourseProgressData = {};
-        
-        studentCourses.forEach(course => {
+        relevantCourses.forEach(course => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             if (typeof window !== 'undefined') {
                 const savedProgress = localStorage.getItem(`course-progress-${courseIdSlug}`);
@@ -42,24 +64,28 @@ export default function SubjectsPage() {
             }
         });
         
-        setCourseProgress(courseProgress);
+        setCourseProgress(progressData);
     }, []);
 
-    const studentCourses: Course[] = mockCourses;
+    const pageTitle = currentUser?.role === 'lecturer' ? "Manajemen Mata Pelajaran" : "Mata Pelajaran";
+    const pageDescription = currentUser?.role === 'lecturer' ? "Kelola kelas dan materi yang Anda ajar." : "Semangat Belajar!";
 
   return (
     <div className="container mx-auto p-4 md:p-6">
       <PageHeader
-        title="Mata Pelajaran"
-        description="Semangat Belajar!"
+        title={pageTitle}
+        description={pageDescription}
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {studentCourses.length > 0 ? (
-            studentCourses.map((course) => {
+        {userCourses.length > 0 ? (
+            userCourses.map((course) => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
             const progressDisplay = Math.round(progressValue);
-            const lecturer = mockLecturers.find(l => l.subject === course.name);
+            const lecturer = mockLecturers.find(l => {
+                const classroom = mockClassrooms.find(c => c.courseName === course.name);
+                return classroom?.lecturerName === l.name;
+            });
             const lecturerName = lecturer ? lecturer.name : "N/A";
 
             return (
@@ -80,7 +106,9 @@ export default function SubjectsPage() {
                     </CardContent>
                     <CardFooter className="bg-muted/50 p-4 flex justify-end items-center">
                         <Button asChild>
-                            <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>Lanjut Belajar</Link>
+                            <Link href={`/dashboard/student/subjects/${courseIdSlug}`}>
+                                {currentUser?.role === 'lecturer' ? 'Kelola Materi' : 'Lanjut Belajar'}
+                            </Link>
                         </Button>
                     </CardFooter>
                 </Card>
@@ -88,12 +116,10 @@ export default function SubjectsPage() {
             })
         ) : (
             <div className="col-span-full text-center py-12 text-muted-foreground">
-                <p>Tidak ada mata pelajaran yang tersedia saat ini.</p>
+                <p>Tidak ada mata pelajaran yang ditugaskan untuk Anda saat ini.</p>
             </div>
         )}
       </div>
     </div>
   );
 }
-
-    
