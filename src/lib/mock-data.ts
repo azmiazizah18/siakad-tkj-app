@@ -36,11 +36,11 @@ export const mockStudents: Student[] = [
 
 
 export const mockLecturers: Lecturer[] = [
-    { id: 'L001', name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.', email: 'dedi.s@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
-    { id: 'L002', name: 'Ahmad Bustomi Sahrul, S.Pd.', email: 'ahmad.b@gmail.com', subject: 'Jaringan Komputer', hireDate: '2018-05-22', status: 'Active' },
-    { id: 'L003', name: 'Ahmad Sanusi, S.Kom., M.Sos.', email: 'ahmad.s@gmail.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
-    { id: 'L004', name: 'Bimuka Jati Andromeda, S.Pd.', email: 'bimuka.j@gmail.com', subject: 'Administrasi Sistem Jaringan', hireDate: '2019-11-15', status: 'Active' },
-    { id: 'L005', name: 'Amo Sisdianto, S.Kom.', email: 'amo.s@gmail.com', subject: 'Sistem Komputer', hireDate: '2022-02-20', status: 'Active' },
+    { id: 'L001', name: 'Dedi Suandi Setiawan, S.Pd., M.Pd.', email: 'dedisuandisetiawan@gmail.com', subject: 'Dasar Dasar Pemrograman', hireDate: '2020-01-10', status: 'Active' },
+    { id: 'L002', name: 'Ahmad Bustomi Sahrul, S.Pd.', email: 'ahmadbustomisahrul@gmail.com', subject: 'Jaringan Komputer', hireDate: '2018-05-22', status: 'Active' },
+    { id: 'L003', name: 'Ahmad Sanusi, S.Kom., M.Sos.', email: 'ahmadsanusi@gmail.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
+    { id: 'L004', name: 'Bimuka Jati Andromeda, S.Pd.', email: 'bimukajatiandromeda@gmail.com', subject: 'Administrasi Sistem Jaringan', hireDate: '2019-11-15', status: 'Active' },
+    { id: 'L005', name: 'Amo Sisdianto, S.Kom.', email: 'amosisdianto@gmail.com', subject: 'Sistem Komputer', hireDate: '2022-02-20', status: 'Active' },
 ];
 
 export const mockCourses: Course[] = [
