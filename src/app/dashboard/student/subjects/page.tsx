@@ -51,20 +51,25 @@ export default function SubjectsPage() {
 
         let relevantCourses: Course[];
         if (user.role === 'lecturer') {
+            // If the user is a lecturer, find the classes they teach
             const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
+            // Get the names of the courses they teach
             const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
+            // Filter the main course list to only include those courses
             relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
         } else {
-            // Default to all courses for students or other roles
+            // For students or other roles, show all available courses
             relevantCourses = mockCourses;
         }
         setUserCourses(relevantCourses);
 
+        // Load progress data from localStorage for the relevant courses
         const progressData: CourseProgressData = {};
         relevantCourses.forEach(course => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             if (typeof window !== 'undefined') {
                 const savedProgress = localStorage.getItem(`course-progress-${courseIdSlug}`);
+                // Use saved data if it exists, otherwise fall back to the default map
                 progressData[course.id] = savedProgress ? JSON.parse(savedProgress) : courseDataMap[courseIdSlug];
             } else {
                  progressData[course.id] = courseDataMap[courseIdSlug];
