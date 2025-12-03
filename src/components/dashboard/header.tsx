@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -185,10 +184,11 @@ function UserMenu({ onLogout }: { onLogout: () => void }) {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
 
     useEffect(() => {
+        // This effect runs on the client after mount, ensuring localStorage is available.
         setCurrentUser(getUserFromSimulation());
     }, []);
 
-    const accountLabel = currentUser ? currentUser.name : "My Account";
+    const accountLabel = currentUser ? currentUser.name : "Loading...";
     const userInitial = currentUser ? currentUser.name.charAt(0).toUpperCase() : <UserCircle className="h-6 w-6"/>;
 
     return (

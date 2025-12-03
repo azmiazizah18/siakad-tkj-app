@@ -6,11 +6,12 @@ import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { mockCourses, courseDataMap, mockClassrooms, mockLecturers } from "@/lib/mock-data";
+import { mockCourses, courseDataMap, mockClassrooms } from "@/lib/mock-data";
 import Link from "next/link";
 import type { Course, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { users } from "@/lib/users";
+import { Skeleton } from "@/components/ui/skeleton";
 
 // Helper function to calculate progress from course data
 const calculateProgress = (courseData: typeof courseDataMap[string]): number => {
@@ -37,13 +38,19 @@ export default function SubjectsPage() {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
     const [userCourses, setUserCourses] = useState<Course[]>([]);
     const [courseProgress, setCourseProgress] = useState<CourseProgressData>({});
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const user = getCurrentUser();
         setCurrentUser(user);
 
+        if (!user) {
+            setIsLoading(false);
+            return;
+        }
+
         let relevantCourses: Course[];
-        if (user?.role === 'lecturer') {
+        if (user.role === 'lecturer') {
             const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
             const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
             relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
@@ -65,10 +72,31 @@ export default function SubjectsPage() {
         });
         
         setCourseProgress(progressData);
+        setIsLoading(false);
     }, []);
 
     const pageTitle = currentUser?.role === 'lecturer' ? "Manajemen Mata Pelajaran" : "Mata Pelajaran";
     const pageDescription = currentUser?.role === 'lecturer' ? "Kelola kelas dan materi yang Anda ajar." : "Semangat Belajar!";
+
+    if (isLoading) {
+        return (
+            <div className="container mx-auto p-4 md:p-6">
+                <PageHeader
+                    title={pageTitle}
+                    description="Memuat data mata pelajaran..."
+                />
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({length: 3}).map((_, i) => (
+                        <Card key={i}>
+                            <CardHeader><Skeleton className="h-6 w-3/4" /></CardHeader>
+                            <CardContent><Skeleton className="h-4 w-full" /></CardContent>
+                            <CardFooter><Skeleton className="h-10 w-24 ml-auto" /></CardFooter>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+        )
+    }
 
   return (
     <div className="container mx-auto p-4 md:p-6">
@@ -82,11 +110,8 @@ export default function SubjectsPage() {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
             const progressValue = courseProgress[course.id] ? calculateProgress(courseProgress[course.id]) : 0;
             const progressDisplay = Math.round(progressValue);
-            const lecturer = mockLecturers.find(l => {
-                const classroom = mockClassrooms.find(c => c.courseName === course.name);
-                return classroom?.lecturerName === l.name;
-            });
-            const lecturerName = lecturer ? lecturer.name : "N/A";
+            const classroom = mockClassrooms.find(c => c.courseName === course.name);
+            const lecturerName = classroom ? classroom.lecturerName : "N/A";
 
             return (
                 <Card key={course.id} className="flex flex-col overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
