@@ -23,8 +23,8 @@ function PageSkeleton() {
         </Button>
       </PageHeader>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-64 w-full" />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <Skeleton key={i} className="h-24 w-full" />
         ))}
       </div>
     </div>
@@ -41,9 +41,21 @@ export default function ClassesPage() {
   const [selectedClass, setSelectedClass] = useState<Classroom | null>(null);
   
   useEffect(() => {
-    // Simulate fetching data
+    // Simulate fetching data and add X TKJ 2
     setTimeout(() => {
-      setClassrooms(mockClassrooms);
+      const allClassrooms = [
+        ...mockClassrooms,
+        {
+          id: "CLASS-006",
+          className: "X TKJ 2",
+          courseName: "Produk Kreatif dan Kewirausahaan",
+          lecturerName: "Guru PKK",
+          studentCount: 35,
+          imageUrl: "",
+          imageHint: "",
+        }
+      ].sort((a, b) => a.className.localeCompare(b.className));
+      setClassrooms(allClassrooms);
       setIsLoading(false);
     }, 500);
   }, []);
@@ -63,17 +75,17 @@ export default function ClassesPage() {
           courseName: data.subject,
           lecturerName: "Admin", // Or assign dynamically
           studentCount: 0,
-          imageUrl: `https://picsum.photos/seed/class-${Date.now()}/600/400`,
-          imageHint: "classroom study",
+          imageUrl: ``,
+          imageHint: "",
       };
-      setClassrooms(prev => [newClass, ...prev]);
+      setClassrooms(prev => [...prev, newClass].sort((a,b) => a.className.localeCompare(b.className)));
       toast({ title: "Kelas Dibuat", description: `Kelas "${data.className}" telah berhasil dibuat.` });
     } else if (dialogMode === "edit" && selectedClass) {
       // Local-only update
       const updatedData = { ...selectedClass, className: data.className, courseName: data.subject };
       setClassrooms(prev => prev.map(c => 
         c.id === selectedClass.id ? updatedData : c
-      ));
+      ).sort((a,b) => a.className.localeCompare(b.className)));
       toast({ title: "Kelas Diperbarui", description: `Kelas "${data.className}" telah diperbarui.` });
     }
   };
