@@ -43,23 +43,24 @@ export default function SubjectsPage() {
     useEffect(() => {
         const user = getCurrentUser();
         setCurrentUser(user);
+        setIsLoading(false); // Stop loading initially
 
         if (!user) {
-            // If no user is logged in, show an empty state but stop loading
-            setIsLoading(false);
-            return;
+            return; // Exit if no user
         }
 
+        // Determine courses based on role
         let relevantCourses: Course[];
         if (user.role === 'lecturer') {
             const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
             const lecturerCourseNames = lecturerClasses.map(c => c.courseName);
             relevantCourses = mockCourses.filter(course => lecturerCourseNames.includes(course.name));
-        } else { // 'student' or other roles
+        } else { // 'student' or other roles default to all courses
             relevantCourses = mockCourses;
         }
         setUserCourses(relevantCourses);
 
+        // Calculate progress for the relevant courses
         const progressData: CourseProgressData = {};
         relevantCourses.forEach(course => {
             const courseIdSlug = course.name.toLowerCase().replace(/\s+/g, '-');
@@ -72,7 +73,7 @@ export default function SubjectsPage() {
         });
         
         setCourseProgress(progressData);
-        setIsLoading(false);
+
     }, []);
 
     if (isLoading) {
