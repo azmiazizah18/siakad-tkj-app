@@ -41,7 +41,6 @@ export const mockLecturers: Lecturer[] = [
     { id: 'L003', name: 'Ahmad Sanusi, S.Kom., M.Sos.', email: 'ahmad.s@gmail.com', subject: 'Keamanan Jaringan', hireDate: '2021-08-01', status: 'Active' },
     { id: 'L004', name: 'Bimuka Jati Andromeda, S.Pd.', email: 'bimuka.j@gmail.com', subject: 'Administrasi Sistem Jaringan', hireDate: '2019-11-15', status: 'Active' },
     { id: 'L005', name: 'Amo Sisdianto, S.Kom.', email: 'amo.s@gmail.com', subject: 'Sistem Komputer', hireDate: '2022-02-20', status: 'Active' },
-    { id: 'L006', name: 'Cecep Rifai, S.Kom., M.M.', email: 'cecep.r@gmail.com', subject: 'Produk Kreatif dan Kewirausahaan', hireDate: '2017-07-17', status: 'Active' },
 ];
 
 export const mockCourses: Course[] = [

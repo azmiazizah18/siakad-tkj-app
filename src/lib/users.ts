@@ -38,12 +38,6 @@ export const users: User[] = [
     role: 'lecturer',
     name: 'Amo Sisdianto, S.Kom.',
   },
-   {
-    email: 'cecep.r@gmail.com',
-    password: 'password123',
-    role: 'lecturer',
-    name: 'Cecep Rifai, S.Kom., M.M.',
-  },
   {
     email: 'student@gmail.com',
     password: 'password123',
