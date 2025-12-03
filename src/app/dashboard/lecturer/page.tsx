@@ -40,28 +40,35 @@ export default function LecturerDashboardPage() {
   const [selectedClass, setSelectedClass] = useState<Classroom | null>(null);
 
   useEffect(() => {
+    // This effect now correctly fetches user and then data
     const user = getCurrentUser();
     setCurrentUser(user);
-    setIsLoading(true);
-    
-    // Using a single async function to fetch data
-    async function fetchData() {
-      if (user) {
-        const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === user.name);
-        setActiveClasses(lecturerClasses);
-        try {
-          const students = await getStudents();
-          setAllStudents(students);
-        } catch (e) {
-          console.error("Failed to fetch students", e);
-        }
-      }
-      setIsLoading(false);
-    }
-    
-    fetchData();
 
-  }, []);
+    async function fetchData(loggedInUser: User) {
+      const lecturerClasses = mockClassrooms.filter(c => c.lecturerName === loggedInUser.name);
+      setActiveClasses(lecturerClasses);
+      
+      try {
+        const students = await getStudents();
+        setAllStudents(students);
+      } catch (e) {
+        console.error("Failed to fetch students", e);
+        toast({
+            variant: "destructive",
+            title: "Gagal memuat data siswa",
+            description: "Terjadi kesalahan saat mengambil data siswa."
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    if (user) {
+        fetchData(user);
+    } else {
+        setIsLoading(false); // Stop loading if no user is found
+    }
+  }, [toast]);
 
   const lecturerName = currentUser?.name?.split(',')[0] || "Guru";
 
@@ -106,9 +113,7 @@ export default function LecturerDashboardPage() {
     toast({ title: "Fitur Dalam Pengembangan", description: `Fungsionalitas "${feature}" akan segera hadir.` });
   };
 
-  const recentStudents = allStudents.slice(0, 2);
-
-  if (isLoading || !currentUser) {
+  if (isLoading) {
     return (
       <div className="container mx-auto p-4 md:p-6">
         <PageHeader title="Dashboard Guru" description="Memuat data..." />
@@ -136,6 +141,17 @@ export default function LecturerDashboardPage() {
       </div>
     );
   }
+
+  if (!currentUser) {
+      return (
+         <div className="container mx-auto p-4 md:p-6">
+             <PageHeader title="Akses Ditolak" description="Anda harus login untuk melihat halaman ini." />
+             <Button asChild><Link href="/">Kembali ke Beranda</Link></Button>
+         </div>
+      )
+  }
+
+  const recentStudents = allStudents.slice(0, 2);
 
   return (
     <>
@@ -187,7 +203,7 @@ export default function LecturerDashboardPage() {
                             </Avatar>
                         </CardHeader>
                         <CardContent className="pt-14 px-4 pb-4">
-                            <Link href="#" className="hover:underline">
+                            <Link href="/dashboard/student/subjects" className="hover:underline">
                                 <h3 className="font-bold text-lg">{course.courseName}</h3>
                             </Link>
                             <p className="text-sm text-muted-foreground">{course.className}</p>
@@ -270,3 +286,4 @@ export default function LecturerDashboardPage() {
     
 
     
+
