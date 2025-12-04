@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown, BookOpen, Users, FileText, CalendarCheck, Search } from 'lucide-react';
+import { ChevronDown, BookOpen, Users, FileText, CalendarCheck, Search, Menu } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -14,6 +14,7 @@ import { useState, type FormEvent } from 'react';
 import { LoginDialog } from '@/app/login/page';
 import { RegisterDialog } from '@/app/signup/page';
 import { Input } from '@/components/ui/input';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 export default function LandingPage() {
   const pathname = usePathname();
@@ -89,7 +90,6 @@ export default function LandingPage() {
             </div>
 
             <div className="hidden md:flex items-center justify-end gap-4">
-              
                 <Button variant="ghost" onClick={() => setIsLoginOpen(true)} className="text-white hover:bg-white/10">
                     Masuk
                 </Button>
@@ -98,7 +98,29 @@ export default function LandingPage() {
                 </Button>
             </div>
              <div className="md:hidden">
-                {/* Mobile menu could be implemented here */}
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
+                      <Menu className="h-6 w-6" />
+                      <span className="sr-only">Buka menu</span>
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="bg-gray-900 text-white border-gray-800 w-64">
+                     <div className="p-6">
+                        <Link href="/" className="flex items-center justify-center mb-8">
+                            <Logo className="text-white" />
+                        </Link>
+                        <nav className="flex flex-col gap-4 text-lg">
+                           <SheetClose asChild><Link href="/" className="hover:text-primary">Beranda</Link></SheetClose>
+                           <SheetClose asChild><Link href="/about" className="hover:text-primary">Tentang</Link></SheetClose>
+                           <SheetClose asChild><Link href="/contact" className="hover:text-primary">Alamat</Link></SheetClose>
+                           <hr className="border-gray-700 my-4" />
+                           <SheetClose asChild><Button variant="outline" className="bg-transparent border-primary text-primary" onClick={() => setIsLoginOpen(true)}>Masuk</Button></SheetClose>
+                           <SheetClose asChild><Button onClick={() => setIsRegisterOpen(true)}>Daftar</Button></SheetClose>
+                        </nav>
+                     </div>
+                  </SheetContent>
+                </Sheet>
              </div>
           </div>
         </nav>
@@ -213,7 +235,3 @@ function FeatureCard({ icon: Icon, title, description, href }: { icon: React.Ele
       </Link>
     );
 }
-
-    
-
-    
