@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
 import { useEffect, useState } from "react";
 import { users } from "@/lib/users";
+import { SheetClose } from "@/components/ui/sheet";
 
 function getRoleFromSimulation(): User['role'] | 'unknown' {
     if (typeof window === 'undefined') return 'unknown';
@@ -52,7 +53,7 @@ export function DashboardSidebar() {
   );
 }
 
-export function SidebarNav() {
+export function SidebarNav({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const [navItems, setNavItems] = useState<NavItem[]>([]);
 
@@ -71,24 +72,33 @@ export function SidebarNav() {
     }
   }, [pathname]);
 
+  const NavLink = ({ item }: { item: NavItem }) => (
+    <Link
+      href={item.href}
+      className={cn(
+        "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+        pathname.startsWith(item.href) && item.href !== '/dashboard/student'
+          ? "bg-primary/10 text-primary"
+          : pathname === item.href ? "bg-primary/10 text-primary"
+          : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+      )}
+    >
+      <item.icon className="h-4 w-4" />
+      <span>{item.label}</span>
+    </Link>
+  );
 
   return (
     <ul className="space-y-1">
       {navItems.map((item) => (
         <li key={item.href}>
-          <Link
-            href={item.href}
-            className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              pathname.startsWith(item.href) && item.href !== '/dashboard/student'
-                ? "bg-primary/10 text-primary"
-                : pathname === item.href ? "bg-primary/10 text-primary"
-                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-            )}
-          >
-            <item.icon className="h-4 w-4" />
-            <span>{item.label}</span>
-          </Link>
+          {isMobile ? (
+            <SheetClose asChild>
+              <NavLink item={item} />
+            </SheetClose>
+          ) : (
+            <NavLink item={item} />
+          )}
         </li>
       ))}
     </ul>

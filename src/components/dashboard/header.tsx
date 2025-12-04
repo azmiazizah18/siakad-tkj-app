@@ -111,7 +111,7 @@ export function DashboardHeader() {
                   </Link>
                 </SheetHeader>
                 <nav className="flex-1 px-4 py-6">
-                  <SidebarNav />
+                  <SidebarNav isMobile={true} />
                 </nav>
               </div>
             </SheetContent>
