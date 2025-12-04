@@ -293,14 +293,14 @@ export default function SubjectDetailPage() {
                                    )}
                                 </CardContent>
                             </Card>
-                        </div>
-                         <div className="p-4 border-t bg-card flex justify-end items-center gap-2">
-                            <Button variant="outline" onClick={toggleCurrentItemCompletion}>
-                                {selectedItem.completed ? "TANDAI BELUM SELESAI" : "TANDAI SELESAI"}
-                            </Button>
-                            <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
-                                LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
-                            </Button>
+                            <div className="p-4 mt-4 border-t bg-card flex justify-end items-center gap-2 rounded-lg">
+                                <Button variant="outline" onClick={toggleCurrentItemCompletion}>
+                                    {selectedItem.completed ? "TANDAI BELUM SELESAI" : "TANDAI SELESAI"}
+                                </Button>
+                                <Button onClick={handleNext} disabled={currentItemIndex >= totalItemsCount - 1}>
+                                    LANJUTKAN <ArrowRight className="ml-2 h-4 w-4" />
+                                </Button>
+                            </div>
                         </div>
                     </>
                 ) : (
