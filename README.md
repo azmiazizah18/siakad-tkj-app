@@ -53,3 +53,25 @@ Setelah repositori dibuat, GitHub akan menampilkan halaman dengan beberapa perin
     ```
 
 Setelah selesai, refresh halaman repositori Anda di GitHub. Semua file proyek Anda sekarang seharusnya sudah muncul di sana. Selamat, proyek Anda sudah terhubung!
+
+### Langkah 3: Deploy ke Firebase App Hosting
+
+Setelah proyek Anda terhubung ke GitHub, Anda dapat dengan mudah men-deploy aplikasi ini ke **Firebase App Hosting**. App Hosting akan secara otomatis membangun (build) dan men-deploy aplikasi Anda setiap kali ada perubahan di branch `main`.
+
+1.  **Buka Firebase Console**
+    Buka [Firebase Console](https://console.firebase.google.com/) dan pilih proyek Anda (`siakad-tkjfix-23741013-98633`).
+
+2.  **Masuk ke App Hosting**
+    Di menu sebelah kiri, klik **Build** > **App Hosting**.
+
+3.  **Hubungkan GitHub**
+    Klik **"Get started"** dan ikuti proses untuk menghubungkan akun GitHub Anda dan memilih repositori yang baru saja Anda buat (`siakad-tkj-app`).
+
+4.  **Konfigurasi Deployment**
+    Anda akan diminta untuk mengonfirmasi pengaturan deployment. Cukup gunakan pengaturan default dan setujui. Firebase akan secara otomatis mendeteksi bahwa ini adalah aplikasi Next.js.
+
+5.  **Deployment Pertama**
+    Setelah terhubung, Firebase akan secara otomatis memulai proses deployment pertama dari branch `main` Anda. Anda dapat melihat progresnya di dasbor App Hosting.
+
+6.  **Selesai!**
+    Setelah deployment selesai, Anda akan mendapatkan URL publik untuk aplikasi Anda (contoh: `nama-aplikasi.web.app`). Setiap kali Anda melakukan `git push` ke branch `main`, Firebase akan secara otomatis men-deploy versi terbarunya.
